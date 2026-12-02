@@ -71,8 +71,8 @@
 
 | 파일 | 내용 |
 |---|---|
-| [dashboard/eda_dashboard.html](dashboard/eda_dashboard.html) | 메인 EDA 대시보드. 검은 배경이며 드롭다운에 홈, 변수 10개, 변수 조합 10개가 있습니다. 홈에는 KPI, 이탈 영향 TOP 5, TOP 5 변수별 이탈률, 액션 포인트가 있습니다. |
-| [dashboard/chartbook.html](dashboard/chartbook.html) | 같은 데이터를 9가지 차트로 표현한 차트북입니다. 도넛, 슬로프, 버블, 막대+선 콤보, 겹친 영역, 히트맵, 박스 플롯, 100% 누적 막대, 롤리팝 차트가 들어 있습니다. |
+| [dashboard/eda_dashboard.ko.html](dashboard/eda_dashboard.ko.html) | 메인 EDA 대시보드. 검은 배경이며 드롭다운에 홈, 변수 10개, 변수 조합 10개가 있습니다. 홈에는 KPI, 이탈 영향 TOP 5, TOP 5 변수별 이탈률, 액션 포인트가 있습니다. |
+| [dashboard/chartbook.ko.html](dashboard/chartbook.ko.html) | 같은 데이터를 9가지 차트로 표현한 차트북입니다. 도넛, 슬로프, 버블, 막대+선 콤보, 겹친 영역, 히트맵, 박스 플롯, 100% 누적 막대, 롤리팝 차트가 들어 있습니다. |
 
 **디자인 원칙**
 - 색은 3개만 씁니다: 머스터드는 주의(평균보다 높음), 틸은 기본, 세이지는 보조입니다.
@@ -81,7 +81,7 @@
 - 조합 페이지마다 오른쪽에 ①~⑤ 다섯 줄 이내의 해석을 붙였습니다.
 - 고객 50명 미만 그룹은 빈 점과 "표본 적음"으로 표시합니다.
 
-> 두 HTML 파일은 Claude Artifact의 대시보드 런타임(`dash.calc`, `dash.draw`)과 d3 v7 위에서 동작하는 소스입니다. 브라우저에서 파일만 열면 데이터가 연결되지 않습니다. 그래프 로직과 계산 방법을 보여주는 코드로 봐 주세요.
+> 대시보드마다 **영어**(`.html`)와 **한국어**(`.ko.html`) 버전이 있습니다. 모든 HTML 파일은 Claude Artifact의 대시보드 런타임(`dash.calc`, `dash.draw`)과 d3 v7 위에서 동작하는 소스입니다. 브라우저에서 파일만 열면 데이터가 연결되지 않습니다. 그래프 로직과 계산 방법을 보여주는 코드로 봐 주세요.
 
 ## 6. 폴더 구조
 
@@ -90,8 +90,8 @@
 ├── churn_train.csv           ← 분석 데이터 (15,000행, Exited 포함)
 ├── churn_test.csv            ← Exited 없음 → 분석 제외
 ├── dashboard/
-│   ├── eda_dashboard.html    ← 메인 EDA 대시보드 소스
-│   └── chartbook.html        ← 9가지 차트 차트북 소스
+│   ├── eda_dashboard(.ko).html ← 메인 EDA 대시보드 소스 (영어 / 한국어)
+│   └── chartbook(.ko).html   ← 9가지 차트 차트북 소스 (영어 / 한국어)
 ├── analysis/
 │   ├── churn_eda.py          ← 같은 분석을 pandas로 재현하는 스크립트
 │   └── combo_rates.awk       ← 변수 조합 이탈률 검증에 실제로 쓴 스크립트

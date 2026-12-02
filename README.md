@@ -81,7 +81,7 @@ These are ordered by impact (customers × churn rate).
 - Each combination view has a short reading of at most five numbered lines next to the chart.
 - Groups with fewer than 50 customers are drawn as hollow points and flagged as a small sample.
 
-> The dashboard text is in **Korean**. Both HTML files are sources that run on the Claude Artifact dashboard runtime (`dash.calc`, `dash.draw`) with d3 v7. Opening a file directly in a browser will not load the data. Please read them as code showing the chart logic and calculations.
+> Each dashboard comes in **English** (`.html`) and **Korean** (`.ko.html`). Both versions are sources that run on the Claude Artifact dashboard runtime (`dash.calc`, `dash.draw`) with d3 v7. Opening a file directly in a browser will not load the data. Please read them as code showing the chart logic and calculations.
 
 ## 6. Repository structure
 
@@ -90,8 +90,8 @@ These are ordered by impact (customers × churn rate).
 ├── churn_train.csv                ← analysis data (15,000 rows, includes Exited)
 ├── churn_test.csv                 ← no Exited column → excluded
 ├── dashboard/
-│   ├── eda_dashboard.html         ← main EDA dashboard source
-│   └── chartbook.html             ← 9-chart chart book source
+│   ├── eda_dashboard(.ko).html    ← main EDA dashboard source (English / Korean)
+│   └── chartbook(.ko).html        ← 9-chart chart book source (English / Korean)
 ├── analysis/
 │   ├── churn_eda.py               ← pandas script reproducing the analysis
 │   └── combo_rates.awk            ← script actually used to verify combination rates

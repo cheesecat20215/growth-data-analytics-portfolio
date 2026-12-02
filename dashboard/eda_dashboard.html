@@ -153,38 +153,38 @@
 <div class="eda">
   <header class="eda-top" id="top">
     <div class="eda-titles">
-      <h1 class="eda-title">은행 고객 이탈 EDA</h1>
-      <p class="eda-lede">고객 <b data-draw="v" data-fmt="int" data-source="summary" data-field="customers" data-row="0" class="dash-skeleton">—</b>명 중 <b data-draw="v" data-fmt="pct" data-source="summary" data-field="overall_rate" data-row="0" class="dash-skeleton">—</b>가 이탈. 상품 수와 나이가 이탈을 가장 크게 가릅니다.</p>
+      <h1 class="eda-title">Bank Customer Churn EDA</h1>
+      <p class="eda-lede">Of <b data-draw="v" data-fmt="int" data-source="summary" data-field="customers" data-row="0" class="dash-skeleton">—</b> customers, <b data-draw="v" data-fmt="pct" data-source="summary" data-field="overall_rate" data-row="0" class="dash-skeleton">—</b> churned. Product count and age separate churners most clearly.</p>
     </div>
     <nav class="eda-nav" id="nav">
-      <label for="view-select">변수 선택</label>
-      <select class="dash-select" id="view-select" aria-label="변수 선택">
-        <optgroup label="요약">
-          <option value="home">홈 · 핵심 요약</option>
+      <label for="view-select">Select view</label>
+      <select class="dash-select" id="view-select" aria-label="Select view">
+        <optgroup label="Summary">
+          <option value="home">Home · Key summary</option>
         </optgroup>
-        <optgroup label="변수별 상세">
-          <option value="credit-score">CreditScore · 신용 점수</option>
-          <option value="geography">Geography · 국가</option>
-          <option value="gender">Gender · 성별</option>
-          <option value="age">Age · 나이</option>
-          <option value="tenure">Tenure · 거래 기간</option>
-          <option value="balance">Balance · 계좌 잔액</option>
-          <option value="products">NumOfProducts · 상품 수</option>
-          <option value="credit-card">HasCrCard · 신용카드 보유</option>
-          <option value="active">IsActiveMember · 활동 회원</option>
-          <option value="salary">EstimatedSalary · 예상 연봉</option>
+        <optgroup label="Variable deep dives">
+          <option value="credit-score">CreditScore · Credit score</option>
+          <option value="geography">Geography · Country</option>
+          <option value="gender">Gender · Customer gender</option>
+          <option value="age">Age · Customer age</option>
+          <option value="tenure">Tenure · Years with bank</option>
+          <option value="balance">Balance · Account balance</option>
+          <option value="products">NumOfProducts · Products held</option>
+          <option value="credit-card">HasCrCard · Has credit card</option>
+          <option value="active">IsActiveMember · Active member</option>
+          <option value="salary">EstimatedSalary · Estimated salary</option>
         </optgroup>
-        <optgroup label="변수 조합 (2~3개)">
-          <option value="combo-ga">성별 × 나이</option>
-          <option value="combo-gg">성별 × 국가</option>
-          <option value="combo-aa">활동 회원 × 나이</option>
-          <option value="combo-pa">활동 회원 × 상품 수</option>
-          <option value="combo-ap">상품 수 × 나이</option>
-          <option value="combo-geoa">국가 × 나이</option>
-          <option value="combo-bp">계좌 잔액 × 상품 수</option>
-          <option value="combo-ta">활동 회원 × 거래 기간</option>
-          <option value="combo-gga">국가 × 성별 × 활동 회원</option>
-          <option value="combo-gaa">성별 × 나이 × 활동 회원</option>
+        <optgroup label="Variable combinations (2–3)">
+          <option value="combo-ga">Gender × Age</option>
+          <option value="combo-gg">Gender × Country</option>
+          <option value="combo-aa">Active member × Age</option>
+          <option value="combo-pa">Active member × Products</option>
+          <option value="combo-ap">Products × Age</option>
+          <option value="combo-geoa">Country × Age</option>
+          <option value="combo-bp">Balance × Products</option>
+          <option value="combo-ta">Active member × Tenure</option>
+          <option value="combo-gga">Country × Gender × Active member</option>
+          <option value="combo-gaa">Gender × Age × Active member</option>
         </optgroup>
       </select>
     </nav>
@@ -193,70 +193,70 @@
   <!-- ================= HOME (one screen) ================= -->
   <div class="eda-view" id="home">
     <section class="eda-kpis" id="kpis" data-fetchpriority="high">
-      <div class="eda-card eda-kpi" id="kpi-customers"><span class="eda-label">전체 고객</span><span class="eda-big dash-skeleton" data-draw="v" data-fmt="int" data-source="summary" data-field="customers" data-row="0">—</span></div>
-      <div class="eda-card eda-kpi" id="kpi-exited"><span class="eda-label">이탈 고객</span><span class="eda-big dash-skeleton" data-draw="v" data-fmt="int" data-source="summary" data-field="exited" data-row="0">—</span></div>
-      <div class="eda-card eda-kpi" id="kpi-rate"><span class="eda-label">전체 이탈률</span><span class="eda-big dash-skeleton" data-draw="v" data-fmt="pct" data-source="summary" data-field="overall_rate" data-row="0">—</span></div>
-      <div class="eda-card eda-kpi" id="kpi-top"><span class="eda-label">최대 이탈 요인</span><span class="eda-big dash-skeleton" data-draw="v" data-fmt="text" data-source="importance" data-field="name" data-where="rank=1">—</span><span class="eda-small">IV 기준 연관성 1위</span></div>
+      <div class="eda-card eda-kpi" id="kpi-customers"><span class="eda-label">Total customers</span><span class="eda-big dash-skeleton" data-draw="v" data-fmt="int" data-source="summary" data-field="customers" data-row="0">—</span></div>
+      <div class="eda-card eda-kpi" id="kpi-exited"><span class="eda-label">Churned customers</span><span class="eda-big dash-skeleton" data-draw="v" data-fmt="int" data-source="summary" data-field="exited" data-row="0">—</span></div>
+      <div class="eda-card eda-kpi" id="kpi-rate"><span class="eda-label">Overall churn rate</span><span class="eda-big dash-skeleton" data-draw="v" data-fmt="pct" data-source="summary" data-field="overall_rate" data-row="0">—</span></div>
+      <div class="eda-card eda-kpi" id="kpi-top"><span class="eda-label">Top churn factor</span><span class="eda-big dash-skeleton" data-draw="v" data-fmt="text" data-source="importance" data-field="name" data-where="rank=1">—</span><span class="eda-small">#1 by IV (association)</span></div>
     </section>
 
     <section class="eda-main" id="top5">
       <div class="eda-card" id="top5-rank">
-        <div class="eda-cardtitle"><h2>이탈 영향 변수 TOP 5</h2><span class="eda-small">막대를 누르면 오른쪽 차트가 바뀝니다</span></div>
+        <div class="eda-cardtitle"><h2>Top 5 churn drivers</h2><span class="eda-small">Click a bar to update the chart on the right</span></div>
         <div class="eda-chart rank dash-skeleton" id="chart-importance" data-draw="importance-chart" data-source="importance"></div>
-        <p class="eda-small">IV(Information Value): 이탈·유지 고객의 분포 차이. 0.1 이상이면 영향 중간 이상. 6위 계좌 잔액 <b data-draw="v" data-fmt="iv" data-source="importance" data-field="iv" data-where="var=Balance">—</b></p>
+        <p class="eda-small">IV (Information Value): how differently churned and retained customers are distributed. 0.1+ means medium impact or more. #6 Balance: <b data-draw="v" data-fmt="iv" data-source="importance" data-field="iv" data-where="var=Balance">—</b></p>
       </div>
       <div class="eda-card" id="top5-rates">
-        <div class="eda-cardtitle"><h2>TOP 5 변수별 이탈률</h2>
-          <span class="eda-legend"><span><i class="eda-sw" data-sw="accent"></i>평균보다 높음</span><span><i class="eda-sw" data-sw="muted"></i>평균 이하</span><span><i class="eda-sw line"></i>평균</span></span>
+        <div class="eda-cardtitle"><h2>Churn rate by top-5 variable</h2>
+          <span class="eda-legend"><span><i class="eda-sw" data-sw="accent"></i>Above average</span><span><i class="eda-sw" data-sw="muted"></i>At or below average</span><span><i class="eda-sw line"></i>Average</span></span>
         </div>
-        <div class="eda-tabs" role="group" aria-label="TOP 5 변수">
-          <button type="button" class="eda-tab on" aria-pressed="true" data-pick="NumOfProducts">상품 수</button>
-          <button type="button" class="eda-tab" aria-pressed="false" data-pick="Age">나이</button>
-          <button type="button" class="eda-tab" aria-pressed="false" data-pick="Geography">국가</button>
-          <button type="button" class="eda-tab" aria-pressed="false" data-pick="IsActiveMember">활동 회원</button>
-          <button type="button" class="eda-tab" aria-pressed="false" data-pick="Gender">성별</button>
+        <div class="eda-tabs" role="group" aria-label="Top 5 variables">
+          <button type="button" class="eda-tab on" aria-pressed="true" data-pick="NumOfProducts">Products</button>
+          <button type="button" class="eda-tab" aria-pressed="false" data-pick="Age">Age</button>
+          <button type="button" class="eda-tab" aria-pressed="false" data-pick="Geography">Country</button>
+          <button type="button" class="eda-tab" aria-pressed="false" data-pick="IsActiveMember">Active member</button>
+          <button type="button" class="eda-tab" aria-pressed="false" data-pick="Gender">Gender</button>
         </div>
         <div class="eda-chart dash-skeleton" id="chart-top5" data-draw="top5-chart" data-source="var_bins summary"></div>
-        <p class="eda-find" data-find="NumOfProducts">상품 2개 고객은 <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=NumOfProducts_2">—</b>만 이탈하지만 1개는 <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=NumOfProducts_1">—</b>, 3개 이상은 90% 이상입니다.</p>
-        <p class="eda-find" data-find="Age" hidden>30세 미만 <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Age_0">—</b>에서 50대 <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Age_3">—</b>까지 나이가 들수록 이탈이 늘어납니다.</p>
-        <p class="eda-find" data-find="Geography" hidden>독일 <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Geography_1">—</b>로, 프랑스 <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Geography_0">—</b>·스페인 <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Geography_2">—</b>의 약 2.7배입니다.</p>
-        <p class="eda-find" data-find="IsActiveMember" hidden>비활동 회원 <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=IsActiveMember_0">—</b>로, 활동 회원 <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=IsActiveMember_1">—</b>의 2배가 넘습니다.</p>
-        <p class="eda-find" data-find="Gender" hidden>여성 <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Gender_0">—</b>, 남성 <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Gender_1">—</b>로 여성이 약 2배 높습니다.</p>
+        <p class="eda-find" data-find="NumOfProducts">Customers with 2 products churn at just <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=NumOfProducts_2">—</b>, versus <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=NumOfProducts_1">—</b> with 1 product and over 90% with 3 or more.</p>
+        <p class="eda-find" data-find="Age" hidden>Churn rises with age, from <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Age_0">—</b> under 30 to <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Age_3">—</b> in the 50s.</p>
+        <p class="eda-find" data-find="Geography" hidden>Germany churns at <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Geography_1">—</b>, about 2.7× France (<b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Geography_0">—</b>) and Spain (<b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Geography_2">—</b>).</p>
+        <p class="eda-find" data-find="IsActiveMember" hidden>Inactive members churn at <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=IsActiveMember_0">—</b>, more than double active members (<b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=IsActiveMember_1">—</b>).</p>
+        <p class="eda-find" data-find="Gender" hidden>Women churn at <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Gender_0">—</b> vs <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Gender_1">—</b> for men, roughly twice as high.</p>
       </div>
     </section>
 
     <section class="eda-sec" id="actions">
-      <div class="eda-cardtitle"><h2>실행 액션 포인트</h2><span class="eda-small">영향 규모(고객 수 × 이탈률)가 큰 순서 · 상관관계이므로 A/B 테스트로 검증 필요</span></div>
+      <div class="eda-cardtitle"><h2>Recommended actions</h2><span class="eda-small">Ranked by impact (customers × churn rate) · Correlational, so validate with A/B tests</span></div>
       <div class="eda-acts">
         <article class="eda-card eda-act" id="act-1">
-          <h3><span class="eda-rank" data-badge>1</span>상품 1개 → 2개 전환</h3>
-          <p>대상 <b data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=NumOfProducts_1">—</b>명 · 이탈률 <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=NumOfProducts_1">—</b></p>
-          <p>두 번째 상품 교차 판매</p>
-          <p class="eda-small">지표: 2개 보유 전환율</p>
+          <h3><span class="eda-rank" data-badge>1</span>Move 1-product customers to 2</h3>
+          <p><b data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=NumOfProducts_1">—</b> customers · <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=NumOfProducts_1">—</b> churn</p>
+          <p>Cross-sell a second product</p>
+          <p class="eda-small">KPI: 2-product conversion rate</p>
         </article>
         <article class="eda-card eda-act" id="act-2">
-          <h3><span class="eda-rank" data-badge>2</span>비활동 회원 재활성화</h3>
-          <p>대상 <b data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=IsActiveMember_0">—</b>명 · 이탈률 <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=IsActiveMember_0">—</b></p>
-          <p>앱 푸시·사용 리워드</p>
-          <p class="eda-small">지표: 활동 회원 전환율</p>
+          <h3><span class="eda-rank" data-badge>2</span>Re-engage inactive members</h3>
+          <p><b data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=IsActiveMember_0">—</b> customers · <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=IsActiveMember_0">—</b> churn</p>
+          <p>App push and usage rewards</p>
+          <p class="eda-small">KPI: inactive-to-active conversion rate</p>
         </article>
         <article class="eda-card eda-act" id="act-3">
-          <h3><span class="eda-rank" data-badge>3</span>50대 고객 리텐션</h3>
-          <p>대상 <b data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=Age_3">—</b>명 · 이탈률 <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Age_3">—</b></p>
-          <p>자산관리·은퇴 설계 상담</p>
-          <p class="eda-small">지표: 연령대별 이탈률</p>
+          <h3><span class="eda-rank" data-badge>3</span>Retain customers in their 50s</h3>
+          <p><b data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=Age_3">—</b> customers · <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Age_3">—</b> churn</p>
+          <p>Wealth and retirement planning advice</p>
+          <p class="eda-small">KPI: churn rate by age group</p>
         </article>
         <article class="eda-card eda-act" id="act-4">
-          <h3><span class="eda-rank" data-badge>4</span>독일 이탈 원인 조사</h3>
-          <p>대상 <b data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=Geography_1">—</b>명 · 이탈률 <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Geography_1">—</b></p>
-          <p>이탈 고객 설문·경쟁사 비교</p>
-          <p class="eda-small">지표: 독일 이탈률, NPS</p>
+          <h3><span class="eda-rank" data-badge>4</span>Investigate churn in Germany</h3>
+          <p><b data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=Geography_1">—</b> customers · <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Geography_1">—</b> churn</p>
+          <p>Exit surveys and competitor benchmarking</p>
+          <p class="eda-small">KPI: Germany churn rate, NPS</p>
         </article>
         <article class="eda-card eda-act" id="act-5">
-          <h3><span class="eda-rank" data-badge>5</span>상품 3~4개 고객 점검</h3>
-          <p>3개 <b data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=NumOfProducts_3">—</b>명 <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=NumOfProducts_3">—</b> · 4개 <b data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=NumOfProducts_4">—</b>명 <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=NumOfProducts_4">—</b></p>
-          <p>불완전 판매·불만 확인</p>
-          <p class="eda-small">지표: 이탈률, 민원 건수</p>
+          <h3><span class="eda-rank" data-badge>5</span>Review 3–4-product customers</h3>
+          <p>3 products: <b data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=NumOfProducts_3">—</b> customers, <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=NumOfProducts_3">—</b> · 4 products: <b data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=NumOfProducts_4">—</b> customers, <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=NumOfProducts_4">—</b></p>
+          <p>Check for mis-selling and complaints</p>
+          <p class="eda-small">KPI: churn rate, complaint volume</p>
         </article>
       </div>
     </section>
@@ -264,309 +264,309 @@
 
   <!-- ================= CREDIT SCORE ================= -->
   <section class="eda-view" id="credit-score" hidden>
-    <div class="eda-vhead"><span class="eda-eyebrow">수치형 변수 · 영향도 <span data-draw="v" data-fmt="text" data-source="importance" data-field="rank" data-where="var=CreditScore">—</span>위</span><h2>CreditScore · 신용 점수</h2><p class="eda-desc">고객의 신용 점수(숫자)입니다.</p><button class="eda-btn" type="button" data-go="home">← 홈으로</button></div>
+    <div class="eda-vhead"><span class="eda-eyebrow">Numeric variable · Impact rank #<span data-draw="v" data-fmt="text" data-source="importance" data-field="rank" data-where="var=CreditScore">—</span></span><h2>CreditScore · Credit score</h2><p class="eda-desc">Customer credit score (numeric).</p><button class="eda-btn" type="button" data-go="home">← Back to home</button></div>
     <div class="eda-chips">
-      <div class="eda-chip"><span class="eda-label">평균 / 중앙값</span><b><span data-draw="v" data-fmt="num" data-source="var_stats" data-field="mean" data-where="var=CreditScore">—</span> / <span data-draw="v" data-fmt="num" data-source="var_stats" data-field="median" data-where="var=CreditScore">—</span></b></div>
-      <div class="eda-chip"><span class="eda-label">범위</span><b><span data-draw="v" data-fmt="num" data-source="var_stats" data-field="min" data-where="var=CreditScore">—</span> ~ <span data-draw="v" data-fmt="num" data-source="var_stats" data-field="max" data-where="var=CreditScore">—</span></b></div>
-      <div class="eda-chip"><span class="eda-label">평균 (이탈 / 유지)</span><b><span data-draw="v" data-fmt="num" data-source="var_stats" data-field="churn_mean" data-where="var=CreditScore">—</span> / <span data-draw="v" data-fmt="num" data-source="var_stats" data-field="stay_mean" data-where="var=CreditScore">—</span></b></div>
-      <div class="eda-chip"><span class="eda-label">IV (영향력)</span><b data-draw="v" data-fmt="iv" data-source="importance" data-field="iv" data-where="var=CreditScore">—</b></div>
+      <div class="eda-chip"><span class="eda-label">Mean / median</span><b><span data-draw="v" data-fmt="num" data-source="var_stats" data-field="mean" data-where="var=CreditScore">—</span> / <span data-draw="v" data-fmt="num" data-source="var_stats" data-field="median" data-where="var=CreditScore">—</span></b></div>
+      <div class="eda-chip"><span class="eda-label">Range</span><b><span data-draw="v" data-fmt="num" data-source="var_stats" data-field="min" data-where="var=CreditScore">—</span> ~ <span data-draw="v" data-fmt="num" data-source="var_stats" data-field="max" data-where="var=CreditScore">—</span></b></div>
+      <div class="eda-chip"><span class="eda-label">Mean (churned / retained)</span><b><span data-draw="v" data-fmt="num" data-source="var_stats" data-field="churn_mean" data-where="var=CreditScore">—</span> / <span data-draw="v" data-fmt="num" data-source="var_stats" data-field="stay_mean" data-where="var=CreditScore">—</span></b></div>
+      <div class="eda-chip"><span class="eda-label">IV (impact)</span><b data-draw="v" data-fmt="iv" data-source="importance" data-field="iv" data-where="var=CreditScore">—</b></div>
     </div>
-    <p class="eda-find">구간별 이탈률 차이가 최대 <b data-draw="v" data-fmt="pp" data-source="importance" data-field="gap_pp" data-where="var=CreditScore">—</b>로 작습니다. 500점 미만 고객이 조금 더 이탈하지만, 신용 점수만으로는 이탈을 거의 설명하지 못합니다.</p>
+    <p class="eda-find">Churn varies by at most <b data-draw="v" data-fmt="pp" data-source="importance" data-field="gap_pp" data-where="var=CreditScore">—</b> across score bands. Customers below 500 churn slightly more, but credit score alone explains little.</p>
     <div class="eda-grid2">
-      <div class="eda-card"><h3>고객 분포</h3><div class="eda-chart" data-draw="dist-chart" data-var="CreditScore" data-source="var_bins"></div></div>
-      <div class="eda-card"><h3>구간별 이탈률</h3><div class="eda-chart" data-draw="rate-chart" data-var="CreditScore" data-source="var_bins summary"></div></div>
+      <div class="eda-card"><h3>Customer distribution</h3><div class="eda-chart" data-draw="dist-chart" data-var="CreditScore" data-source="var_bins"></div></div>
+      <div class="eda-card"><h3>Churn rate by band</h3><div class="eda-chart" data-draw="rate-chart" data-var="CreditScore" data-source="var_bins summary"></div></div>
     </div>
   </section>
 
   <!-- ================= GEOGRAPHY ================= -->
   <section class="eda-view" id="geography" hidden>
-    <div class="eda-vhead"><span class="eda-eyebrow">범주형 변수 · 영향도 <span data-draw="v" data-fmt="text" data-source="importance" data-field="rank" data-where="var=Geography">—</span>위</span><h2>Geography · 국가</h2><p class="eda-desc">고객이 거주하는 국가입니다.</p><button class="eda-btn" type="button" data-go="home">← 홈으로</button></div>
+    <div class="eda-vhead"><span class="eda-eyebrow">Categorical variable · Impact rank #<span data-draw="v" data-fmt="text" data-source="importance" data-field="rank" data-where="var=Geography">—</span></span><h2>Geography · Country</h2><p class="eda-desc">Customer's country of residence.</p><button class="eda-btn" type="button" data-go="home">← Back to home</button></div>
     <div class="eda-chips">
-      <div class="eda-chip"><span class="eda-label">이탈률 최고</span><b><span data-draw="v" data-fmt="text" data-source="importance" data-field="top_label" data-where="var=Geography">—</span> <span data-draw="v" data-fmt="pct" data-source="importance" data-field="top_rate" data-where="var=Geography">—</span></b></div>
-      <div class="eda-chip"><span class="eda-label">이탈률 최저</span><b><span data-draw="v" data-fmt="text" data-source="importance" data-field="low_label" data-where="var=Geography">—</span> <span data-draw="v" data-fmt="pct" data-source="importance" data-field="low_rate" data-where="var=Geography">—</span></b></div>
-      <div class="eda-chip"><span class="eda-label">최고–최저 차이</span><b data-draw="v" data-fmt="pp" data-source="importance" data-field="gap_pp" data-where="var=Geography">—</b></div>
-      <div class="eda-chip"><span class="eda-label">IV (영향력)</span><b data-draw="v" data-fmt="iv" data-source="importance" data-field="iv" data-where="var=Geography">—</b></div>
+      <div class="eda-chip"><span class="eda-label">Highest churn</span><b><span data-draw="v" data-fmt="text" data-source="importance" data-field="top_label" data-where="var=Geography">—</span> <span data-draw="v" data-fmt="pct" data-source="importance" data-field="top_rate" data-where="var=Geography">—</span></b></div>
+      <div class="eda-chip"><span class="eda-label">Lowest churn</span><b><span data-draw="v" data-fmt="text" data-source="importance" data-field="low_label" data-where="var=Geography">—</span> <span data-draw="v" data-fmt="pct" data-source="importance" data-field="low_rate" data-where="var=Geography">—</span></b></div>
+      <div class="eda-chip"><span class="eda-label">High–low gap</span><b data-draw="v" data-fmt="pp" data-source="importance" data-field="gap_pp" data-where="var=Geography">—</b></div>
+      <div class="eda-chip"><span class="eda-label">IV (impact)</span><b data-draw="v" data-fmt="iv" data-source="importance" data-field="iv" data-where="var=Geography">—</b></div>
     </div>
-    <p class="eda-find">고객은 프랑스가 가장 많지만(<b data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=Geography_0">—</b>명), 이탈률은 독일이 <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Geography_1">—</b>로 압도적으로 높습니다. 고객 수와 이탈률을 함께 봐야 하는 이유입니다.</p>
+    <p class="eda-find">France has the most customers (<b data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=Geography_0">—</b>), but Germany has by far the highest churn at <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Geography_1">—</b>. Volume and rate need to be read together.</p>
     <div class="eda-grid2">
-      <div class="eda-card"><h3>고객 분포</h3><div class="eda-chart" data-draw="dist-chart" data-var="Geography" data-source="var_bins"></div></div>
-      <div class="eda-card"><h3>국가별 이탈률</h3><div class="eda-chart" data-draw="rate-chart" data-var="Geography" data-source="var_bins summary"></div></div>
+      <div class="eda-card"><h3>Customer distribution</h3><div class="eda-chart" data-draw="dist-chart" data-var="Geography" data-source="var_bins"></div></div>
+      <div class="eda-card"><h3>Churn rate by country</h3><div class="eda-chart" data-draw="rate-chart" data-var="Geography" data-source="var_bins summary"></div></div>
     </div>
   </section>
 
   <!-- ================= GENDER ================= -->
   <section class="eda-view" id="gender" hidden>
-    <div class="eda-vhead"><span class="eda-eyebrow">범주형 변수 · 영향도 <span data-draw="v" data-fmt="text" data-source="importance" data-field="rank" data-where="var=Gender">—</span>위</span><h2>Gender · 성별</h2><p class="eda-desc">고객의 성별입니다.</p><button class="eda-btn" type="button" data-go="home">← 홈으로</button></div>
+    <div class="eda-vhead"><span class="eda-eyebrow">Categorical variable · Impact rank #<span data-draw="v" data-fmt="text" data-source="importance" data-field="rank" data-where="var=Gender">—</span></span><h2>Gender · Customer gender</h2><p class="eda-desc">Customer gender.</p><button class="eda-btn" type="button" data-go="home">← Back to home</button></div>
     <div class="eda-chips">
-      <div class="eda-chip"><span class="eda-label">여성 이탈률</span><b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Gender_0">—</b></div>
-      <div class="eda-chip"><span class="eda-label">남성 이탈률</span><b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Gender_1">—</b></div>
-      <div class="eda-chip"><span class="eda-label">차이</span><b data-draw="v" data-fmt="pp" data-source="importance" data-field="gap_pp" data-where="var=Gender">—</b></div>
-      <div class="eda-chip"><span class="eda-label">IV (영향력)</span><b data-draw="v" data-fmt="iv" data-source="importance" data-field="iv" data-where="var=Gender">—</b></div>
+      <div class="eda-chip"><span class="eda-label">Female churn rate</span><b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Gender_0">—</b></div>
+      <div class="eda-chip"><span class="eda-label">Male churn rate</span><b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Gender_1">—</b></div>
+      <div class="eda-chip"><span class="eda-label">Gap</span><b data-draw="v" data-fmt="pp" data-source="importance" data-field="gap_pp" data-where="var=Gender">—</b></div>
+      <div class="eda-chip"><span class="eda-label">IV (impact)</span><b data-draw="v" data-fmt="iv" data-source="importance" data-field="iv" data-where="var=Gender">—</b></div>
     </div>
-    <p class="eda-find">남성 고객이 더 많지만(<b data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=Gender_1">—</b>명), 이탈 고객 수는 여성(<b data-draw="v" data-fmt="int" data-source="var_bins" data-field="exited" data-where="key=Gender_0">—</b>명)이 남성(<b data-draw="v" data-fmt="int" data-source="var_bins" data-field="exited" data-where="key=Gender_1">—</b>명)보다 많습니다.</p>
+    <p class="eda-find">There are more male customers (<b data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=Gender_1">—</b>), yet more women churn (<b data-draw="v" data-fmt="int" data-source="var_bins" data-field="exited" data-where="key=Gender_0">—</b>) than men (<b data-draw="v" data-fmt="int" data-source="var_bins" data-field="exited" data-where="key=Gender_1">—</b>).</p>
     <div class="eda-grid2">
-      <div class="eda-card"><h3>고객 분포</h3><div class="eda-chart" data-draw="dist-chart" data-var="Gender" data-source="var_bins"></div></div>
-      <div class="eda-card"><h3>성별 이탈률</h3><div class="eda-chart" data-draw="rate-chart" data-var="Gender" data-source="var_bins summary"></div></div>
+      <div class="eda-card"><h3>Customer distribution</h3><div class="eda-chart" data-draw="dist-chart" data-var="Gender" data-source="var_bins"></div></div>
+      <div class="eda-card"><h3>Churn rate by gender</h3><div class="eda-chart" data-draw="rate-chart" data-var="Gender" data-source="var_bins summary"></div></div>
     </div>
   </section>
 
   <!-- ================= AGE ================= -->
   <section class="eda-view" id="age" hidden>
-    <div class="eda-vhead"><span class="eda-eyebrow">수치형 변수 · 영향도 <span data-draw="v" data-fmt="text" data-source="importance" data-field="rank" data-where="var=Age">—</span>위</span><h2>Age · 나이</h2><p class="eda-desc">고객의 나이입니다.</p><button class="eda-btn" type="button" data-go="home">← 홈으로</button></div>
+    <div class="eda-vhead"><span class="eda-eyebrow">Numeric variable · Impact rank #<span data-draw="v" data-fmt="text" data-source="importance" data-field="rank" data-where="var=Age">—</span></span><h2>Age · Customer age</h2><p class="eda-desc">Customer age.</p><button class="eda-btn" type="button" data-go="home">← Back to home</button></div>
     <div class="eda-chips">
-      <div class="eda-chip"><span class="eda-label">평균 / 중앙값</span><b><span data-draw="v" data-fmt="num" data-source="var_stats" data-field="mean" data-where="var=Age">—</span>세 / <span data-draw="v" data-fmt="num" data-source="var_stats" data-field="median" data-where="var=Age">—</span>세</b></div>
-      <div class="eda-chip"><span class="eda-label">범위</span><b><span data-draw="v" data-fmt="num" data-source="var_stats" data-field="min" data-where="var=Age">—</span> ~ <span data-draw="v" data-fmt="num" data-source="var_stats" data-field="max" data-where="var=Age">—</span>세</b></div>
-      <div class="eda-chip"><span class="eda-label">평균 (이탈 / 유지)</span><b><span data-draw="v" data-fmt="num" data-source="var_stats" data-field="churn_mean" data-where="var=Age">—</span> / <span data-draw="v" data-fmt="num" data-source="var_stats" data-field="stay_mean" data-where="var=Age">—</span>세</b></div>
-      <div class="eda-chip"><span class="eda-label">IV (영향력)</span><b data-draw="v" data-fmt="iv" data-source="importance" data-field="iv" data-where="var=Age">—</b></div>
+      <div class="eda-chip"><span class="eda-label">Mean / median</span><b><span data-draw="v" data-fmt="num" data-source="var_stats" data-field="mean" data-where="var=Age">—</span> / <span data-draw="v" data-fmt="num" data-source="var_stats" data-field="median" data-where="var=Age">—</span> yrs</b></div>
+      <div class="eda-chip"><span class="eda-label">Range</span><b><span data-draw="v" data-fmt="num" data-source="var_stats" data-field="min" data-where="var=Age">—</span> ~ <span data-draw="v" data-fmt="num" data-source="var_stats" data-field="max" data-where="var=Age">—</span> yrs</b></div>
+      <div class="eda-chip"><span class="eda-label">Mean (churned / retained)</span><b><span data-draw="v" data-fmt="num" data-source="var_stats" data-field="churn_mean" data-where="var=Age">—</span> / <span data-draw="v" data-fmt="num" data-source="var_stats" data-field="stay_mean" data-where="var=Age">—</span> yrs</b></div>
+      <div class="eda-chip"><span class="eda-label">IV (impact)</span><b data-draw="v" data-fmt="iv" data-source="importance" data-field="iv" data-where="var=Age">—</b></div>
     </div>
-    <p class="eda-find">고객은 30대에 가장 많이 몰려 있지만(<b data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=Age_1">—</b>명), 이탈률은 50대가 <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Age_3">—</b>로 가장 높습니다. 60대 이후 다시 낮아지지만 해당 고객 수가 적습니다.</p>
+    <p class="eda-find">Most customers are in their 30s (<b data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=Age_1">—</b>), but churn peaks in the 50s at <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Age_3">—</b>. It falls again from 60, but those groups are small.</p>
     <div class="eda-grid2">
-      <div class="eda-card"><h3>고객 분포</h3><div class="eda-chart" data-draw="dist-chart" data-var="Age" data-source="var_bins"></div></div>
-      <div class="eda-card"><h3>연령대별 이탈률</h3><div class="eda-chart" data-draw="rate-chart" data-var="Age" data-source="var_bins summary"></div></div>
+      <div class="eda-card"><h3>Customer distribution</h3><div class="eda-chart" data-draw="dist-chart" data-var="Age" data-source="var_bins"></div></div>
+      <div class="eda-card"><h3>Churn rate by age group</h3><div class="eda-chart" data-draw="rate-chart" data-var="Age" data-source="var_bins summary"></div></div>
     </div>
   </section>
 
   <!-- ================= TENURE ================= -->
   <section class="eda-view" id="tenure" hidden>
-    <div class="eda-vhead"><span class="eda-eyebrow">수치형 변수 · 영향도 <span data-draw="v" data-fmt="text" data-source="importance" data-field="rank" data-where="var=Tenure">—</span>위</span><h2>Tenure · 거래 기간</h2><p class="eda-desc">고객이 은행과 함께한 기간(년)입니다.</p><button class="eda-btn" type="button" data-go="home">← 홈으로</button></div>
+    <div class="eda-vhead"><span class="eda-eyebrow">Numeric variable · Impact rank #<span data-draw="v" data-fmt="text" data-source="importance" data-field="rank" data-where="var=Tenure">—</span></span><h2>Tenure · Years with bank</h2><p class="eda-desc">Years the customer has been with the bank.</p><button class="eda-btn" type="button" data-go="home">← Back to home</button></div>
     <div class="eda-chips">
-      <div class="eda-chip"><span class="eda-label">평균 / 중앙값</span><b><span data-draw="v" data-fmt="num" data-source="var_stats" data-field="mean" data-where="var=Tenure">—</span> / <span data-draw="v" data-fmt="num" data-source="var_stats" data-field="median" data-where="var=Tenure">—</span>년</b></div>
-      <div class="eda-chip"><span class="eda-label">이탈률 최고</span><b><span data-draw="v" data-fmt="text" data-source="importance" data-field="top_label" data-where="var=Tenure">—</span> <span data-draw="v" data-fmt="pct" data-source="importance" data-field="top_rate" data-where="var=Tenure">—</span></b></div>
-      <div class="eda-chip"><span class="eda-label">이탈률 최저</span><b><span data-draw="v" data-fmt="text" data-source="importance" data-field="low_label" data-where="var=Tenure">—</span> <span data-draw="v" data-fmt="pct" data-source="importance" data-field="low_rate" data-where="var=Tenure">—</span></b></div>
-      <div class="eda-chip"><span class="eda-label">IV (영향력)</span><b data-draw="v" data-fmt="iv" data-source="importance" data-field="iv" data-where="var=Tenure">—</b></div>
+      <div class="eda-chip"><span class="eda-label">Mean / median</span><b><span data-draw="v" data-fmt="num" data-source="var_stats" data-field="mean" data-where="var=Tenure">—</span> / <span data-draw="v" data-fmt="num" data-source="var_stats" data-field="median" data-where="var=Tenure">—</span> yrs</b></div>
+      <div class="eda-chip"><span class="eda-label">Highest churn</span><b><span data-draw="v" data-fmt="text" data-source="importance" data-field="top_label" data-where="var=Tenure">—</span> <span data-draw="v" data-fmt="pct" data-source="importance" data-field="top_rate" data-where="var=Tenure">—</span></b></div>
+      <div class="eda-chip"><span class="eda-label">Lowest churn</span><b><span data-draw="v" data-fmt="text" data-source="importance" data-field="low_label" data-where="var=Tenure">—</span> <span data-draw="v" data-fmt="pct" data-source="importance" data-field="low_rate" data-where="var=Tenure">—</span></b></div>
+      <div class="eda-chip"><span class="eda-label">IV (impact)</span><b data-draw="v" data-fmt="iv" data-source="importance" data-field="iv" data-where="var=Tenure">—</b></div>
     </div>
-    <p class="eda-find">가입 첫해(0년) 고객이 조금 더 이탈하지만, 나머지 기간은 이탈률이 비슷합니다. 거래 기간은 이탈과 관계가 약합니다.</p>
+    <p class="eda-find">Customers in their first year (0 yrs) churn slightly more; beyond that, churn is flat. Tenure is only weakly related to churn.</p>
     <div class="eda-grid2">
-      <div class="eda-card"><h3>고객 분포</h3><div class="eda-chart" data-draw="dist-chart" data-var="Tenure" data-source="var_bins"></div></div>
-      <div class="eda-card"><h3>거래 기간별 이탈률</h3><div class="eda-chart" data-draw="rate-chart" data-var="Tenure" data-source="var_bins summary"></div></div>
+      <div class="eda-card"><h3>Customer distribution</h3><div class="eda-chart" data-draw="dist-chart" data-var="Tenure" data-source="var_bins"></div></div>
+      <div class="eda-card"><h3>Churn rate by tenure</h3><div class="eda-chart" data-draw="rate-chart" data-var="Tenure" data-source="var_bins summary"></div></div>
     </div>
   </section>
 
   <!-- ================= BALANCE ================= -->
   <section class="eda-view" id="balance" hidden>
-    <div class="eda-vhead"><span class="eda-eyebrow">수치형 변수 · 영향도 <span data-draw="v" data-fmt="text" data-source="importance" data-field="rank" data-where="var=Balance">—</span>위</span><h2>Balance · 계좌 잔액</h2><p class="eda-desc">고객의 계좌 잔액입니다. "10만"은 100,000을 뜻합니다.</p><button class="eda-btn" type="button" data-go="home">← 홈으로</button></div>
+    <div class="eda-vhead"><span class="eda-eyebrow">Numeric variable · Impact rank #<span data-draw="v" data-fmt="text" data-source="importance" data-field="rank" data-where="var=Balance">—</span></span><h2>Balance · Account balance</h2><p class="eda-desc">Customer account balance. "100k" means 100,000.</p><button class="eda-btn" type="button" data-go="home">← Back to home</button></div>
     <div class="eda-chips">
-      <div class="eda-chip"><span class="eda-label">평균 / 중앙값</span><b><span data-draw="v" data-fmt="num" data-source="var_stats" data-field="mean" data-where="var=Balance">—</span> / <span data-draw="v" data-fmt="num" data-source="var_stats" data-field="median" data-where="var=Balance">—</span></b></div>
-      <div class="eda-chip"><span class="eda-label">잔액 0 고객</span><b><span data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=Balance_0">—</span>명</b></div>
-      <div class="eda-chip"><span class="eda-label">평균 (이탈 / 유지)</span><b><span data-draw="v" data-fmt="num" data-source="var_stats" data-field="churn_mean" data-where="var=Balance">—</span> / <span data-draw="v" data-fmt="num" data-source="var_stats" data-field="stay_mean" data-where="var=Balance">—</span></b></div>
-      <div class="eda-chip"><span class="eda-label">IV (영향력)</span><b data-draw="v" data-fmt="iv" data-source="importance" data-field="iv" data-where="var=Balance">—</b></div>
+      <div class="eda-chip"><span class="eda-label">Mean / median</span><b><span data-draw="v" data-fmt="num" data-source="var_stats" data-field="mean" data-where="var=Balance">—</span> / <span data-draw="v" data-fmt="num" data-source="var_stats" data-field="median" data-where="var=Balance">—</span></b></div>
+      <div class="eda-chip"><span class="eda-label">Zero-balance customers</span><b><span data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=Balance_0">—</span></b></div>
+      <div class="eda-chip"><span class="eda-label">Mean (churned / retained)</span><b><span data-draw="v" data-fmt="num" data-source="var_stats" data-field="churn_mean" data-where="var=Balance">—</span> / <span data-draw="v" data-fmt="num" data-source="var_stats" data-field="stay_mean" data-where="var=Balance">—</span></b></div>
+      <div class="eda-chip"><span class="eda-label">IV (impact)</span><b data-draw="v" data-fmt="iv" data-source="importance" data-field="iv" data-where="var=Balance">—</b></div>
     </div>
-    <p class="eda-find">고객의 절반 이상이 잔액 0이며 이들의 이탈률은 <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Balance_0">—</b>입니다. 잔액 10~12.5만 구간은 <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Balance_2">—</b>로 가장 높아, 돈을 많이 맡긴 고객이 오히려 더 많이 떠납니다.</p>
+    <p class="eda-find">Over half of customers have a zero balance, and they churn at <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Balance_0">—</b>. The 100k–125k band is highest at <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Balance_2">—</b>: customers with larger deposits are actually more likely to leave.</p>
     <div class="eda-grid2">
-      <div class="eda-card"><h3>고객 분포</h3><div class="eda-chart" data-draw="dist-chart" data-var="Balance" data-source="var_bins"></div></div>
-      <div class="eda-card"><h3>잔액 구간별 이탈률</h3><div class="eda-chart" data-draw="rate-chart" data-var="Balance" data-source="var_bins summary"></div></div>
+      <div class="eda-card"><h3>Customer distribution</h3><div class="eda-chart" data-draw="dist-chart" data-var="Balance" data-source="var_bins"></div></div>
+      <div class="eda-card"><h3>Churn rate by balance band</h3><div class="eda-chart" data-draw="rate-chart" data-var="Balance" data-source="var_bins summary"></div></div>
     </div>
   </section>
 
   <!-- ================= PRODUCTS ================= -->
   <section class="eda-view" id="products" hidden>
-    <div class="eda-vhead"><span class="eda-eyebrow">범주형 변수 · 영향도 <span data-draw="v" data-fmt="text" data-source="importance" data-field="rank" data-where="var=NumOfProducts">—</span>위</span><h2>NumOfProducts · 상품 수</h2><p class="eda-desc">고객이 사용하는 은행 상품 수입니다.</p><button class="eda-btn" type="button" data-go="home">← 홈으로</button></div>
+    <div class="eda-vhead"><span class="eda-eyebrow">Categorical variable · Impact rank #<span data-draw="v" data-fmt="text" data-source="importance" data-field="rank" data-where="var=NumOfProducts">—</span></span><h2>NumOfProducts · Products held</h2><p class="eda-desc">Number of bank products the customer holds.</p><button class="eda-btn" type="button" data-go="home">← Back to home</button></div>
     <div class="eda-chips">
-      <div class="eda-chip"><span class="eda-label">이탈률 최고</span><b><span data-draw="v" data-fmt="text" data-source="importance" data-field="top_label" data-where="var=NumOfProducts">—</span> <span data-draw="v" data-fmt="pct" data-source="importance" data-field="top_rate" data-where="var=NumOfProducts">—</span></b></div>
-      <div class="eda-chip"><span class="eda-label">이탈률 최저</span><b><span data-draw="v" data-fmt="text" data-source="importance" data-field="low_label" data-where="var=NumOfProducts">—</span> <span data-draw="v" data-fmt="pct" data-source="importance" data-field="low_rate" data-where="var=NumOfProducts">—</span></b></div>
-      <div class="eda-chip"><span class="eda-label">최고–최저 차이</span><b data-draw="v" data-fmt="pp" data-source="importance" data-field="gap_pp" data-where="var=NumOfProducts">—</b></div>
-      <div class="eda-chip"><span class="eda-label">IV (영향력)</span><b data-draw="v" data-fmt="iv" data-source="importance" data-field="iv" data-where="var=NumOfProducts">—</b></div>
+      <div class="eda-chip"><span class="eda-label">Highest churn</span><b><span data-draw="v" data-fmt="text" data-source="importance" data-field="top_label" data-where="var=NumOfProducts">—</span> <span data-draw="v" data-fmt="pct" data-source="importance" data-field="top_rate" data-where="var=NumOfProducts">—</span></b></div>
+      <div class="eda-chip"><span class="eda-label">Lowest churn</span><b><span data-draw="v" data-fmt="text" data-source="importance" data-field="low_label" data-where="var=NumOfProducts">—</span> <span data-draw="v" data-fmt="pct" data-source="importance" data-field="low_rate" data-where="var=NumOfProducts">—</span></b></div>
+      <div class="eda-chip"><span class="eda-label">High–low gap</span><b data-draw="v" data-fmt="pp" data-source="importance" data-field="gap_pp" data-where="var=NumOfProducts">—</b></div>
+      <div class="eda-chip"><span class="eda-label">IV (impact)</span><b data-draw="v" data-fmt="iv" data-source="importance" data-field="iv" data-where="var=NumOfProducts">—</b></div>
     </div>
-    <p class="eda-find">이탈률이 U자 모양입니다. 2개가 가장 안정적이고(<b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=NumOfProducts_2">—</b>), 1개(<b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=NumOfProducts_1">—</b>)와 3~4개는 높습니다. 다만 3개(<b data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=NumOfProducts_3">—</b>명)와 4개(<b data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=NumOfProducts_4">—</b>명)는 고객 수가 적어 해석에 주의가 필요합니다.</p>
+    <p class="eda-find">Churn is U-shaped. 2 products is the most stable (<b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=NumOfProducts_2">—</b>), while 1 (<b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=NumOfProducts_1">—</b>) and 3–4 are high. But 3 (<b data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=NumOfProducts_3">—</b> customers) and 4 (<b data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=NumOfProducts_4">—</b> customers) are small groups, so read with caution.</p>
     <div class="eda-grid2">
-      <div class="eda-card"><h3>고객 분포</h3><div class="eda-chart" data-draw="dist-chart" data-var="NumOfProducts" data-source="var_bins"></div></div>
-      <div class="eda-card"><h3>상품 수별 이탈률</h3><div class="eda-chart" data-draw="rate-chart" data-var="NumOfProducts" data-source="var_bins summary"></div></div>
+      <div class="eda-card"><h3>Customer distribution</h3><div class="eda-chart" data-draw="dist-chart" data-var="NumOfProducts" data-source="var_bins"></div></div>
+      <div class="eda-card"><h3>Churn rate by product count</h3><div class="eda-chart" data-draw="rate-chart" data-var="NumOfProducts" data-source="var_bins summary"></div></div>
     </div>
   </section>
 
   <!-- ================= CREDIT CARD ================= -->
   <section class="eda-view" id="credit-card" hidden>
-    <div class="eda-vhead"><span class="eda-eyebrow">범주형 변수 · 영향도 <span data-draw="v" data-fmt="text" data-source="importance" data-field="rank" data-where="var=HasCrCard">—</span>위</span><h2>HasCrCard · 신용카드 보유</h2><p class="eda-desc">고객이 신용카드를 보유했는지 여부입니다(1 = 보유).</p><button class="eda-btn" type="button" data-go="home">← 홈으로</button></div>
+    <div class="eda-vhead"><span class="eda-eyebrow">Categorical variable · Impact rank #<span data-draw="v" data-fmt="text" data-source="importance" data-field="rank" data-where="var=HasCrCard">—</span></span><h2>HasCrCard · Has credit card</h2><p class="eda-desc">Whether the customer has a credit card (1 = yes).</p><button class="eda-btn" type="button" data-go="home">← Back to home</button></div>
     <div class="eda-chips">
-      <div class="eda-chip"><span class="eda-label">보유 고객 이탈률</span><b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=HasCrCard_1">—</b></div>
-      <div class="eda-chip"><span class="eda-label">미보유 고객 이탈률</span><b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=HasCrCard_0">—</b></div>
-      <div class="eda-chip"><span class="eda-label">차이</span><b data-draw="v" data-fmt="pp" data-source="importance" data-field="gap_pp" data-where="var=HasCrCard">—</b></div>
-      <div class="eda-chip"><span class="eda-label">IV (영향력)</span><b data-draw="v" data-fmt="iv" data-source="importance" data-field="iv" data-where="var=HasCrCard">—</b></div>
+      <div class="eda-chip"><span class="eda-label">Churn rate, cardholders</span><b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=HasCrCard_1">—</b></div>
+      <div class="eda-chip"><span class="eda-label">Churn rate, non-holders</span><b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=HasCrCard_0">—</b></div>
+      <div class="eda-chip"><span class="eda-label">Gap</span><b data-draw="v" data-fmt="pp" data-source="importance" data-field="gap_pp" data-where="var=HasCrCard">—</b></div>
+      <div class="eda-chip"><span class="eda-label">IV (impact)</span><b data-draw="v" data-fmt="iv" data-source="importance" data-field="iv" data-where="var=HasCrCard">—</b></div>
     </div>
-    <p class="eda-find">카드 보유 여부에 따른 이탈률 차이는 거의 없습니다. 영향력이 가장 낮은 변수입니다.</p>
+    <p class="eda-find">Churn barely differs by card ownership. This is the weakest variable.</p>
     <div class="eda-grid2">
-      <div class="eda-card"><h3>고객 분포</h3><div class="eda-chart" data-draw="dist-chart" data-var="HasCrCard" data-source="var_bins"></div></div>
-      <div class="eda-card"><h3>보유 여부별 이탈률</h3><div class="eda-chart" data-draw="rate-chart" data-var="HasCrCard" data-source="var_bins summary"></div></div>
+      <div class="eda-card"><h3>Customer distribution</h3><div class="eda-chart" data-draw="dist-chart" data-var="HasCrCard" data-source="var_bins"></div></div>
+      <div class="eda-card"><h3>Churn rate by card ownership</h3><div class="eda-chart" data-draw="rate-chart" data-var="HasCrCard" data-source="var_bins summary"></div></div>
     </div>
   </section>
 
   <!-- ================= ACTIVE ================= -->
   <section class="eda-view" id="active" hidden>
-    <div class="eda-vhead"><span class="eda-eyebrow">범주형 변수 · 영향도 <span data-draw="v" data-fmt="text" data-source="importance" data-field="rank" data-where="var=IsActiveMember">—</span>위</span><h2>IsActiveMember · 활동 회원</h2><p class="eda-desc">고객이 현재 활동 중인 회원인지 여부입니다(1 = 활동).</p><button class="eda-btn" type="button" data-go="home">← 홈으로</button></div>
+    <div class="eda-vhead"><span class="eda-eyebrow">Categorical variable · Impact rank #<span data-draw="v" data-fmt="text" data-source="importance" data-field="rank" data-where="var=IsActiveMember">—</span></span><h2>IsActiveMember · Active member</h2><p class="eda-desc">Whether the customer is currently an active member (1 = active).</p><button class="eda-btn" type="button" data-go="home">← Back to home</button></div>
     <div class="eda-chips">
-      <div class="eda-chip"><span class="eda-label">비활동 회원 이탈률</span><b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=IsActiveMember_0">—</b></div>
-      <div class="eda-chip"><span class="eda-label">활동 회원 이탈률</span><b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=IsActiveMember_1">—</b></div>
-      <div class="eda-chip"><span class="eda-label">차이</span><b data-draw="v" data-fmt="pp" data-source="importance" data-field="gap_pp" data-where="var=IsActiveMember">—</b></div>
-      <div class="eda-chip"><span class="eda-label">IV (영향력)</span><b data-draw="v" data-fmt="iv" data-source="importance" data-field="iv" data-where="var=IsActiveMember">—</b></div>
+      <div class="eda-chip"><span class="eda-label">Inactive churn rate</span><b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=IsActiveMember_0">—</b></div>
+      <div class="eda-chip"><span class="eda-label">Active churn rate</span><b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=IsActiveMember_1">—</b></div>
+      <div class="eda-chip"><span class="eda-label">Gap</span><b data-draw="v" data-fmt="pp" data-source="importance" data-field="gap_pp" data-where="var=IsActiveMember">—</b></div>
+      <div class="eda-chip"><span class="eda-label">IV (impact)</span><b data-draw="v" data-fmt="iv" data-source="importance" data-field="iv" data-where="var=IsActiveMember">—</b></div>
     </div>
-    <p class="eda-find">고객이 비활동(<b data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=IsActiveMember_0">—</b>명)과 활동(<b data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=IsActiveMember_1">—</b>명)으로 거의 반반인데, 이탈률은 비활동 쪽이 2배 이상입니다. 규모가 커서 개선 효과도 큰 그룹입니다.</p>
+    <p class="eda-find">Customers split almost evenly between inactive (<b data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=IsActiveMember_0">—</b>) and active (<b data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=IsActiveMember_1">—</b>), yet inactive churn is more than double. A large group, so improvements pay off at scale.</p>
     <div class="eda-grid2">
-      <div class="eda-card"><h3>고객 분포</h3><div class="eda-chart" data-draw="dist-chart" data-var="IsActiveMember" data-source="var_bins"></div></div>
-      <div class="eda-card"><h3>활동 여부별 이탈률</h3><div class="eda-chart" data-draw="rate-chart" data-var="IsActiveMember" data-source="var_bins summary"></div></div>
+      <div class="eda-card"><h3>Customer distribution</h3><div class="eda-chart" data-draw="dist-chart" data-var="IsActiveMember" data-source="var_bins"></div></div>
+      <div class="eda-card"><h3>Churn rate by activity status</h3><div class="eda-chart" data-draw="rate-chart" data-var="IsActiveMember" data-source="var_bins summary"></div></div>
     </div>
   </section>
 
   <!-- ================= SALARY ================= -->
   <section class="eda-view" id="salary" hidden>
-    <div class="eda-vhead"><span class="eda-eyebrow">수치형 변수 · 영향도 <span data-draw="v" data-fmt="text" data-source="importance" data-field="rank" data-where="var=EstimatedSalary">—</span>위</span><h2>EstimatedSalary · 예상 연봉</h2><p class="eda-desc">고객의 예상 연봉입니다. "4만"은 40,000을 뜻합니다.</p><button class="eda-btn" type="button" data-go="home">← 홈으로</button></div>
+    <div class="eda-vhead"><span class="eda-eyebrow">Numeric variable · Impact rank #<span data-draw="v" data-fmt="text" data-source="importance" data-field="rank" data-where="var=EstimatedSalary">—</span></span><h2>EstimatedSalary · Estimated salary</h2><p class="eda-desc">Customer's estimated annual salary. "40k" means 40,000.</p><button class="eda-btn" type="button" data-go="home">← Back to home</button></div>
     <div class="eda-chips">
-      <div class="eda-chip"><span class="eda-label">평균 / 중앙값</span><b><span data-draw="v" data-fmt="num" data-source="var_stats" data-field="mean" data-where="var=EstimatedSalary">—</span> / <span data-draw="v" data-fmt="num" data-source="var_stats" data-field="median" data-where="var=EstimatedSalary">—</span></b></div>
-      <div class="eda-chip"><span class="eda-label">최댓값 (이상치)</span><b data-draw="v" data-fmt="num" data-source="var_stats" data-field="max" data-where="var=EstimatedSalary">—</b></div>
-      <div class="eda-chip"><span class="eda-label">평균 (이탈 / 유지)</span><b><span data-draw="v" data-fmt="num" data-source="var_stats" data-field="churn_mean" data-where="var=EstimatedSalary">—</span> / <span data-draw="v" data-fmt="num" data-source="var_stats" data-field="stay_mean" data-where="var=EstimatedSalary">—</span></b></div>
-      <div class="eda-chip"><span class="eda-label">IV (영향력)</span><b data-draw="v" data-fmt="iv" data-source="importance" data-field="iv" data-where="var=EstimatedSalary">—</b></div>
+      <div class="eda-chip"><span class="eda-label">Mean / median</span><b><span data-draw="v" data-fmt="num" data-source="var_stats" data-field="mean" data-where="var=EstimatedSalary">—</span> / <span data-draw="v" data-fmt="num" data-source="var_stats" data-field="median" data-where="var=EstimatedSalary">—</span></b></div>
+      <div class="eda-chip"><span class="eda-label">Max (outlier)</span><b data-draw="v" data-fmt="num" data-source="var_stats" data-field="max" data-where="var=EstimatedSalary">—</b></div>
+      <div class="eda-chip"><span class="eda-label">Mean (churned / retained)</span><b><span data-draw="v" data-fmt="num" data-source="var_stats" data-field="churn_mean" data-where="var=EstimatedSalary">—</span> / <span data-draw="v" data-fmt="num" data-source="var_stats" data-field="stay_mean" data-where="var=EstimatedSalary">—</span></b></div>
+      <div class="eda-chip"><span class="eda-label">IV (impact)</span><b data-draw="v" data-fmt="iv" data-source="importance" data-field="iv" data-where="var=EstimatedSalary">—</b></div>
     </div>
-    <p class="eda-find">연봉 구간별 이탈률은 거의 평평합니다. 최댓값은 다른 고객보다 훨씬 큰 이상치라, 평균을 쓸 때는 중앙값도 함께 확인해야 합니다.</p>
+    <p class="eda-find">Churn is nearly flat across salary bands. The max is a far outlier, so check the median alongside the mean.</p>
     <div class="eda-grid2">
-      <div class="eda-card"><h3>고객 분포</h3><div class="eda-chart" data-draw="dist-chart" data-var="EstimatedSalary" data-source="var_bins"></div></div>
-      <div class="eda-card"><h3>연봉 구간별 이탈률</h3><div class="eda-chart" data-draw="rate-chart" data-var="EstimatedSalary" data-source="var_bins summary"></div></div>
+      <div class="eda-card"><h3>Customer distribution</h3><div class="eda-chart" data-draw="dist-chart" data-var="EstimatedSalary" data-source="var_bins"></div></div>
+      <div class="eda-card"><h3>Churn rate by salary band</h3><div class="eda-chart" data-draw="rate-chart" data-var="EstimatedSalary" data-source="var_bins summary"></div></div>
     </div>
   </section>
 
 
   <!-- ================= COMBINATIONS ================= -->
   <section class="eda-view" id="combo-ga" hidden>
-    <div class="eda-vhead"><span class="eda-eyebrow">변수 조합 · 2개</span><h2>성별 × 나이</h2><p class="eda-desc">남성도 나이가 많아질수록 이탈률이 높아질까?</p><button class="eda-btn" type="button" data-go="home">← 홈으로</button></div>
+    <div class="eda-vhead"><span class="eda-eyebrow">Combination · 2 variables</span><h2>Gender × Age</h2><p class="eda-desc">Does churn rise with age for men too?</p><button class="eda-btn" type="button" data-go="home">← Back to home</button></div>
     <div class="eda-combo">
-      <div class="eda-card"><div class="eda-cardtitle"><h3>연령대별 이탈률: 여성 vs 남성</h3><span class="eda-small">점선 = 전체 평균 · 빈 점 = 고객 50명 미만</span></div><div class="eda-chart combo dash-skeleton" data-draw="combo-line" data-combo="ga" data-source="combos summary"></div></div>
-      <aside class="eda-card eda-ncard"><h3>해석</h3><ol class="eda-notes">
-        <li><span>남녀 모두 <b>나이가 들수록 이탈률이 오르고</b> 50대에서 가장 높습니다.</span></li>
-        <li><span>남성: 30대 <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=ga_m_a1">—</b> → 50대 <b class="hi" data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=ga_m_a3">—</b></span></li>
-        <li><span>여성: 30대 <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=ga_f_a1">—</b> → 50대 <b class="hi" data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=ga_f_a3">—</b></span></li>
-        <li><span><b>모든 연령대에서 여성이 남성보다 높습니다.</b></span></li>
-        <li><span>60세 이상은 다시 낮아지지만 고객이 적어(남성 <b data-draw="v" data-fmt="int" data-source="combos" data-field="customers" data-where="key=ga_m_a4">—</b>명) 참고만 하세요.</span></li>
-      </ol><p class="eda-small">이탈률 = 그룹 이탈 고객 ÷ 그룹 고객 · 상관관계이며 원인은 아닙니다</p></aside>
+      <div class="eda-card"><div class="eda-cardtitle"><h3>Churn rate by age: female vs male</h3><span class="eda-small">Dashed line = overall average · Hollow dot = under 50 customers</span></div><div class="eda-chart combo dash-skeleton" data-draw="combo-line" data-combo="ga" data-source="combos summary"></div></div>
+      <aside class="eda-card eda-ncard"><h3>Takeaways</h3><ol class="eda-notes">
+        <li><span>For both, <b>churn rises with age</b> and peaks in the 50s.</span></li>
+        <li><span>Men: 30s <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=ga_m_a1">—</b> → 50s <b class="hi" data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=ga_m_a3">—</b></span></li>
+        <li><span>Women: 30s <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=ga_f_a1">—</b> → 50s <b class="hi" data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=ga_f_a3">—</b></span></li>
+        <li><span><b>Women churn more than men in every age group.</b></span></li>
+        <li><span>60+ dips again, but the group is small (<b data-draw="v" data-fmt="int" data-source="combos" data-field="customers" data-where="key=ga_m_a4">—</b> men), so treat as indicative.</span></li>
+      </ol><p class="eda-small">Churn rate = churned ÷ customers in group · Correlation, not causation</p></aside>
     </div>
   </section>
 
   <section class="eda-view" id="combo-gg" hidden>
-    <div class="eda-vhead"><span class="eda-eyebrow">변수 조합 · 2개</span><h2>성별 × 국가</h2><p class="eda-desc">어느 나라의 어떤 성별이 가장 많이 떠날까?</p><button class="eda-btn" type="button" data-go="home">← 홈으로</button></div>
+    <div class="eda-vhead"><span class="eda-eyebrow">Combination · 2 variables</span><h2>Gender × Country</h2><p class="eda-desc">Which country and gender churn the most?</p><button class="eda-btn" type="button" data-go="home">← Back to home</button></div>
     <div class="eda-combo">
-      <div class="eda-card"><div class="eda-cardtitle"><h3>국가별 이탈률: 여성 vs 남성</h3><span class="eda-small">점선 = 전체 평균</span></div><div class="eda-chart combo dash-skeleton" data-draw="combo-bars" data-combo="gg" data-source="combos summary"></div></div>
-      <aside class="eda-card eda-ncard"><h3>해석</h3><ol class="eda-notes">
-        <li><span>세 나라 모두 <b>여성 이탈률이 남성의 약 2배</b>입니다.</span></li>
-        <li><span>독일 여성 <b class="hi" data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=gg_f_de">—</b>: 두 명 중 한 명이 이탈합니다.</span></li>
-        <li><span>독일 남성 <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=gg_m_de">—</b>도 프랑스 여성 <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=gg_f_fr">—</b>보다 높습니다.</span></li>
-        <li><span>국가와 성별 효과가 <b>겹치면서 더 커집니다.</b></span></li>
-        <li><span>우선 대상: 독일 여성 <b data-draw="v" data-fmt="int" data-source="combos" data-field="customers" data-where="key=gg_f_de">—</b>명</span></li>
-      </ol><p class="eda-small">이탈률 = 그룹 이탈 고객 ÷ 그룹 고객 · 상관관계이며 원인은 아닙니다</p></aside>
+      <div class="eda-card"><div class="eda-cardtitle"><h3>Churn rate by country: female vs male</h3><span class="eda-small">Dashed line = overall average</span></div><div class="eda-chart combo dash-skeleton" data-draw="combo-bars" data-combo="gg" data-source="combos summary"></div></div>
+      <aside class="eda-card eda-ncard"><h3>Takeaways</h3><ol class="eda-notes">
+        <li><span>In all three countries, <b>women churn about twice as much as men</b>.</span></li>
+        <li><span>German women: <b class="hi" data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=gg_f_de">—</b>, roughly one in two churn.</span></li>
+        <li><span>German men (<b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=gg_m_de">—</b>) churn more than French women (<b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=gg_f_fr">—</b>).</span></li>
+        <li><span>Country and gender effects <b>compound each other.</b></span></li>
+        <li><span>Priority segment: German women, <b data-draw="v" data-fmt="int" data-source="combos" data-field="customers" data-where="key=gg_f_de">—</b> customers</span></li>
+      </ol><p class="eda-small">Churn rate = churned ÷ customers in group · Correlation, not causation</p></aside>
     </div>
   </section>
 
   <section class="eda-view" id="combo-aa" hidden>
-    <div class="eda-vhead"><span class="eda-eyebrow">변수 조합 · 2개</span><h2>활동 회원 × 나이</h2><p class="eda-desc">활동 회원이면 나이가 많아도 덜 떠날까?</p><button class="eda-btn" type="button" data-go="home">← 홈으로</button></div>
+    <div class="eda-vhead"><span class="eda-eyebrow">Combination · 2 variables</span><h2>Active member × Age</h2><p class="eda-desc">Do active members churn less, even at older ages?</p><button class="eda-btn" type="button" data-go="home">← Back to home</button></div>
     <div class="eda-combo">
-      <div class="eda-card"><div class="eda-cardtitle"><h3>연령대별 이탈률: 비활동 vs 활동</h3><span class="eda-small">점선 = 전체 평균 · 빈 점 = 고객 50명 미만</span></div><div class="eda-chart combo dash-skeleton" data-draw="combo-line" data-combo="aa" data-source="combos summary"></div></div>
-      <aside class="eda-card eda-ncard"><h3>해석</h3><ol class="eda-notes">
-        <li><span>모든 연령대에서 <b>비활동 회원이 더 많이 이탈</b>합니다.</span></li>
-        <li><span>50대: 비활동 <b class="hi" data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=aa_ina_a3">—</b> vs 활동 <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=aa_act_a3">—</b></span></li>
-        <li><span>30대까지는 둘 다 낮습니다(비활동 30대 <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=aa_ina_a1">—</b>).</span></li>
-        <li><span>60세 이상 활동 회원은 <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=aa_act_a4">—</b>로 크게 낮아집니다.</span></li>
-        <li><span><b>40~50대 비활동 회원</b>을 다시 활동하게 만드는 효과가 가장 큽니다.</span></li>
-      </ol><p class="eda-small">이탈률 = 그룹 이탈 고객 ÷ 그룹 고객 · 상관관계이며 원인은 아닙니다</p></aside>
+      <div class="eda-card"><div class="eda-cardtitle"><h3>Churn rate by age: inactive vs active</h3><span class="eda-small">Dashed line = overall average · Hollow dot = under 50 customers</span></div><div class="eda-chart combo dash-skeleton" data-draw="combo-line" data-combo="aa" data-source="combos summary"></div></div>
+      <aside class="eda-card eda-ncard"><h3>Takeaways</h3><ol class="eda-notes">
+        <li><span><b>Inactive members churn more</b> in every age group.</span></li>
+        <li><span>50s: inactive <b class="hi" data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=aa_ina_a3">—</b> vs active <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=aa_act_a3">—</b></span></li>
+        <li><span>Both stay low through the 30s (inactive 30s: <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=aa_ina_a1">—</b>).</span></li>
+        <li><span>Active members 60+ drop sharply to <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=aa_act_a4">—</b>.</span></li>
+        <li><span>Re-engaging <b>inactive members in their 40s–50s</b> has the biggest payoff.</span></li>
+      </ol><p class="eda-small">Churn rate = churned ÷ customers in group · Correlation, not causation</p></aside>
     </div>
   </section>
 
   <section class="eda-view" id="combo-pa" hidden>
-    <div class="eda-vhead"><span class="eda-eyebrow">변수 조합 · 2개</span><h2>활동 회원 × 상품 수</h2><p class="eda-desc">상품 수의 효과는 활동 여부와 상관없이 나타날까?</p><button class="eda-btn" type="button" data-go="home">← 홈으로</button></div>
+    <div class="eda-vhead"><span class="eda-eyebrow">Combination · 2 variables</span><h2>Active member × Products</h2><p class="eda-desc">Does the product-count effect hold regardless of activity?</p><button class="eda-btn" type="button" data-go="home">← Back to home</button></div>
     <div class="eda-combo">
-      <div class="eda-card"><div class="eda-cardtitle"><h3>상품 수별 이탈률: 비활동 vs 활동</h3><span class="eda-small">점선 = 전체 평균</span></div><div class="eda-chart combo dash-skeleton" data-draw="combo-bars" data-combo="pa" data-source="combos summary"></div></div>
-      <aside class="eda-card eda-ncard"><h3>해석</h3><ol class="eda-notes">
-        <li><span>상품 2개는 활동 여부와 관계없이 낮습니다(<b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=pa_ina_p2">—</b> / <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=pa_act_p2">—</b>).</span></li>
-        <li><span><b>상품 1개 + 비활동</b>은 <b class="hi" data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=pa_ina_p1">—</b>: 둘 중 한 명이 이탈합니다.</span></li>
-        <li><span>이 그룹은 <b data-draw="v" data-fmt="int" data-source="combos" data-field="customers" data-where="key=pa_ina_p1">—</b>명으로 규모도 가장 큽니다.</span></li>
-        <li><span>3개 이상은 활동해도 <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=pa_act_p3">—</b>지만 고객이 <b data-draw="v" data-fmt="int" data-source="combos" data-field="customers" data-where="key=pa_act_p3">—</b>명뿐입니다.</span></li>
-        <li><span><b>상품 1개 → 2개 전환</b>이 가장 큰 개선 포인트로 보입니다.</span></li>
-      </ol><p class="eda-small">이탈률 = 그룹 이탈 고객 ÷ 그룹 고객 · 상관관계이며 원인은 아닙니다</p></aside>
+      <div class="eda-card"><div class="eda-cardtitle"><h3>Churn rate by products: inactive vs active</h3><span class="eda-small">Dashed line = overall average</span></div><div class="eda-chart combo dash-skeleton" data-draw="combo-bars" data-combo="pa" data-source="combos summary"></div></div>
+      <aside class="eda-card eda-ncard"><h3>Takeaways</h3><ol class="eda-notes">
+        <li><span>2 products stays low either way (<b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=pa_ina_p2">—</b> / <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=pa_act_p2">—</b>).</span></li>
+        <li><span><b>1 product + inactive</b>: <b class="hi" data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=pa_ina_p1">—</b>, one in two churn.</span></li>
+        <li><span>It is also the largest group, at <b data-draw="v" data-fmt="int" data-source="combos" data-field="customers" data-where="key=pa_ina_p1">—</b> customers.</span></li>
+        <li><span>3+ products churn at <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=pa_act_p3">—</b> even when active, but only <b data-draw="v" data-fmt="int" data-source="combos" data-field="customers" data-where="key=pa_act_p3">—</b> customers.</span></li>
+        <li><span><b>Moving 1-product customers to 2</b> looks like the biggest lever.</span></li>
+      </ol><p class="eda-small">Churn rate = churned ÷ customers in group · Correlation, not causation</p></aside>
     </div>
   </section>
 
   <section class="eda-view" id="combo-ap" hidden>
-    <div class="eda-vhead"><span class="eda-eyebrow">변수 조합 · 2개</span><h2>상품 수 × 나이</h2><p class="eda-desc">나이와 상품 수가 겹치면 위험이 얼마나 커질까?</p><button class="eda-btn" type="button" data-go="home">← 홈으로</button></div>
+    <div class="eda-vhead"><span class="eda-eyebrow">Combination · 2 variables</span><h2>Products × Age</h2><p class="eda-desc">How much does risk grow when age and product count combine?</p><button class="eda-btn" type="button" data-go="home">← Back to home</button></div>
     <div class="eda-combo">
-      <div class="eda-card"><div class="eda-cardtitle"><h3>상품 수 × 연령대 이탈률 히트맵</h3><span class="eda-small">칸 아래 숫자 = 고객 수</span></div><div class="eda-chart combo dash-skeleton" data-draw="combo-heat" data-combo="ap" data-source="combos summary"></div></div>
-      <aside class="eda-card eda-ncard"><h3>해석</h3><ol class="eda-notes">
-        <li><span>칸이 <b>밝을수록 이탈률이 높습니다.</b></span></li>
-        <li><span>상품 2개 줄은 40대까지 <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=ap_p2_a2">—</b> 이하로 안정적입니다.</span></li>
-        <li><span>상품 1개 + 50대: <b class="hi" data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=ap_p1_a3">—</b> (<b data-draw="v" data-fmt="int" data-source="combos" data-field="customers" data-where="key=ap_p1_a3">—</b>명)</span></li>
-        <li><span>3개 이상 줄은 칸마다 고객이 적어 참고만 하세요.</span></li>
-        <li><span><b>나이와 상품 수 위험이 겹치면</b> 이탈이 급격히 늘어납니다.</span></li>
-      </ol><p class="eda-small">이탈률 = 그룹 이탈 고객 ÷ 그룹 고객 · 상관관계이며 원인은 아닙니다</p></aside>
+      <div class="eda-card"><div class="eda-cardtitle"><h3>Churn heatmap: products × age group</h3><span class="eda-small">Number under each cell = customers</span></div><div class="eda-chart combo dash-skeleton" data-draw="combo-heat" data-combo="ap" data-source="combos summary"></div></div>
+      <aside class="eda-card eda-ncard"><h3>Takeaways</h3><ol class="eda-notes">
+        <li><span><b>Brighter cells mean higher churn.</b></span></li>
+        <li><span>The 2-product row stays at or below <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=ap_p2_a2">—</b> through the 40s.</span></li>
+        <li><span>1 product + 50s: <b class="hi" data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=ap_p1_a3">—</b> (<b data-draw="v" data-fmt="int" data-source="combos" data-field="customers" data-where="key=ap_p1_a3">—</b> customers)</span></li>
+        <li><span>Cells in the 3+ row are small, so treat as indicative.</span></li>
+        <li><span>Churn jumps <b>when age and product risks overlap</b>.</span></li>
+      </ol><p class="eda-small">Churn rate = churned ÷ customers in group · Correlation, not causation</p></aside>
     </div>
   </section>
 
   <section class="eda-view" id="combo-geoa" hidden>
-    <div class="eda-vhead"><span class="eda-eyebrow">변수 조합 · 2개</span><h2>국가 × 나이</h2><p class="eda-desc">독일의 높은 이탈률은 나이 때문일까?</p><button class="eda-btn" type="button" data-go="home">← 홈으로</button></div>
+    <div class="eda-vhead"><span class="eda-eyebrow">Combination · 2 variables</span><h2>Country × Age</h2><p class="eda-desc">Is Germany's high churn explained by age?</p><button class="eda-btn" type="button" data-go="home">← Back to home</button></div>
     <div class="eda-combo">
-      <div class="eda-card"><div class="eda-cardtitle"><h3>연령대별 이탈률: 국가별</h3><span class="eda-small">점선 = 전체 평균 · 빈 점 = 고객 50명 미만</span></div><div class="eda-chart combo dash-skeleton" data-draw="combo-line" data-combo="geoa" data-source="combos summary"></div></div>
-      <aside class="eda-card eda-ncard"><h3>해석</h3><ol class="eda-notes">
-        <li><span>세 나라 모두 <b>50대에서 가장 높은</b> 같은 모양입니다.</span></li>
-        <li><span>독일은 모든 연령대에서 가장 높습니다(50대 <b class="hi" data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=geoa_de_a3">—</b>).</span></li>
-        <li><span>50대 프랑스 <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=geoa_fr_a3">—</b>와 스페인 <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=geoa_es_a3">—</b>은 거의 같습니다.</span></li>
-        <li><span>국가 차이는 <b>나이로 설명되지 않는 별도 요인</b>입니다.</span></li>
-        <li><span>핵심 타깃: 독일 40대 <b data-draw="v" data-fmt="int" data-source="combos" data-field="customers" data-where="key=geoa_de_a2">—</b>명 · 50대 <b data-draw="v" data-fmt="int" data-source="combos" data-field="customers" data-where="key=geoa_de_a3">—</b>명</span></li>
-      </ol><p class="eda-small">이탈률 = 그룹 이탈 고객 ÷ 그룹 고객 · 상관관계이며 원인은 아닙니다</p></aside>
+      <div class="eda-card"><div class="eda-cardtitle"><h3>Churn rate by age, by country</h3><span class="eda-small">Dashed line = overall average · Hollow dot = under 50 customers</span></div><div class="eda-chart combo dash-skeleton" data-draw="combo-line" data-combo="geoa" data-source="combos summary"></div></div>
+      <aside class="eda-card eda-ncard"><h3>Takeaways</h3><ol class="eda-notes">
+        <li><span>All three countries share one shape, <b>peaking in the 50s</b>.</span></li>
+        <li><span>Germany is highest in every age group (50s: <b class="hi" data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=geoa_de_a3">—</b>).</span></li>
+        <li><span>In the 50s, France (<b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=geoa_fr_a3">—</b>) and Spain (<b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=geoa_es_a3">—</b>) are nearly equal.</span></li>
+        <li><span>The country gap is <b>a separate factor, not explained by age</b>.</span></li>
+        <li><span>Key target: Germany 40s, <b data-draw="v" data-fmt="int" data-source="combos" data-field="customers" data-where="key=geoa_de_a2">—</b> · 50s, <b data-draw="v" data-fmt="int" data-source="combos" data-field="customers" data-where="key=geoa_de_a3">—</b> customers</span></li>
+      </ol><p class="eda-small">Churn rate = churned ÷ customers in group · Correlation, not causation</p></aside>
     </div>
   </section>
 
   <section class="eda-view" id="combo-bp" hidden>
-    <div class="eda-vhead"><span class="eda-eyebrow">변수 조합 · 2개</span><h2>계좌 잔액 × 상품 수</h2><p class="eda-desc">잔액이 있는 고객이 정말 더 많이 떠날까?</p><button class="eda-btn" type="button" data-go="home">← 홈으로</button></div>
+    <div class="eda-vhead"><span class="eda-eyebrow">Combination · 2 variables</span><h2>Balance × Products</h2><p class="eda-desc">Do customers with a balance really churn more?</p><button class="eda-btn" type="button" data-go="home">← Back to home</button></div>
     <div class="eda-combo">
-      <div class="eda-card"><div class="eda-cardtitle"><h3>상품 수별 이탈률: 잔액 0 vs 잔액 있음</h3><span class="eda-small">점선 = 전체 평균</span></div><div class="eda-chart combo dash-skeleton" data-draw="combo-bars" data-combo="bp" data-source="combos summary"></div></div>
-      <aside class="eda-card eda-ncard"><h3>해석</h3><ol class="eda-notes">
-        <li><span>잔액만 보면 '잔액 있음'이 더 이탈합니다(<b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=bal_all_b1">—</b> vs <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=bal_all_b0">—</b>).</span></li>
-        <li><span>그런데 상품 1개끼리 보면 <b>잔액 0이 더 높습니다</b>(<b class="hi" data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=bp_b0_p1">—</b> vs <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=bp_b1_p1">—</b>).</span></li>
-        <li><span>잔액 0 고객 대부분(<b data-draw="v" data-fmt="int" data-source="combos" data-field="customers" data-where="key=bp_b0_p2">—</b>명)이 이탈이 적은 상품 2개라서 생긴 착시입니다.</span></li>
-        <li><span>이렇게 방향이 뒤집히는 현상을 <b>심슨의 역설</b>이라고 합니다.</span></li>
-        <li><span>변수 하나만 보고 결론 내리지 말고 함께 쪼개 보세요.</span></li>
-      </ol><p class="eda-small">이탈률 = 그룹 이탈 고객 ÷ 그룹 고객 · 상관관계이며 원인은 아닙니다</p></aside>
+      <div class="eda-card"><div class="eda-cardtitle"><h3>Churn rate by products: zero balance vs has balance</h3><span class="eda-small">Dashed line = overall average</span></div><div class="eda-chart combo dash-skeleton" data-draw="combo-bars" data-combo="bp" data-source="combos summary"></div></div>
+      <aside class="eda-card eda-ncard"><h3>Takeaways</h3><ol class="eda-notes">
+        <li><span>By balance alone, "Has balance" churns more (<b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=bal_all_b1">—</b> vs <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=bal_all_b0">—</b>).</span></li>
+        <li><span>But among 1-product customers, <b>zero balance is higher</b> (<b class="hi" data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=bp_b0_p1">—</b> vs <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=bp_b1_p1">—</b>).</span></li>
+        <li><span>Why: most zero-balance customers (<b data-draw="v" data-fmt="int" data-source="combos" data-field="customers" data-where="key=bp_b0_p2">—</b>) hold 2 products, a low-churn group.</span></li>
+        <li><span>This reversal is known as <b>Simpson's paradox</b>.</span></li>
+        <li><span>Don't conclude from one variable; segment by several.</span></li>
+      </ol><p class="eda-small">Churn rate = churned ÷ customers in group · Correlation, not causation</p></aside>
     </div>
   </section>
 
   <section class="eda-view" id="combo-ta" hidden>
-    <div class="eda-vhead"><span class="eda-eyebrow">변수 조합 · 2개</span><h2>활동 회원 × 거래 기간</h2><p class="eda-desc">오래 거래한 고객은 덜 떠날까?</p><button class="eda-btn" type="button" data-go="home">← 홈으로</button></div>
+    <div class="eda-vhead"><span class="eda-eyebrow">Combination · 2 variables</span><h2>Active member × Tenure</h2><p class="eda-desc">Do long-tenured customers churn less?</p><button class="eda-btn" type="button" data-go="home">← Back to home</button></div>
     <div class="eda-combo">
-      <div class="eda-card"><div class="eda-cardtitle"><h3>거래 기간별 이탈률: 비활동 vs 활동</h3><span class="eda-small">점선 = 전체 평균</span></div><div class="eda-chart combo dash-skeleton" data-draw="combo-line" data-combo="ta" data-source="combos summary"></div></div>
-      <aside class="eda-card eda-ncard"><h3>해석</h3><ol class="eda-notes">
-        <li><span>거래 기간이 길어져도 <b>이탈률은 거의 그대로</b>입니다.</span></li>
-        <li><span>비활동: 2~4년 <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=ta_ina_t1">—</b> → 8~10년 <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=ta_ina_t3">—</b></span></li>
-        <li><span>활동: 2~4년 <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=ta_act_t1">—</b> → 8~10년 <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=ta_act_t3">—</b></span></li>
-        <li><span>가입 0~1년 비활동 고객만 <b class="hi" data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=ta_ina_t0">—</b>로 조금 높습니다.</span></li>
-        <li><span><b>오래된 고객도 안심 금물</b>: 기간보다 활동 여부가 중요합니다.</span></li>
-      </ol><p class="eda-small">이탈률 = 그룹 이탈 고객 ÷ 그룹 고객 · 상관관계이며 원인은 아닙니다</p></aside>
+      <div class="eda-card"><div class="eda-cardtitle"><h3>Churn rate by tenure: inactive vs active</h3><span class="eda-small">Dashed line = overall average</span></div><div class="eda-chart combo dash-skeleton" data-draw="combo-line" data-combo="ta" data-source="combos summary"></div></div>
+      <aside class="eda-card eda-ncard"><h3>Takeaways</h3><ol class="eda-notes">
+        <li><span><b>Churn barely changes</b> as tenure grows.</span></li>
+        <li><span>Inactive: 2–4 yrs <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=ta_ina_t1">—</b> → 8–10 yrs <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=ta_ina_t3">—</b></span></li>
+        <li><span>Active: 2–4 yrs <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=ta_act_t1">—</b> → 8–10 yrs <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=ta_act_t3">—</b></span></li>
+        <li><span>Only inactive customers in years 0–1 run higher, at <b class="hi" data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=ta_ina_t0">—</b>.</span></li>
+        <li><span><b>Long tenure is no safety net</b>: activity matters more.</span></li>
+      </ol><p class="eda-small">Churn rate = churned ÷ customers in group · Correlation, not causation</p></aside>
     </div>
   </section>
 
   <section class="eda-view" id="combo-gga" hidden>
-    <div class="eda-vhead"><span class="eda-eyebrow">변수 조합 · 3개</span><h2>국가 × 성별 × 활동 회원</h2><p class="eda-desc">세 변수를 모두 겹치면 누가 가장 위험할까?</p><button class="eda-btn" type="button" data-go="home">← 홈으로</button></div>
+    <div class="eda-vhead"><span class="eda-eyebrow">Combination · 3 variables</span><h2>Country × Gender × Active member</h2><p class="eda-desc">Combining all three, who is most at risk?</p><button class="eda-btn" type="button" data-go="home">← Back to home</button></div>
     <div class="eda-combo">
-      <div class="eda-card"><div class="eda-cardtitle"><h3>국가 × 성별·활동 이탈률 히트맵</h3><span class="eda-small">칸 아래 숫자 = 고객 수</span></div><div class="eda-chart combo dash-skeleton" data-draw="combo-heat" data-combo="gga" data-source="combos summary"></div></div>
-      <aside class="eda-card eda-ncard"><h3>해석</h3><ol class="eda-notes">
-        <li><span>가장 위험: <b>독일·여성·비활동</b> <b class="hi" data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=gga_de_fi">—</b></span></li>
-        <li><span>가장 안전: 프랑스·남성·활동 <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=gga_fr_ma">—</b></span></li>
-        <li><span>어느 나라든 <b>'여성·비활동'</b> 칸이 가장 높습니다.</span></li>
-        <li><span>독일은 '남성·활동'도 <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=gga_de_ma">—</b>로 전체 평균 수준입니다.</span></li>
-        <li><span>변수를 3개 겹치면 <b>타깃이 더 좁고 정확</b>해집니다.</span></li>
-      </ol><p class="eda-small">이탈률 = 그룹 이탈 고객 ÷ 그룹 고객 · 상관관계이며 원인은 아닙니다</p></aside>
+      <div class="eda-card"><div class="eda-cardtitle"><h3>Churn heatmap: country × gender·activity</h3><span class="eda-small">Number under each cell = customers</span></div><div class="eda-chart combo dash-skeleton" data-draw="combo-heat" data-combo="gga" data-source="combos summary"></div></div>
+      <aside class="eda-card eda-ncard"><h3>Takeaways</h3><ol class="eda-notes">
+        <li><span>Highest risk: <b>Germany · Female · Inactive</b> <b class="hi" data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=gga_de_fi">—</b></span></li>
+        <li><span>Lowest risk: France · Male · Active <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=gga_fr_ma">—</b></span></li>
+        <li><span>In every country, the <b>Female·Inactive</b> row is highest.</span></li>
+        <li><span>In Germany, even Male·Active is <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=gga_de_ma">—</b>, around the overall average.</span></li>
+        <li><span>Three variables make <b>targeting narrower and sharper</b>.</span></li>
+      </ol><p class="eda-small">Churn rate = churned ÷ customers in group · Correlation, not causation</p></aside>
     </div>
   </section>
 
   <section class="eda-view" id="combo-gaa" hidden>
-    <div class="eda-vhead"><span class="eda-eyebrow">변수 조합 · 3개</span><h2>성별 × 나이 × 활동 회원</h2><p class="eda-desc">남녀 차이와 활동 여부 차이 중 무엇이 더 클까?</p><button class="eda-btn" type="button" data-go="home">← 홈으로</button></div>
+    <div class="eda-vhead"><span class="eda-eyebrow">Combination · 3 variables</span><h2>Gender × Age × Active member</h2><p class="eda-desc">Which gap is bigger: gender or activity?</p><button class="eda-btn" type="button" data-go="home">← Back to home</button></div>
     <div class="eda-combo">
-      <div class="eda-card"><div class="eda-cardtitle"><h3>연령대별 이탈률: 성별 × 활동 여부</h3><span class="eda-small">색 = 성별 · 실선 = 비활동, 점선 = 활동 · 빈 점 = 50명 미만</span></div><div class="eda-chart combo dash-skeleton" data-draw="combo-line" data-combo="gaa" data-source="combos summary"></div></div>
-      <aside class="eda-card eda-ncard"><h3>해석</h3><ol class="eda-notes">
-        <li><span>50대 비활동: 여성 <b class="hi" data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=gaa_fi_a3">—</b>, 남성 <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=gaa_mi_a3">—</b>로 거의 다 떠납니다.</span></li>
-        <li><span>같은 50대 남성이라도 활동 회원은 <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=gaa_ma_a3">—</b>입니다.</span></li>
-        <li><span>50대에서는 <b>성별보다 활동 여부 차이가 더 큽니다.</b></span></li>
-        <li><span>60세 이상 활동 회원은 크게 낮아집니다(남성 <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=gaa_ma_a4">—</b>).</span></li>
-        <li><span>60세 이상 비활동은 고객이 적어(남성 <b data-draw="v" data-fmt="int" data-source="combos" data-field="customers" data-where="key=gaa_mi_a4">—</b>명) 참고만 하세요.</span></li>
-      </ol><p class="eda-small">이탈률 = 그룹 이탈 고객 ÷ 그룹 고객 · 상관관계이며 원인은 아닙니다</p></aside>
+      <div class="eda-card"><div class="eda-cardtitle"><h3>Churn rate by age: gender × activity</h3><span class="eda-small">Color = gender · Solid = inactive, dashed = active · Hollow dot = under 50</span></div><div class="eda-chart combo dash-skeleton" data-draw="combo-line" data-combo="gaa" data-source="combos summary"></div></div>
+      <aside class="eda-card eda-ncard"><h3>Takeaways</h3><ol class="eda-notes">
+        <li><span>Inactive 50s: women <b class="hi" data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=gaa_fi_a3">—</b>, men <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=gaa_mi_a3">—</b>; nearly all churn.</span></li>
+        <li><span>Active men in their 50s churn at just <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=gaa_ma_a3">—</b>.</span></li>
+        <li><span>In the 50s, <b>activity matters more than gender.</b></span></li>
+        <li><span>Active members 60+ drop sharply (men: <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=gaa_ma_a4">—</b>).</span></li>
+        <li><span>Inactive 60+ is a small group (<b data-draw="v" data-fmt="int" data-source="combos" data-field="customers" data-where="key=gaa_mi_a4">—</b> men), so treat as indicative.</span></li>
+      </ol><p class="eda-small">Churn rate = churned ÷ customers in group · Correlation, not causation</p></aside>
     </div>
   </section>
 
   <details id="notes">
-    <summary>데이터와 분석 방법</summary>
-    <p class="eda-note">데이터: churn_train.csv(15,000행). churn_test.csv에는 Exited 값이 없어 제외했습니다. 이탈률 = 그룹의 이탈 고객 수 ÷ 그룹 고객 수. 숫자형 변수는 구간으로 나눠 이탈률과 IV를 계산했고, 최고–최저 차이는 고객 100명 이상인 구간만 비교했습니다. 이 데이터는 Kaggle Playground 대회용 합성 데이터로 보이며(고객 ID 중복, 깨진 성 표기), 결론을 실제 은행에 그대로 적용하기는 어렵습니다.</p>
+    <summary>Data and method</summary>
+    <p class="eda-note">Data: churn_train.csv (15,000 rows). churn_test.csv was excluded because it has no Exited values. Churn rate = churned customers ÷ customers in the group. Numeric variables were binned to compute churn rate and IV; the high–low gap compares only bins with 100+ customers. The data appears to be synthetic, built for a Kaggle Playground competition (duplicate customer IDs, garbled surnames), so conclusions may not transfer directly to a real bank.</p>
   </details>
 </div>
 
@@ -575,7 +575,7 @@ window.EDA = (function () {
   const F = {
     int: d3.format(','),
     pct: (v) => d3.format('.1f')(v) + '%',
-    pp: (v) => d3.format('.1f')(v) + '%p',
+    pp: (v) => d3.format('.1f')(v) + ' pp',
     iv: d3.format('.3f'),
     num: (v) => (Number.isInteger(v) ? d3.format(',')(v) : d3.format(',.1f')(v)),
     text: (v) => String(v)
@@ -588,7 +588,7 @@ window.EDA = (function () {
     el.classList.remove('dash-skeleton');
     if (d.status === 'error' || d.status === 'missing') {
       el.replaceChildren();
-      const s = document.createElement('span'); s.className = 'eda-err'; s.textContent = '데이터를 불러오지 못했습니다.'; el.append(s);
+      const s = document.createElement('span'); s.className = 'eda-err'; s.textContent = 'Could not load data.'; el.append(s);
       return null;
     }
     if (d.status !== 'ok' || !Array.isArray(d.data) || !d.data.length) { el.textContent = '—'; return null; }
@@ -694,8 +694,8 @@ document.querySelectorAll('[data-badge]').forEach((s) => { s.style.background = 
 // ---------- Calculations (all from churn_train.csv) ----------
 dash.calc('summary', {
   inputs: ['customers'],
-  title: '전체 요약',
-  description: '전체 고객 수, 이탈·유지 고객 수와 비율, 고유 ID·성 개수',
+  title: 'Overall summary',
+  description: 'Total customers, churned and retained counts and rates, unique IDs and surnames',
   fn: (customers) => {
     const n = customers.length;
     const exited = customers.filter((r) => +r.Exited === 1).length;
@@ -715,21 +715,21 @@ dash.calc('summary', {
 
 dash.calc('var_bins', {
   inputs: ['customers'],
-  title: '변수별 구간 이탈률',
-  description: '각 변수를 구간(또는 값)으로 나눈 고객 수, 이탈 고객 수, 이탈률(%)',
+  title: 'Churn rate by variable bin',
+  description: 'Customers, churned customers and churn rate (%) for each variable, split into bins (or values)',
   fn: (customers) => {
     const pick = (i, labels) => [i, labels[i]];
     const B = {
-      CreditScore: (r) => { const c = +r.CreditScore; return pick(c < 500 ? 0 : c < 600 ? 1 : c < 700 ? 2 : c < 800 ? 3 : 4, ['~499', '500대', '600대', '700대', '800+']); },
-      Geography: (r) => pick(['France', 'Germany', 'Spain'].indexOf(r.Geography), ['프랑스', '독일', '스페인']),
-      Gender: (r) => pick(r.Gender === 'Female' ? 0 : 1, ['여성', '남성']),
-      Age: (r) => { const a = +r.Age; return pick(a < 30 ? 0 : a < 40 ? 1 : a < 50 ? 2 : a < 60 ? 3 : a < 70 ? 4 : 5, ['~29세', '30대', '40대', '50대', '60대', '70세+']); },
-      Tenure: (r) => { const t = Math.round(+r.Tenure); return [t, t + '년']; },
-      Balance: (r) => { const b = +r.Balance; return pick(b === 0 ? 0 : b < 100000 ? 1 : b < 125000 ? 2 : b < 150000 ? 3 : 4, ['0', '~10만', '10~12.5만', '12.5~15만', '15만+']); },
-      NumOfProducts: (r) => { const p = Math.round(+r.NumOfProducts); return [p, p + '개']; },
-      HasCrCard: (r) => pick(Math.round(+r.HasCrCard), ['미보유', '보유']),
-      IsActiveMember: (r) => pick(Math.round(+r.IsActiveMember), ['비활동', '활동']),
-      EstimatedSalary: (r) => { const s = +r.EstimatedSalary; return pick(s < 40000 ? 0 : s < 80000 ? 1 : s < 120000 ? 2 : s < 160000 ? 3 : 4, ['~4만', '4~8만', '8~12만', '12~16만', '16만+']); }
+      CreditScore: (r) => { const c = +r.CreditScore; return pick(c < 500 ? 0 : c < 600 ? 1 : c < 700 ? 2 : c < 800 ? 3 : 4, ['~499', '500s', '600s', '700s', '800+']); },
+      Geography: (r) => pick(['France', 'Germany', 'Spain'].indexOf(r.Geography), ['France', 'Germany', 'Spain']),
+      Gender: (r) => pick(r.Gender === 'Female' ? 0 : 1, ['Female', 'Male']),
+      Age: (r) => { const a = +r.Age; return pick(a < 30 ? 0 : a < 40 ? 1 : a < 50 ? 2 : a < 60 ? 3 : a < 70 ? 4 : 5, ['<30', '30s', '40s', '50s', '60s', '70+']); },
+      Tenure: (r) => { const t = Math.round(+r.Tenure); return [t, t + ' yr']; },
+      Balance: (r) => { const b = +r.Balance; return pick(b === 0 ? 0 : b < 100000 ? 1 : b < 125000 ? 2 : b < 150000 ? 3 : 4, ['0', '<100k', '100–125k', '125–150k', '150k+']); },
+      NumOfProducts: (r) => { const p = Math.round(+r.NumOfProducts); return [p, p + '']; },
+      HasCrCard: (r) => pick(Math.round(+r.HasCrCard), ['No card', 'Has card']),
+      IsActiveMember: (r) => pick(Math.round(+r.IsActiveMember), ['Inactive', 'Active']),
+      EstimatedSalary: (r) => { const s = +r.EstimatedSalary; return pick(s < 40000 ? 0 : s < 80000 ? 1 : s < 120000 ? 2 : s < 160000 ? 3 : 4, ['<40k', '40–80k', '80–120k', '120–160k', '160k+']); }
     };
     const out = [];
     for (const v of Object.keys(B)) {
@@ -750,10 +750,10 @@ dash.calc('var_bins', {
 
 dash.calc('importance', {
   inputs: ['var_bins'],
-  title: '이탈 영향도 (IV)',
-  description: '변수별 Information Value와 순위, 가장 높은·낮은 구간(고객 100명 이상)',
+  title: 'Churn impact (IV)',
+  description: 'Information Value and rank per variable, with the highest and lowest bins (100+ customers)',
   fn: (var_bins) => {
-    const names = { CreditScore: '신용 점수', Geography: '국가', Gender: '성별', Age: '나이', Tenure: '거래 기간', Balance: '계좌 잔액', NumOfProducts: '상품 수', HasCrCard: '신용카드 보유', IsActiveMember: '활동 회원', EstimatedSalary: '예상 연봉' };
+    const names = { CreditScore: 'Credit score', Geography: 'Country', Gender: 'Gender', Age: 'Age', Tenure: 'Tenure', Balance: 'Balance', NumOfProducts: 'Products', HasCrCard: 'Credit card', IsActiveMember: 'Activity', EstimatedSalary: 'Salary' };
     const rows = [];
     for (const v of Object.keys(names)) {
       const bins = var_bins.filter((b) => b.var === v);
@@ -775,8 +775,8 @@ dash.calc('importance', {
 
 dash.calc('var_stats', {
   inputs: ['customers'],
-  title: '숫자형 변수 통계',
-  description: '평균, 중앙값, 최솟값, 최댓값, 이탈·유지 고객 평균',
+  title: 'Numeric variable stats',
+  description: 'Mean, median, min, max, and mean for churned vs retained customers',
   fn: (customers) => {
     const ex = customers.filter((r) => +r.Exited === 1), st = customers.filter((r) => +r.Exited !== 1);
     return ['CreditScore', 'Age', 'Tenure', 'Balance', 'EstimatedSalary'].map((v) => {
@@ -791,18 +791,18 @@ dash.calc('var_stats', {
 
 dash.calc('combos', {
   inputs: ['customers'],
-  title: '변수 조합별 이탈률',
-  description: '2~3개 변수를 겹친 그룹별 고객 수, 이탈 고객 수, 이탈률(%). key = 조합_시리즈_구간',
+  title: 'Churn rate by variable combination',
+  description: 'Customers, churned customers and churn rate (%) for groups crossing 2–3 variables. key = combo_series_bin',
   fn: (customers) => {
-    const AGE = (r) => { const a = +r.Age; const i = a < 30 ? 0 : a < 40 ? 1 : a < 50 ? 2 : a < 60 ? 3 : 4; return ['a' + i, ['~29세', '30대', '40대', '50대', '60세+'][i], i]; };
-    const GEN = (r) => (r.Gender === 'Female' ? ['f', '여성', 0] : ['m', '남성', 1]);
-    const ACT = (r) => (Math.round(+r.IsActiveMember) === 1 ? ['act', '활동', 1] : ['ina', '비활동', 0]);
-    const PRD = (r) => { const p = Math.min(3, Math.round(+r.NumOfProducts)); return ['p' + p, p === 3 ? '3개+' : p + '개', p]; };
-    const GEO = (r) => { const i = ['France', 'Germany', 'Spain'].indexOf(r.Geography); return [['fr', 'de', 'es'][i], ['프랑스', '독일', '스페인'][i], i]; };
-    const BAL = (r) => (+r.Balance === 0 ? ['b0', '잔액 0', 0] : ['b1', '잔액 있음', 1]);
-    const TEN = (r) => { const t = Math.round(+r.Tenure); const i = t <= 1 ? 0 : t <= 4 ? 1 : t <= 7 ? 2 : 3; return ['t' + i, ['0~1년', '2~4년', '5~7년', '8~10년'][i], i]; };
+    const AGE = (r) => { const a = +r.Age; const i = a < 30 ? 0 : a < 40 ? 1 : a < 50 ? 2 : a < 60 ? 3 : 4; return ['a' + i, ['<30', '30s', '40s', '50s', '60+'][i], i]; };
+    const GEN = (r) => (r.Gender === 'Female' ? ['f', 'Female', 0] : ['m', 'Male', 1]);
+    const ACT = (r) => (Math.round(+r.IsActiveMember) === 1 ? ['act', 'Active', 1] : ['ina', 'Inactive', 0]);
+    const PRD = (r) => { const p = Math.min(3, Math.round(+r.NumOfProducts)); return ['p' + p, p === 3 ? '3+' : p + '', p]; };
+    const GEO = (r) => { const i = ['France', 'Germany', 'Spain'].indexOf(r.Geography); return [['fr', 'de', 'es'][i], ['France', 'Germany', 'Spain'][i], i]; };
+    const BAL = (r) => (+r.Balance === 0 ? ['b0', 'Zero balance', 0] : ['b1', 'Has balance', 1]);
+    const TEN = (r) => { const t = Math.round(+r.Tenure); const i = t <= 1 ? 0 : t <= 4 ? 1 : t <= 7 ? 2 : 3; return ['t' + i, ['0–1 yrs', '2–4 yrs', '5–7 yrs', '8–10 yrs'][i], i]; };
     const GA2 = (r) => { const g = GEN(r), a = ACT(r); return [g[0] + a[0][0], g[1] + '·' + a[1], g[2] * 2 + a[2]]; };
-    const ALL = () => ['all', '전체', 0];
+    const ALL = () => ['all', 'All', 0];
     const spec = [['ga', GEN, AGE], ['gg', GEN, GEO], ['aa', ACT, AGE], ['pa', ACT, PRD], ['ap', PRD, AGE], ['geoa', GEO, AGE], ['bp', BAL, PRD], ['bal', ALL, BAL], ['ta', ACT, TEN], ['gga', GEO, GA2], ['gaa', GA2, AGE]];
     const out = [];
     spec.forEach(([id, S, X], ci) => {
@@ -840,7 +840,7 @@ dash.draw('v', (el) => {
 
 <script>
 // ---------- Charts ----------
-const tipLines = (r, ov) => [r.label, '이탈률 ' + EDA.F.pct(r.rate_pct) + (ov != null ? ' (평균 대비 ' + (r.rate_pct >= ov ? '+' : '') + EDA.F.pp(Math.round((r.rate_pct - ov) * 10) / 10) + ')' : ''), '고객 ' + EDA.F.int(r.customers) + '명 · 이탈 ' + EDA.F.int(r.exited) + '명'];
+const tipLines = (r, ov) => [r.label, 'Churn ' + EDA.F.pct(r.rate_pct) + (ov != null ? ' (vs avg ' + (r.rate_pct >= ov ? '+' : '') + EDA.F.pp(Math.round((r.rate_pct - ov) * 10) / 10) + ')' : ''), EDA.F.int(r.customers) + ' customers · ' + EDA.F.int(r.exited) + ' churned'];
 
 dash.draw('rate-chart', (el) => {
   const all = EDA.guard(el, 'var_bins');
@@ -851,8 +851,8 @@ dash.draw('rate-chart', (el) => {
     val: 'rate_pct', fmt: EDA.F.pct, ref: ov, yFmt: (d) => d + '%',
     yMax: (m) => Math.min(100, Math.max(m * 1.15, (ov || 0) * 1.3)),
     color: (r) => (ov != null && r.rate_pct > ov ? EDA.accent() : EDA.muted),
-    sub: (r) => EDA.F.int(r.customers) + '명',
-    aria: el.dataset.var + ' 구간별 이탈률 막대 차트',
+    sub: (r) => EDA.F.int(r.customers),
+    aria: el.dataset.var + ' churn rate by bin, bar chart',
     tip: (r) => tipLines(r, ov)
   });
 });
@@ -865,8 +865,8 @@ dash.draw('dist-chart', (el) => {
   EDA.vbars(el, rows, {
     val: 'customers', fmt: (v) => d3.format('.0%')(v / total), yFmt: d3.format('~s'), left: 40,
     color: () => 'var(--eda-base)',
-    aria: el.dataset.var + ' 구간별 고객 수 막대 차트',
-    tip: (r) => [r.label, '고객 ' + EDA.F.int(r.customers) + '명 (' + d3.format('.1%')(r.customers / total) + ')', '이탈 ' + EDA.F.int(r.exited) + '명 · 이탈률 ' + EDA.F.pct(r.rate_pct)]
+    aria: el.dataset.var + ' customers by bin, bar chart',
+    tip: (r) => [r.label, EDA.F.int(r.customers) + ' customers (' + d3.format('.1%')(r.customers / total) + ')', EDA.F.int(r.exited) + ' churned · churn rate ' + EDA.F.pct(r.rate_pct)]
   });
 });
 
@@ -878,9 +878,9 @@ dash.draw('importance-chart', (el) => {
     label: (r) => r.rank + '. ' + r.name,
     color: (r) => (r.var === EDA.state.top ? EDA.accent() : EDA.muted),
     valText: (r) => EDA.F.iv(r.iv),
-    aria: '이탈 영향 변수 TOP 5 (IV) 가로 막대 차트',
+    aria: 'Top 5 churn drivers by IV, horizontal bar chart',
     click: (r) => EDA.pick(r.var),
-    tip: (r) => [r.rank + '위 ' + r.var + ' (' + r.name + ')', 'IV ' + EDA.F.iv(r.iv), '최고 ' + r.top_label + ' ' + EDA.F.pct(r.top_rate) + ' · 최저 ' + r.low_label + ' ' + EDA.F.pct(r.low_rate), '누르면 오른쪽에 이탈률 표시']
+    tip: (r) => ['#' + r.rank + ' ' + r.var + ' (' + r.name + ')', 'IV ' + EDA.F.iv(r.iv), 'High ' + r.top_label + ' ' + EDA.F.pct(r.top_rate) + ' · Low ' + r.low_label + ' ' + EDA.F.pct(r.low_rate), 'Click to show churn rate on the right']
   });
 });
 
@@ -893,8 +893,8 @@ dash.draw('top5-chart', (el) => {
     val: 'rate_pct', fmt: EDA.F.pct, ref: ov, yFmt: (d) => d + '%',
     yMax: (m) => Math.min(100, Math.max(m * 1.15, (ov || 0) * 1.3)),
     color: (r) => (ov != null && r.rate_pct > ov ? EDA.accent() : EDA.muted),
-    sub: (r) => EDA.F.int(r.customers) + '명',
-    aria: EDA.state.top + ' 구간별 이탈률 막대 차트',
+    sub: (r) => EDA.F.int(r.customers),
+    aria: EDA.state.top + ' churn rate by bin, bar chart',
     tip: (r) => tipLines(r, ov)
   });
 });
@@ -927,9 +927,9 @@ window.CB = (function () {
       if (DASH[s.code]) i.style('border-top-style', 'dashed');
       sp.append('span').text(s.label);
     });
-    const ref = lg.append('span'); ref.append('i').style('border-top', '2px dashed var(--cds-chart-reference)'); ref.append('span').text('전체 평균');
+    const ref = lg.append('span'); ref.append('i').style('border-top', '2px dashed var(--cds-chart-reference)'); ref.append('span').text('Overall average');
   }
-  const vs = (r, ov) => (ov == null ? '' : ' (평균 대비 ' + (r.rate_pct >= ov ? '+' : '') + EDA.F.pp(Math.round((r.rate_pct - ov) * 10) / 10) + ')');
+  const vs = (r, ov) => (ov == null ? '' : ' (vs avg ' + (r.rate_pct >= ov ? '+' : '') + EDA.F.pp(Math.round((r.rate_pct - ov) * 10) / 10) + ')');
   function frame(el, H, m) {
     const W = Math.max(280, el.clientWidth);
     const wrap = d3.select(el).append('div').attr('class', 'eda-wrap');
@@ -947,7 +947,7 @@ window.CB = (function () {
     legend(el, ser, 'line');
     const H = 320, m = { t: 12, r: 18, b: 30, l: 44 };
     const { W, wrap, svg } = frame(el, H, m);
-    svg.attr('aria-label', el.dataset.combo + ' 조합 이탈률 꺾은선 차트');
+    svg.attr('aria-label', el.dataset.combo + ' combination churn rate, line chart');
     const x = d3.scalePoint().domain(xs.map((d) => d.code)).range([m.l, W - m.r]).padding(0.35);
     const y = d3.scaleLinear().domain([0, 100]).range([H - m.b, m.t]);
     yAxis(svg, y, m.l, W - m.r);
@@ -966,8 +966,8 @@ window.CB = (function () {
       .on('pointerenter pointermove', (ev, d) => {
         guide.attr('x1', x(d.code)).attr('x2', x(d.code)).style('opacity', 1);
         const lines = [d.label];
-        ser.forEach((s) => { const r = s.rows.find((q) => q.x_code === d.code); if (r) lines.push(s.label + ' ' + EDA.F.pct(r.rate_pct) + ' · ' + EDA.F.int(r.customers) + '명' + (r.customers < SMALL ? ' (표본 적음)' : '')); });
-        if (ov != null) lines.push('전체 평균 ' + EDA.F.pct(ov));
+        ser.forEach((s) => { const r = s.rows.find((q) => q.x_code === d.code); if (r) lines.push(s.label + ' ' + EDA.F.pct(r.rate_pct) + ' · ' + EDA.F.int(r.customers) + ' customers' + (r.customers < SMALL ? ' (small sample)' : '')); });
+        if (ov != null) lines.push('Overall average ' + EDA.F.pct(ov));
         T.show(ev, lines);
       })
       .on('pointerleave', () => { guide.style('opacity', 0); T.hide(); });
@@ -978,7 +978,7 @@ window.CB = (function () {
     legend(el, ser, 'sq');
     const H = 320, m = { t: 20, r: 8, b: 30, l: 44 };
     const { W, wrap, svg } = frame(el, H, m);
-    svg.attr('aria-label', el.dataset.combo + ' 조합 이탈률 묶음 막대 차트');
+    svg.attr('aria-label', el.dataset.combo + ' combination churn rate, grouped bar chart');
     const x0 = d3.scaleBand().domain(xs.map((d) => d.code)).range([m.l, W - m.r]).padding(0.22);
     const x1 = d3.scaleBand().domain(ser.map((s) => s.code)).range([0, x0.bandwidth()]).padding(0.08);
     const y = d3.scaleLinear().domain([0, Math.min(100, Math.max(d3.max(rows, (r) => r.rate_pct) * 1.12, (ov || 0) * 1.3))]).nice(4).range([H - m.b, m.t]);
@@ -993,7 +993,7 @@ window.CB = (function () {
     if ((d3.max(vl.nodes(), (n) => n.getComputedTextLength()) || 0) > bw + 6) vl.remove();
     if (ov != null) svg.append('line').attr('class', 'rf').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(ov)).attr('y2', y(ov));
     svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', bx).attr('width', bw).attr('y', m.t).attr('height', H - m.t - m.b).style('fill', 'transparent')
-      .on('pointerenter pointermove', (ev, r) => { bs.classed('dim', (b) => b !== r); T.show(ev, [r.x + ' · ' + r.series, '이탈률 ' + EDA.F.pct(r.rate_pct) + vs(r, ov), '고객 ' + EDA.F.int(r.customers) + '명 · 이탈 ' + EDA.F.int(r.exited) + '명' + (r.customers < SMALL ? ' (표본 적음)' : '')]); })
+      .on('pointerenter pointermove', (ev, r) => { bs.classed('dim', (b) => b !== r); T.show(ev, [r.x + ' · ' + r.series, 'Churn ' + EDA.F.pct(r.rate_pct) + vs(r, ov), EDA.F.int(r.customers) + ' customers · ' + EDA.F.int(r.exited) + ' churned' + (r.customers < SMALL ? ' (small sample)' : '')]); })
       .on('pointerleave', () => { bs.classed('dim', false); T.hide(); });
   }
   const heatCol = d3.scaleLinear().domain([0, 100]).range(['#1b2427', '#F2B84B']).interpolate(d3.interpolateRgb);
@@ -1004,7 +1004,7 @@ window.CB = (function () {
     const l1 = lg.append('span'); l1.append('span').text('0%'); l1.append('i').attr('class', 'grad'); l1.append('span').text('100%');
     const H = 320, m = { t: 4, r: 4, b: 28, l: 70 };
     const { W, wrap, svg } = frame(el, H, m);
-    svg.attr('aria-label', el.dataset.combo + ' 조합 이탈률 히트맵');
+    svg.attr('aria-label', el.dataset.combo + ' combination churn rate heatmap');
     const x = d3.scaleBand().domain(xs.map((d) => d.code)).range([m.l, W - m.r]).padding(0.05);
     const y = d3.scaleBand().domain(ser.map((s) => s.code)).range([m.t, H - m.b]).padding(0.07);
     svg.append('g').selectAll('text').data(ser).join('text').attr('class', 'tk').style('font-size', '12px').style('fill', 'var(--color-fg)').attr('text-anchor', 'end').attr('x', m.l - 8).attr('y', (s) => y(s.code) + y.bandwidth() / 2 + 4).text((s) => s.label);
@@ -1015,9 +1015,9 @@ window.CB = (function () {
     const ink = (r) => (r.rate_pct >= 55 ? '#0d1012' : 'var(--color-fg)');
     const big = y.bandwidth() >= 44;
     g.append('text').attr('text-anchor', 'middle').attr('x', x.bandwidth() / 2).attr('y', y.bandwidth() / 2 + (big ? -2 : 5)).style('font-size', '14px').style('font-weight', 700).style('font-variant-numeric', 'tabular-nums').style('fill', ink).text((r) => EDA.F.pct(r.rate_pct));
-    if (big) g.append('text').attr('text-anchor', 'middle').attr('x', x.bandwidth() / 2).attr('y', y.bandwidth() / 2 + 15).style('font-size', '11px').style('fill', ink).style('opacity', 0.8).text((r) => EDA.F.int(r.customers) + '명');
+    if (big) g.append('text').attr('text-anchor', 'middle').attr('x', x.bandwidth() / 2).attr('y', y.bandwidth() / 2 + 15).style('font-size', '11px').style('fill', ink).style('opacity', 0.8).text((r) => EDA.F.int(r.customers));
     g.append('rect').attr('width', x.bandwidth()).attr('height', y.bandwidth()).style('fill', 'transparent')
-      .on('pointerenter pointermove', (ev, r) => { cells.classed('dim', (c) => c !== r); T.show(ev, [r.series + ' · ' + r.x, '이탈률 ' + EDA.F.pct(r.rate_pct) + vs(r, ov), '고객 ' + EDA.F.int(r.customers) + '명 · 이탈 ' + EDA.F.int(r.exited) + '명' + (r.customers < SMALL ? ' (표본 적음)' : '')]); })
+      .on('pointerenter pointermove', (ev, r) => { cells.classed('dim', (c) => c !== r); T.show(ev, [r.series + ' · ' + r.x, 'Churn ' + EDA.F.pct(r.rate_pct) + vs(r, ov), EDA.F.int(r.customers) + ' customers · ' + EDA.F.int(r.exited) + ' churned' + (r.customers < SMALL ? ' (small sample)' : '')]); })
       .on('pointerleave', () => { cells.classed('dim', false); T.hide(); });
   }
   return { line, bars, heat };

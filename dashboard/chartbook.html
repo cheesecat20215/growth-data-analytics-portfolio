@@ -53,82 +53,82 @@
 <div class="cb">
   <header class="cb-top" id="top">
     <div>
-      <h1 class="cb-title">은행 고객 이탈 차트북</h1>
-      <p class="cb-lede">같은 데이터를 9가지 차트로 살펴봅니다. 고객 <b data-draw="v" data-fmt="int" data-source="summary" data-field="customers" data-row="0">—</b>명, 이탈률 <b data-draw="v" data-fmt="pct" data-source="summary" data-field="overall_rate" data-row="0">—</b>.</p>
+      <h1 class="cb-title">Bank Customer Churn Chart Book</h1>
+      <p class="cb-lede">One dataset, nine chart types. <b data-draw="v" data-fmt="int" data-source="summary" data-field="customers" data-row="0">—</b> customers, churn rate <b data-draw="v" data-fmt="pct" data-source="summary" data-field="overall_rate" data-row="0">—</b>.</p>
     </div>
-    <a class="cb-link" href="https://claude.ai/artifact/K1ZCwFYeKtRCzFzPhUdJaR" target="_blank" rel="noopener">기존 EDA 대시보드 열기 →</a>
+    <a class="cb-link" href="https://claude.ai/artifact/PsJxgMoV2ucPVo8XmUFWyh" target="_blank" rel="noopener">Open the EDA dashboard →</a>
   </header>
 
   <section class="cb-kpis" id="kpis" data-fetchpriority="high">
-    <div class="cb-card cb-kpi" id="kpi-customers"><span class="cb-label">전체 고객</span><span class="cb-big dash-skeleton" data-draw="v" data-fmt="int" data-source="summary" data-field="customers" data-row="0">—</span></div>
-    <div class="cb-card cb-kpi" id="kpi-exited"><span class="cb-label">이탈 고객</span><span class="cb-big dash-skeleton" data-draw="v" data-fmt="int" data-source="summary" data-field="exited" data-row="0">—</span></div>
-    <div class="cb-card cb-kpi" id="kpi-top"><span class="cb-label">최대 이탈 요인</span><span class="cb-big dash-skeleton" data-draw="v" data-fmt="text" data-source="factors" data-field="name" data-where="iv_rank=1">—</span></div>
+    <div class="cb-card cb-kpi" id="kpi-customers"><span class="cb-label">Total customers</span><span class="cb-big dash-skeleton" data-draw="v" data-fmt="int" data-source="summary" data-field="customers" data-row="0">—</span></div>
+    <div class="cb-card cb-kpi" id="kpi-exited"><span class="cb-label">Churned customers</span><span class="cb-big dash-skeleton" data-draw="v" data-fmt="int" data-source="summary" data-field="exited" data-row="0">—</span></div>
+    <div class="cb-card cb-kpi" id="kpi-top"><span class="cb-label">Top churn factor</span><span class="cb-big dash-skeleton" data-draw="v" data-fmt="text" data-source="factors" data-field="name" data-where="iv_rank=1">—</span></div>
     <div class="cb-card cb-kpi cb-donutcard" id="kpi-donut">
       <div class="cb-chart donut dash-skeleton" data-draw="donut" data-source="summary"></div>
       <div>
-        <span class="cb-label">도넛 차트 · 이탈 vs 유지</span>
-        <div class="cb-legend"><span><i class="cb-sw" data-sw="accent"></i>이탈 <b data-draw="v" data-fmt="pct" data-source="summary" data-field="overall_rate" data-row="0">—</b></span><span><i class="cb-sw" data-sw="muted"></i>유지 <b data-draw="v" data-fmt="pct" data-source="summary" data-field="stay_rate" data-row="0">—</b></span></div>
-        <p class="cb-take">고객 5명 중 1명이 이탈했습니다.</p>
+        <span class="cb-label">Donut chart · Churned vs Stayed</span>
+        <div class="cb-legend"><span><i class="cb-sw" data-sw="accent"></i>Churned <b data-draw="v" data-fmt="pct" data-source="summary" data-field="overall_rate" data-row="0">—</b></span><span><i class="cb-sw" data-sw="muted"></i>Stayed <b data-draw="v" data-fmt="pct" data-source="summary" data-field="stay_rate" data-row="0">—</b></span></div>
+        <p class="cb-take">One in five customers churned.</p>
       </div>
     </div>
   </section>
 
   <div class="cb-grid">
     <section class="cb-card" id="slope">
-      <div class="cb-head"><h2>이탈 요인 순위, 방법을 바꿔도 같을까?</h2><span class="cb-type">슬로프 차트</span></div>
-      <p class="cb-take">왼쪽은 IV, 오른쪽은 상관계수 기준 순위입니다. 두 방법 모두 <b data-draw="v" data-fmt="text" data-source="factors" data-field="name" data-where="iv_rank=1">—</b>가 1위, <b data-draw="v" data-fmt="text" data-source="factors" data-field="name" data-where="iv_rank=2">—</b>가 2위이고, 하위권 순서만 달라집니다.</p>
+      <div class="cb-head"><h2>Do churn factor rankings hold across methods?</h2><span class="cb-type">Slope chart</span></div>
+      <p class="cb-take">Left: rank by IV. Right: rank by correlation. Both methods put <b data-draw="v" data-fmt="text" data-source="factors" data-field="name" data-where="iv_rank=1">—</b> first and <b data-draw="v" data-fmt="text" data-source="factors" data-field="name" data-where="iv_rank=2">—</b> second; only the lower ranks shift.</p>
       <div class="cb-chart dash-skeleton" data-draw="slope-chart" data-source="factors"></div>
     </section>
 
     <section class="cb-card" id="bubble">
-      <div class="cb-head"><h2>어떤 고객 그룹부터 잡아야 할까?</h2><span class="cb-type">버블 차트</span></div>
-      <p class="cb-take">점 하나가 연령대·국가·성별 그룹입니다. 오른쪽 위일수록 고객이 많고 이탈률도 높아 우선 공략 대상이며, 원이 클수록 이탈 고객이 많습니다.</p>
-      <div class="cb-legend"><span><i class="cb-sw" data-sw="accent"></i>평균보다 이탈률 높음</span><span><i class="cb-sw" data-sw="muted"></i>평균 이하</span><span><i class="cb-sw line"></i>전체 평균</span></div>
+      <div class="cb-head"><h2>Which customer groups should we target first?</h2><span class="cb-type">Bubble chart</span></div>
+      <p class="cb-take">Each dot is an age band × country × gender group. Groups toward the top right are large and churn heavily, so they come first. Bigger circles mean more churned customers.</p>
+      <div class="cb-legend"><span><i class="cb-sw" data-sw="accent"></i>Above-average churn</span><span><i class="cb-sw" data-sw="muted"></i>At or below average</span><span><i class="cb-sw line"></i>Overall average</span></div>
       <div class="cb-chart dash-skeleton" data-draw="bubble-chart" data-source="segments summary"></div>
     </section>
 
     <section class="cb-card" id="age-combo">
-      <div class="cb-head"><h2>나이별 고객 수와 이탈률</h2><span class="cb-type">막대 + 선 콤보</span></div>
-      <p class="cb-take">고객은 30대에 가장 많지만, 이탈률은 나이가 들수록 올라 50대 중반에 정점을 찍고 다시 내려갑니다.</p>
-      <div class="cb-legend"><span><i class="cb-sw" data-sw="muted"></i>고객 수 (왼쪽 축)</span><span><i class="cb-sw" data-sw="base"></i>이탈률 (오른쪽 축)</span><span><i class="cb-sw" data-sw="accent"></i>최고점</span></div>
+      <div class="cb-head"><h2>Customers and churn rate by age</h2><span class="cb-type">Bar + line combo</span></div>
+      <p class="cb-take">Most customers are in their 30s, but churn rises with age, peaks in the mid-50s, then falls again.</p>
+      <div class="cb-legend"><span><i class="cb-sw" data-sw="muted"></i>Customers (left axis)</span><span><i class="cb-sw" data-sw="base"></i>Churn rate (right axis)</span><span><i class="cb-sw" data-sw="accent"></i>Peak</span></div>
       <div class="cb-chart dash-skeleton" data-draw="combo-chart" data-source="age_curve"></div>
     </section>
 
     <section class="cb-card" id="age-density">
-      <div class="cb-head"><h2>이탈 고객과 유지 고객의 나이 분포</h2><span class="cb-type">겹친 영역 차트</span></div>
-      <p class="cb-take">유지 고객은 30대에, 이탈 고객은 40~50대에 몰려 있습니다. 두 산이 떨어져 있을수록 나이가 이탈을 잘 구분한다는 뜻입니다.</p>
-      <div class="cb-legend"><span><i class="cb-sw" data-sw="accent"></i>이탈 고객</span><span><i class="cb-sw" data-sw="base"></i>유지 고객</span></div>
+      <div class="cb-head"><h2>Age distribution: churned vs stayed</h2><span class="cb-type">Overlapping area chart</span></div>
+      <p class="cb-take">Stayed customers cluster in their 30s; churned customers in their 40s and 50s. The further apart the two peaks, the better age separates churners from stayers.</p>
+      <div class="cb-legend"><span><i class="cb-sw" data-sw="accent"></i>Churned</span><span><i class="cb-sw" data-sw="base"></i>Stayed</span></div>
       <div class="cb-chart dash-skeleton" data-draw="density-chart" data-source="age_density"></div>
     </section>
 
     <section class="cb-card" id="heatmap">
-      <div class="cb-head"><h2>나이 × 상품 수 이탈률</h2><span class="cb-type">히트맵</span></div>
-      <p class="cb-take">색이 진할수록 이탈률이 높습니다. 50대·상품 1개, 그리고 상품 3개 이상인 칸이 가장 진합니다. 고객 20명 미만인 칸은 흐리게 표시했습니다.</p>
+      <div class="cb-head"><h2>Churn rate by age × number of products</h2><span class="cb-type">Heatmap</span></div>
+      <p class="cb-take">Darker cells mean higher churn. The darkest are customers in their 50s with 1 product, and anyone with 3 or more products. Cells with fewer than 20 customers are faded.</p>
       <div class="cb-chart dash-skeleton" data-draw="heat-chart" data-source="heat"></div>
     </section>
 
     <section class="cb-card" id="boxplot">
-      <div class="cb-head"><h2>이탈 여부별 나이 분포</h2><span class="cb-type">박스 플롯</span></div>
-      <p class="cb-take">나이 중앙값은 이탈 고객 <b data-draw="v" data-fmt="num" data-source="age_box" data-field="median" data-where="group=이탈">—</b>세, 유지 고객 <b data-draw="v" data-fmt="num" data-source="age_box" data-field="median" data-where="group=유지">—</b>세입니다. 상자는 가운데 50% 고객의 범위, 점은 평균입니다.</p>
+      <div class="cb-head"><h2>Age by churn status</h2><span class="cb-type">Box plot</span></div>
+      <p class="cb-take">Median age is <b data-draw="v" data-fmt="num" data-source="age_box" data-field="median" data-where="group=Churned">—</b> for churned customers and <b data-draw="v" data-fmt="num" data-source="age_box" data-field="median" data-where="group=Stayed">—</b> for those who stayed. Boxes span the middle 50% of customers; dots mark the mean.</p>
       <div class="cb-chart dash-skeleton" data-draw="box-chart" data-source="age_box"></div>
     </section>
 
     <section class="cb-card" id="geo-stack">
-      <div class="cb-head"><h2>국가별 이탈 비율</h2><span class="cb-type">100% 누적 막대</span></div>
-      <p class="cb-take">독일 고객의 이탈 비율은 <b data-draw="v" data-fmt="pct" data-source="geo" data-field="rate_pct" data-where="country=Germany">—</b>로, 프랑스와 스페인의 약 2.7배입니다.</p>
-      <div class="cb-legend"><span><i class="cb-sw" data-sw="accent"></i>이탈</span><span><i class="cb-sw" data-sw="muted"></i>유지</span></div>
+      <div class="cb-head"><h2>Churn share by country</h2><span class="cb-type">100% stacked bar</span></div>
+      <p class="cb-take">German customers churn at <b data-draw="v" data-fmt="pct" data-source="geo" data-field="rate_pct" data-where="country=Germany">—</b>, about 2.7× the rate in France and Spain.</p>
+      <div class="cb-legend"><span><i class="cb-sw" data-sw="accent"></i>Churned</span><span><i class="cb-sw" data-sw="muted"></i>Stayed</span></div>
       <div class="cb-chart dash-skeleton" data-draw="stack-chart" data-source="geo"></div>
     </section>
 
     <section class="cb-card" id="tenure">
-      <div class="cb-head"><h2>거래 기간별 이탈률</h2><span class="cb-type">롤리팝 차트</span></div>
-      <p class="cb-take">거래 기간에 따른 차이는 작습니다. 가입 첫해(0년)만 <b data-draw="v" data-fmt="pct" data-source="tenure_rates" data-field="rate_pct" data-where="tenure=0">—</b>로 조금 높습니다.</p>
-      <div class="cb-legend"><span><i class="cb-sw" data-sw="accent"></i>평균보다 높음</span><span><i class="cb-sw" data-sw="base"></i>평균 이하</span><span><i class="cb-sw line"></i>전체 평균</span></div>
+      <div class="cb-head"><h2>Churn rate by tenure</h2><span class="cb-type">Lollipop chart</span></div>
+      <p class="cb-take">Tenure makes little difference. Only first-year customers (0 yrs) are slightly higher, at <b data-draw="v" data-fmt="pct" data-source="tenure_rates" data-field="rate_pct" data-where="tenure=0">—</b>.</p>
+      <div class="cb-legend"><span><i class="cb-sw" data-sw="accent"></i>Above average</span><span><i class="cb-sw" data-sw="base"></i>At or below average</span><span><i class="cb-sw line"></i>Overall average</span></div>
       <div class="cb-chart dash-skeleton" data-draw="lollipop-chart" data-source="tenure_rates summary"></div>
     </section>
   </div>
 
-  <p class="cb-take">IV는 나이를 5살 단위로 묶어 계산했고, 국가와 성별의 상관계수는 각각 "독일 여부", "여성 여부"로 계산했습니다. 모든 결과는 연관성이며 원인을 뜻하지 않습니다. 데이터는 Kaggle 대회용 합성 데이터(churn_train.csv)입니다.</p>
+  <p class="cb-take">IV uses 5-year age bins. Correlations for country and gender use "is Germany" and "is female" flags. All results show association, not causation. Data: synthetic Kaggle competition data (churn_train.csv).</p>
 </div>
 
 <script>
@@ -147,7 +147,7 @@ window.CB = (function () {
     el.classList.remove('dash-skeleton');
     if (d.status === 'error' || d.status === 'missing') {
       el.replaceChildren();
-      const s = document.createElement('span'); s.className = 'cb-err'; s.textContent = '데이터를 불러오지 못했습니다.'; el.append(s);
+      const s = document.createElement('span'); s.className = 'cb-err'; s.textContent = 'Could not load data.'; el.append(s);
       return null;
     }
     if (d.status !== 'ok' || !Array.isArray(d.data) || !d.data.length) { el.textContent = '—'; return null; }
@@ -189,8 +189,8 @@ document.querySelectorAll('[data-sw]').forEach((s) => { s.style.background = 'va
 // ---------- Calculations (all from churn_train.csv) ----------
 dash.calc('summary', {
   inputs: ['customers'],
-  title: '전체 요약',
-  description: '전체 고객 수, 이탈·유지 고객 수와 비율',
+  title: 'Overall summary',
+  description: 'Total customers, churned and stayed counts, and their shares',
   fn: (customers) => {
     const n = customers.length, exited = customers.filter((r) => +r.Exited === 1).length;
     return [{ customers: n, exited, stayed: n - exited, overall_rate: Math.round(1000 * exited / n) / 10, stay_rate: Math.round(1000 * (n - exited) / n) / 10 }];
@@ -199,20 +199,20 @@ dash.calc('summary', {
 
 dash.calc('factors', {
   inputs: ['customers'],
-  title: '이탈 요인 순위 (IV, 상관계수)',
-  description: '변수별 Information Value(나이는 5살 단위)와 이탈 여부와의 상관계수, 각각의 순위',
+  title: 'Churn factor ranking (IV, correlation)',
+  description: 'Information Value per variable (age in 5-year bins), correlation with churn, and the rank under each',
   fn: (customers) => {
     const defs = {
-      Age: ['나이', (r) => +r.Age, (r) => Math.floor(+r.Age / 5)],
-      NumOfProducts: ['상품 수', (r) => +r.NumOfProducts, (r) => Math.round(+r.NumOfProducts)],
-      Geography: ['국가', (r) => (r.Geography === 'Germany' ? 1 : 0), (r) => r.Geography],
-      IsActiveMember: ['활동 회원', (r) => +r.IsActiveMember, (r) => Math.round(+r.IsActiveMember)],
-      Gender: ['성별', (r) => (r.Gender === 'Female' ? 1 : 0), (r) => r.Gender],
-      Balance: ['계좌 잔액', (r) => +r.Balance, (r) => { const b = +r.Balance; return b === 0 ? 0 : b < 100000 ? 1 : b < 125000 ? 2 : b < 150000 ? 3 : 4; }],
-      Tenure: ['거래 기간', (r) => +r.Tenure, (r) => Math.round(+r.Tenure)],
-      EstimatedSalary: ['예상 연봉', (r) => +r.EstimatedSalary, (r) => { const s = +r.EstimatedSalary; return s < 40000 ? 0 : s < 80000 ? 1 : s < 120000 ? 2 : s < 160000 ? 3 : 4; }],
-      CreditScore: ['신용 점수', (r) => +r.CreditScore, (r) => { const c = +r.CreditScore; return c < 500 ? 0 : c < 600 ? 1 : c < 700 ? 2 : c < 800 ? 3 : 4; }],
-      HasCrCard: ['신용카드 보유', (r) => +r.HasCrCard, (r) => Math.round(+r.HasCrCard)]
+      Age: ['Age', (r) => +r.Age, (r) => Math.floor(+r.Age / 5)],
+      NumOfProducts: ['Products', (r) => +r.NumOfProducts, (r) => Math.round(+r.NumOfProducts)],
+      Geography: ['Country', (r) => (r.Geography === 'Germany' ? 1 : 0), (r) => r.Geography],
+      IsActiveMember: ['Active member', (r) => +r.IsActiveMember, (r) => Math.round(+r.IsActiveMember)],
+      Gender: ['Gender', (r) => (r.Gender === 'Female' ? 1 : 0), (r) => r.Gender],
+      Balance: ['Balance', (r) => +r.Balance, (r) => { const b = +r.Balance; return b === 0 ? 0 : b < 100000 ? 1 : b < 125000 ? 2 : b < 150000 ? 3 : 4; }],
+      Tenure: ['Tenure', (r) => +r.Tenure, (r) => Math.round(+r.Tenure)],
+      EstimatedSalary: ['Salary', (r) => +r.EstimatedSalary, (r) => { const s = +r.EstimatedSalary; return s < 40000 ? 0 : s < 80000 ? 1 : s < 120000 ? 2 : s < 160000 ? 3 : 4; }],
+      CreditScore: ['Credit score', (r) => +r.CreditScore, (r) => { const c = +r.CreditScore; return c < 500 ? 0 : c < 600 ? 1 : c < 700 ? 2 : c < 800 ? 3 : 4; }],
+      HasCrCard: ['Credit card', (r) => +r.HasCrCard, (r) => Math.round(+r.HasCrCard)]
     };
     const y = customers.map((r) => +r.Exited);
     const E = d3.sum(y), S = y.length - E, my = E / y.length;
@@ -232,15 +232,15 @@ dash.calc('factors', {
   }
 });
 
-const BANDS = [['~29세', 0, 30], ['30대', 30, 40], ['40대', 40, 50], ['50대', 50, 60], ['60대', 60, 70], ['70세+', 70, 200]];
+const BANDS = [['Under 30', 0, 30], ['30s', 30, 40], ['40s', 40, 50], ['50s', 50, 60], ['60s', 60, 70], ['70+', 70, 200]];
 
 dash.calc('segments', {
   inputs: ['customers'],
-  title: '고객 그룹 (연령대 × 국가 × 성별)',
-  description: '고객 30명 이상인 그룹의 고객 수, 이탈 고객 수, 이탈률(%), 평균보다 더 이탈한 고객 수',
+  title: 'Customer groups (age band × country × gender)',
+  description: 'For groups with 30+ customers: customers, churned, churn rate (%), and churn above the overall average',
   fn: (customers) => {
-    const bands = [['~29세', 0, 30], ['30대', 30, 40], ['40대', 40, 50], ['50대', 50, 60], ['60대', 60, 70], ['70세+', 70, 200]];
-    const geo = { France: '프랑스', Germany: '독일', Spain: '스페인' }, sex = { Female: '여성', Male: '남성' };
+    const bands = [['Under 30', 0, 30], ['30s', 30, 40], ['40s', 40, 50], ['50s', 50, 60], ['60s', 60, 70], ['70+', 70, 200]];
+    const geo = { France: 'France', Germany: 'Germany', Spain: 'Spain' }, sex = { Female: 'Female', Male: 'Male' };
     const base = customers.filter((r) => +r.Exited === 1).length / customers.length;
     const g = d3.rollups(customers, (rs) => ({ n: rs.length, e: rs.filter((r) => +r.Exited === 1).length }),
       (r) => { const a = +r.Age; return bands.find((b) => a >= b[1] && a < b[2])[0] + '·' + geo[r.Geography] + '·' + sex[r.Gender]; });
@@ -251,16 +251,16 @@ dash.calc('segments', {
 
 dash.calc('age_curve', {
   inputs: ['customers'],
-  title: '나이별 고객 수와 이탈률',
-  description: '나이(세)마다 고객 수, 이탈 고객 수, 이탈률(%)',
+  title: 'Customers and churn rate by age',
+  description: 'Customers, churned, and churn rate (%) for each year of age',
   fn: (customers) => d3.rollups(customers, (rs) => ({ n: rs.length, e: rs.filter((r) => +r.Exited === 1).length }), (r) => Math.floor(+r.Age))
     .sort((a, b) => a[0] - b[0]).map(([age, v]) => ({ age, customers: v.n, exited: v.e, rate_pct: Math.round(1000 * v.e / v.n) / 10 }))
 });
 
 dash.calc('age_density', {
   inputs: ['customers'],
-  title: '이탈·유지 고객의 나이 분포',
-  description: '각 나이가 이탈 고객 전체, 유지 고객 전체에서 차지하는 비율(%)',
+  title: 'Age distribution of churned and stayed customers',
+  description: 'Share (%) of all churned and of all stayed customers at each age',
   fn: (customers) => {
     const ex = customers.filter((r) => +r.Exited === 1), st = customers.filter((r) => +r.Exited !== 1);
     const ce = d3.rollup(ex, (v) => v.length, (r) => Math.floor(+r.Age)), cs = d3.rollup(st, (v) => v.length, (r) => Math.floor(+r.Age));
@@ -271,15 +271,15 @@ dash.calc('age_density', {
 
 dash.calc('heat', {
   inputs: ['customers'],
-  title: '연령대 × 상품 수 이탈률',
-  description: '연령대와 보유 상품 수 조합별 고객 수, 이탈률(%)',
+  title: 'Churn rate by age band × products',
+  description: 'Customers and churn rate (%) for each age band and product count',
   fn: (customers) => {
-    const bands = [['~29세', 0, 30], ['30대', 30, 40], ['40대', 40, 50], ['50대', 50, 60], ['60대', 60, 70], ['70세+', 70, 200]];
+    const bands = [['Under 30', 0, 30], ['30s', 30, 40], ['40s', 40, 50], ['50s', 50, 60], ['60s', 60, 70], ['70+', 70, 200]];
     const out = [];
     for (const [band, lo, hi] of bands) for (const p of [1, 2, 3, 4]) {
       const rs = customers.filter((r) => +r.Age >= lo && +r.Age < hi && Math.round(+r.NumOfProducts) === p);
       const e = rs.filter((r) => +r.Exited === 1).length;
-      out.push({ band, products: p + '개', customers: rs.length, exited: e, rate_pct: rs.length ? Math.round(1000 * e / rs.length) / 10 : null });
+      out.push({ band, products: p + '', customers: rs.length, exited: e, rate_pct: rs.length ? Math.round(1000 * e / rs.length) / 10 : null });
     }
     return out;
   }
@@ -287,9 +287,9 @@ dash.calc('heat', {
 
 dash.calc('age_box', {
   inputs: ['customers'],
-  title: '이탈 여부별 나이 분포 요약',
-  description: '이탈·유지 고객 나이의 사분위수, 수염(1.5×IQR), 평균',
-  fn: (customers) => [['유지', 0], ['이탈', 1]].map(([group, flag]) => {
+  title: 'Age summary by churn status',
+  description: 'Quartiles, whiskers (1.5×IQR), and mean age for churned and stayed customers',
+  fn: (customers) => [['Stayed', 0], ['Churned', 1]].map(([group, flag]) => {
     const a = customers.filter((r) => (+r.Exited === 1 ? 1 : 0) === flag).map((r) => +r.Age).sort(d3.ascending);
     const q1 = d3.quantileSorted(a, 0.25), med = d3.quantileSorted(a, 0.5), q3 = d3.quantileSorted(a, 0.75), iqr = q3 - q1;
     return { group, customers: a.length, min: a[0], max: a[a.length - 1], q1, median: med, q3,
@@ -299,9 +299,9 @@ dash.calc('age_box', {
 
 dash.calc('geo', {
   inputs: ['customers'],
-  title: '국가별 이탈 비율',
-  description: '국가별 고객 수, 이탈 고객 수, 이탈·유지 비율(%)',
-  fn: (customers) => [['France', '프랑스'], ['Germany', '독일'], ['Spain', '스페인']].map(([country, label]) => {
+  title: 'Churn share by country',
+  description: 'Customers, churned, and churned/stayed shares (%) by country',
+  fn: (customers) => [['France', 'France'], ['Germany', 'Germany'], ['Spain', 'Spain']].map(([country, label]) => {
     const rs = customers.filter((r) => r.Geography === country), e = rs.filter((r) => +r.Exited === 1).length;
     const rate = Math.round(1000 * e / rs.length) / 10;
     return { country, label, customers: rs.length, exited: e, rate_pct: rate, stay_pct: Math.round((100 - rate) * 10) / 10 };
@@ -310,8 +310,8 @@ dash.calc('geo', {
 
 dash.calc('tenure_rates', {
   inputs: ['customers'],
-  title: '거래 기간별 이탈률',
-  description: '거래 기간(년)별 고객 수, 이탈 고객 수, 이탈률(%)',
+  title: 'Churn rate by tenure',
+  description: 'Customers, churned, and churn rate (%) by tenure (years)',
   fn: (customers) => d3.rollups(customers, (rs) => ({ n: rs.length, e: rs.filter((r) => +r.Exited === 1).length }), (r) => Math.round(+r.Tenure))
     .sort((a, b) => a[0] - b[0]).map(([tenure, v]) => ({ tenure, customers: v.n, exited: v.e, rate_pct: Math.round(1000 * v.e / v.n) / 10 }))
 });
@@ -342,8 +342,8 @@ dash.draw('donut', (el) => {
   el.replaceChildren();
   const size = 96, r = size / 2;
   const wrap = d3.select(el).append('div').attr('class', 'cb-wrap');
-  const svg = wrap.append('svg').attr('viewBox', `0 0 ${size} ${size}`).attr('width', size).attr('height', size).attr('role', 'img').attr('aria-label', '이탈과 유지 고객 비율 도넛 차트');
-  const data = [{ k: '이탈', v: s.exited, c: C.accent }, { k: '유지', v: s.stayed, c: C.muted }];
+  const svg = wrap.append('svg').attr('viewBox', `0 0 ${size} ${size}`).attr('width', size).attr('height', size).attr('role', 'img').attr('aria-label', 'Donut chart of churned vs stayed customers');
+  const data = [{ k: 'Churned', v: s.exited, c: C.accent }, { k: 'Stayed', v: s.stayed, c: C.muted }];
   const arcs = d3.pie().sort(null).value((d) => d.v)(data);
   const g = svg.append('g').attr('transform', `translate(${r},${r})`);
   g.selectAll('path').data(arcs).join('path').attr('d', d3.arc().innerRadius(r * 0.62).outerRadius(r - 1)).style('fill', (d) => d.data.c);
@@ -355,12 +355,12 @@ dash.draw('slope-chart', (el) => {
   const rows = CB.guard(el, 'factors');
   if (!rows) return;
   const n = rows.length;
-  const { svg, W, H, tip } = CB.frame(el, 26 * n + 40, '이탈 요인 IV 순위와 상관계수 순위 비교 슬로프 차트');
+  const { svg, W, H, tip } = CB.frame(el, 26 * n + 40, 'Slope chart comparing churn factor ranks by IV and by correlation');
   const lw = Math.min(130, W * 0.32);
   const x0 = lw, x1 = W - lw;
   const y = d3.scalePoint().domain(d3.range(1, n + 1)).range([30, H - 10]);
-  svg.append('text').attr('class', 'tk').attr('x', x0).attr('y', 12).attr('text-anchor', 'middle').style('font-weight', 700).text('IV 순위');
-  svg.append('text').attr('class', 'tk').attr('x', x1).attr('y', 12).attr('text-anchor', 'middle').style('font-weight', 700).text('상관계수 순위');
+  svg.append('text').attr('class', 'tk').attr('x', x0).attr('y', 12).attr('text-anchor', 'middle').style('font-weight', 700).text('IV rank');
+  svg.append('text').attr('class', 'tk').attr('x', x1).attr('y', 12).attr('text-anchor', 'middle').style('font-weight', 700).text('Correlation rank');
   svg.append('line').attr('class', 'ax').attr('x1', x0).attr('x2', x0).attr('y1', 22).attr('y2', H - 4);
   svg.append('line').attr('class', 'ax').attr('x1', x1).attr('x2', x1).attr('y1', 22).attr('y2', H - 4);
   const top = (r) => r.iv_rank <= 2;
@@ -374,7 +374,7 @@ dash.draw('slope-chart', (el) => {
   g.append('text').attr('class', 'lb').attr('x', x1 + 10).attr('y', (r) => y(r.corr_rank) + 4)
     .style('font-weight', (r) => (top(r) ? 700 : 400)).text((r) => r.corr_rank + '. ' + r.name);
   g.append('line').attr('x1', x0).attr('x2', x1).attr('y1', (r) => y(r.iv_rank)).attr('y2', (r) => y(r.corr_rank)).style('stroke', 'transparent').style('stroke-width', 14)
-    .on('pointerenter pointermove', (ev, r) => { g.classed('dim', (d) => d !== r); tip.show(ev, [r.name + ' (' + r.var + ')', 'IV ' + F.iv(r.iv) + ' · ' + r.iv_rank + '위', '상관계수 ' + d3.format('+.3f')(r.corr) + ' · ' + r.corr_rank + '위']); })
+    .on('pointerenter pointermove', (ev, r) => { g.classed('dim', (d) => d !== r); tip.show(ev, [r.name + ' (' + r.var + ')', 'IV ' + F.iv(r.iv) + ' · rank ' + r.iv_rank, 'Correlation ' + d3.format('+.3f')(r.corr) + ' · rank ' + r.corr_rank]); })
     .on('pointerleave', () => { g.classed('dim', false); tip.hide(); });
 });
 
@@ -383,7 +383,7 @@ dash.draw('bubble-chart', (el) => {
   const rows = CB.guard(el, 'segments');
   if (!rows) return;
   const ov = CB.overall();
-  const { svg, W, H, tip } = CB.frame(el, 280, '고객 그룹별 고객 수와 이탈률 버블 차트');
+  const { svg, W, H, tip } = CB.frame(el, 280, 'Bubble chart of customers and churn rate by customer group');
   const m = { t: 14, r: 16, b: 34, l: 44 };
   const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.customers) * 1.08]).nice().range([m.l, W - m.r]);
   const y = d3.scaleLinear().domain([0, 100]).range([H - m.b, m.t]);
@@ -391,7 +391,7 @@ dash.draw('bubble-chart', (el) => {
   CB.yGrid(svg, y, m.l, W - m.r, (d) => d + '%', 5);
   svg.append('line').attr('class', 'ax').attr('x1', m.l).attr('x2', W - m.r).attr('y1', H - m.b).attr('y2', H - m.b);
   svg.append('g').selectAll('text').data(x.ticks(W < 420 ? 3 : 5)).join('text').attr('class', 'tk').attr('x', x).attr('y', H - m.b + 15).attr('text-anchor', 'middle').text(d3.format(','));
-  svg.append('text').attr('class', 'tk').attr('x', W - m.r).attr('y', H - 4).attr('text-anchor', 'end').text('그룹 고객 수 →');
+  svg.append('text').attr('class', 'tk').attr('x', W - m.r).attr('y', H - 4).attr('text-anchor', 'end').text('Customers in group →');
   if (ov != null) svg.append('line').attr('class', 'rf').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(ov)).attr('y2', y(ov));
   const dots = svg.append('g').selectAll('circle').data([...rows].sort((a, b) => b.exited - a.exited)).join('circle')
     .attr('cx', (r) => x(r.customers)).attr('cy', (r) => y(r.rate_pct)).attr('r', (r) => rr(r.exited))
@@ -401,7 +401,7 @@ dash.draw('bubble-chart', (el) => {
     .attr('x', (r) => x(r.customers) + rr(r.exited) + 4).attr('y', (r) => y(r.rate_pct) + 4)
     .attr('text-anchor', (r) => (x(r.customers) > W - 120 ? 'end' : 'start'))
     .attr('dx', (r) => (x(r.customers) > W - 120 ? -2 * rr(r.exited) - 8 : 0)).text((r) => r.label);
-  dots.on('pointerenter pointermove', (ev, r) => { dots.classed('dim', (d) => d !== r); tip.show(ev, [r.label, '이탈률 ' + F.pct(r.rate_pct), '고객 ' + F.int(r.customers) + '명 · 이탈 ' + F.int(r.exited) + '명', '평균보다 ' + F.int(Math.max(0, r.excess)) + '명 더 이탈']); })
+  dots.on('pointerenter pointermove', (ev, r) => { dots.classed('dim', (d) => d !== r); tip.show(ev, [r.label, 'Churn rate ' + F.pct(r.rate_pct), F.int(r.customers) + ' customers · ' + F.int(r.exited) + ' churned', F.int(Math.max(0, r.excess)) + ' more churned than average']); })
     .on('pointerleave', () => { dots.classed('dim', false); tip.hide(); });
 });
 
@@ -409,7 +409,7 @@ dash.draw('bubble-chart', (el) => {
 dash.draw('combo-chart', (el) => {
   const rows = CB.guard(el, 'age_curve');
   if (!rows) return;
-  const { svg, W, H, tip } = CB.frame(el, 250, '나이별 고객 수 막대와 이탈률 선 콤보 차트');
+  const { svg, W, H, tip } = CB.frame(el, 250, 'Combo chart: customers by age (bars) and churn rate (line)');
   const m = { t: 18, r: 40, b: 26, l: 40 };
   const x = d3.scaleBand().domain(rows.map((r) => r.age)).range([m.l, W - m.r]).padding(0.15);
   const yc = d3.scaleLinear().domain([0, d3.max(rows, (r) => r.customers)]).nice().range([H - m.b, m.t]);
@@ -417,7 +417,7 @@ dash.draw('combo-chart', (el) => {
   CB.yGrid(svg, yc, m.l, W - m.r, d3.format('~s'), 4);
   svg.append('g').selectAll('text').data([0, 25, 50, 75, 100]).join('text').attr('class', 'tk').attr('x', W - m.r + 6).attr('y', (d) => yr(d) + 4).text((d) => d + '%');
   svg.append('line').attr('class', 'ax').attr('x1', m.l).attr('x2', W - m.r).attr('y1', H - m.b).attr('y2', H - m.b);
-  svg.append('g').selectAll('text').data(rows.filter((r) => r.age % 10 === 0)).join('text').attr('class', 'tk').attr('x', (r) => x(r.age) + x.bandwidth() / 2).attr('y', H - m.b + 15).attr('text-anchor', 'middle').text((r) => r.age + '세');
+  svg.append('g').selectAll('text').data(rows.filter((r) => r.age % 10 === 0)).join('text').attr('class', 'tk').attr('x', (r) => x(r.age) + x.bandwidth() / 2).attr('y', H - m.b + 15).attr('text-anchor', 'middle').text((r) => r.age);
   const bars = svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', (r) => x(r.age)).attr('width', x.bandwidth())
     .attr('y', (r) => yc(r.customers)).attr('height', (r) => yc(0) - yc(r.customers)).style('fill', C.muted);
   const solid = rows.filter((r) => r.customers >= 30);
@@ -427,7 +427,7 @@ dash.draw('combo-chart', (el) => {
   if (peak) {
     const px = x(peak.age) + x.bandwidth() / 2;
     svg.append('circle').attr('cx', px).attr('cy', yr(peak.rate_pct)).attr('r', 5).style('fill', C.accent).style('stroke', '#ffffff').style('stroke-width', 2);
-    svg.append('text').attr('class', 'vl').attr('x', px).attr('y', yr(peak.rate_pct) - 10).attr('text-anchor', px > W - 80 ? 'end' : 'middle').text(peak.age + '세 ' + F.pct(peak.rate_pct));
+    svg.append('text').attr('class', 'vl').attr('x', px).attr('y', yr(peak.rate_pct) - 10).attr('text-anchor', px > W - 80 ? 'end' : 'middle').text('Age ' + peak.age + ': ' + F.pct(peak.rate_pct));
   }
   const hl = svg.append('line').style('stroke', 'var(--cds-chart-reference)').style('display', 'none');
   svg.append('rect').attr('x', m.l).attr('y', m.t).attr('width', W - m.l - m.r).attr('height', H - m.t - m.b).style('fill', 'transparent')
@@ -437,7 +437,7 @@ dash.draw('combo-chart', (el) => {
       const cx = x(r.age) + x.bandwidth() / 2;
       hl.style('display', null).attr('x1', cx).attr('x2', cx).attr('y1', m.t).attr('y2', H - m.b);
       bars.classed('dim', (b) => b !== r);
-      tip.show(ev, [r.age + '세', '고객 ' + F.int(r.customers) + '명 · 이탈 ' + F.int(r.exited) + '명', '이탈률 ' + F.pct(r.rate_pct) + (r.customers < 30 ? ' (고객 30명 미만)' : '')]);
+      tip.show(ev, ['Age ' + r.age, F.int(r.customers) + ' customers · ' + F.int(r.exited) + ' churned', 'Churn rate ' + F.pct(r.rate_pct) + (r.customers < 30 ? ' (under 30 customers)' : '')]);
     })
     .on('pointerleave', () => { hl.style('display', 'none'); bars.classed('dim', false); tip.hide(); });
 });
@@ -446,13 +446,13 @@ dash.draw('combo-chart', (el) => {
 dash.draw('density-chart', (el) => {
   const rows = CB.guard(el, 'age_density');
   if (!rows) return;
-  const { svg, W, H, tip } = CB.frame(el, 250, '이탈 고객과 유지 고객의 나이 분포 겹친 영역 차트');
+  const { svg, W, H, tip } = CB.frame(el, 250, 'Overlapping area chart of age distribution for churned and stayed customers');
   const m = { t: 14, r: 12, b: 26, l: 40 };
   const x = d3.scaleLinear().domain(d3.extent(rows, (r) => r.age)).range([m.l, W - m.r]);
   const y = d3.scaleLinear().domain([0, d3.max(rows, (r) => Math.max(r.exited_pct, r.stayed_pct))]).nice().range([H - m.b, m.t]);
   CB.yGrid(svg, y, m.l, W - m.r, (d) => d + '%', 4);
   svg.append('line').attr('class', 'ax').attr('x1', m.l).attr('x2', W - m.r).attr('y1', H - m.b).attr('y2', H - m.b);
-  svg.append('g').selectAll('text').data(x.ticks(W < 420 ? 5 : 8)).join('text').attr('class', 'tk').attr('x', x).attr('y', H - m.b + 15).attr('text-anchor', 'middle').text((d) => d + '세');
+  svg.append('g').selectAll('text').data(x.ticks(W < 420 ? 5 : 8)).join('text').attr('class', 'tk').attr('x', x).attr('y', H - m.b + 15).attr('text-anchor', 'middle').text((d) => d);
   const area = (f) => d3.area().x((r) => x(r.age)).y0(y(0)).y1((r) => y(r[f]));
   const line = (f) => d3.line().x((r) => x(r.age)).y((r) => y(r[f]));
   svg.append('path').datum(rows).attr('d', area('stayed_pct')).style('fill', C.base).style('fill-opacity', 0.18);
@@ -465,7 +465,7 @@ dash.draw('density-chart', (el) => {
       const a = Math.round(x.invert(d3.pointer(ev)[0]));
       const r = rows.find((d) => d.age === a) || rows[0];
       hl.style('display', null).attr('x1', x(r.age)).attr('x2', x(r.age)).attr('y1', m.t).attr('y2', H - m.b);
-      tip.show(ev, [r.age + '세', '이탈 고객 중 ' + F.pct(r.exited_pct), '유지 고객 중 ' + F.pct(r.stayed_pct)]);
+      tip.show(ev, ['Age ' + r.age, F.pct(r.exited_pct) + ' of churned', F.pct(r.stayed_pct) + ' of stayed']);
     })
     .on('pointerleave', () => { hl.style('display', 'none'); tip.hide(); });
 });
@@ -474,12 +474,12 @@ dash.draw('density-chart', (el) => {
 dash.draw('heat-chart', (el) => {
   const rows = CB.guard(el, 'heat');
   if (!rows) return;
-  const { svg, W, H, tip } = CB.frame(el, 250, '연령대와 상품 수 조합별 이탈률 히트맵');
+  const { svg, W, H, tip } = CB.frame(el, 250, 'Heatmap of churn rate by age band and number of products');
   const m = { t: 22, r: 6, b: 6, l: 56 };
-  const x = d3.scaleBand().domain(['1개', '2개', '3개', '4개']).range([m.l, W - m.r]).padding(0.06);
-  const y = d3.scaleBand().domain(['~29세', '30대', '40대', '50대', '60대', '70세+']).range([m.t, H - m.b]).padding(0.06);
+  const x = d3.scaleBand().domain(['1', '2', '3', '4']).range([m.l, W - m.r]).padding(0.06);
+  const y = d3.scaleBand().domain(['Under 30', '30s', '40s', '50s', '60s', '70+']).range([m.t, H - m.b]).padding(0.06);
   const col = d3.scaleLinear().domain([0, 50, 100]).range(['#F2F6F4', '#5E8F86', '#134E4A']);
-  svg.append('g').selectAll('text').data(x.domain()).join('text').attr('class', 'tk').style('font-weight', 700).attr('x', (d) => x(d) + x.bandwidth() / 2).attr('y', 14).attr('text-anchor', 'middle').text((d) => '상품 ' + d);
+  svg.append('g').selectAll('text').data(x.domain()).join('text').attr('class', 'tk').style('font-weight', 700).attr('x', (d) => x(d) + x.bandwidth() / 2).attr('y', 14).attr('text-anchor', 'middle').text((d) => d + (d === '1' ? ' product' : ' products'));
   svg.append('g').selectAll('text').data(y.domain()).join('text').attr('class', 'tk').style('font-weight', 700).attr('x', m.l - 8).attr('y', (d) => y(d) + y.bandwidth() / 2 + 4).attr('text-anchor', 'end').text((d) => d);
   const cells = svg.append('g').selectAll('g').data(rows).join('g').attr('transform', (r) => `translate(${x(r.products)},${y(r.band)})`);
   cells.append('rect').attr('width', x.bandwidth()).attr('height', y.bandwidth()).attr('rx', 3)
@@ -488,7 +488,7 @@ dash.draw('heat-chart', (el) => {
   cells.append('text').attr('class', 'vl').attr('x', x.bandwidth() / 2).attr('y', y.bandwidth() / 2 + 4).attr('text-anchor', 'middle')
     .style('fill', (r) => (r.rate_pct != null && r.rate_pct >= 55 ? '#ffffff' : '#111111'))
     .text((r) => (r.rate_pct == null ? '–' : F.pct(r.rate_pct)));
-  cells.on('pointerenter pointermove', (ev, r) => { cells.classed('dim', (d) => d !== r); tip.show(ev, [r.band + ' · 상품 ' + r.products, r.rate_pct == null ? '고객 없음' : '이탈률 ' + F.pct(r.rate_pct), '고객 ' + F.int(r.customers) + '명 · 이탈 ' + F.int(r.exited) + '명' + (r.customers > 0 && r.customers < 20 ? ' (표본 적음)' : '')]); })
+  cells.on('pointerenter pointermove', (ev, r) => { cells.classed('dim', (d) => d !== r); tip.show(ev, [r.band + ' · ' + r.products + (r.products === '1' ? ' product' : ' products'), r.rate_pct == null ? 'No customers' : 'Churn rate ' + F.pct(r.rate_pct), F.int(r.customers) + ' customers · ' + F.int(r.exited) + ' churned' + (r.customers > 0 && r.customers < 20 ? ' (small sample)' : '')]); })
     .on('pointerleave', () => { cells.classed('dim', false); tip.hide(); });
 });
 
@@ -496,16 +496,16 @@ dash.draw('heat-chart', (el) => {
 dash.draw('box-chart', (el) => {
   const rows = CB.guard(el, 'age_box');
   if (!rows) return;
-  const { svg, W, H, tip } = CB.frame(el, 230, '이탈 여부별 나이 박스 플롯');
+  const { svg, W, H, tip } = CB.frame(el, 230, 'Box plot of age by churn status');
   const m = { t: 10, r: 14, b: 28, l: 46 };
   const x = d3.scaleLinear().domain([15, 80]).range([m.l, W - m.r]);
-  const y = d3.scaleBand().domain(['유지', '이탈']).range([m.t, H - m.b]).padding(0.35);
+  const y = d3.scaleBand().domain(['Stayed', 'Churned']).range([m.t, H - m.b]).padding(0.35);
   svg.append('g').selectAll('line').data(x.ticks(6)).join('line').attr('class', 'gl').attr('x1', x).attr('x2', x).attr('y1', m.t).attr('y2', H - m.b);
-  svg.append('g').selectAll('text').data(x.ticks(6)).join('text').attr('class', 'tk').attr('x', x).attr('y', H - m.b + 16).attr('text-anchor', 'middle').text((d) => d + '세');
+  svg.append('g').selectAll('text').data(x.ticks(6)).join('text').attr('class', 'tk').attr('x', x).attr('y', H - m.b + 16).attr('text-anchor', 'middle').text((d) => d);
   svg.append('g').selectAll('text').data(rows).join('text').attr('class', 'lb').style('font-weight', 700).attr('x', m.l - 8).attr('y', (r) => y(r.group) + y.bandwidth() / 2 + 4).attr('text-anchor', 'end').text((r) => r.group);
   const g = svg.append('g').selectAll('g').data(rows).join('g').attr('transform', (r) => `translate(0,${y(r.group)})`);
   const bh = y.bandwidth(), mid = bh / 2;
-  const fill = (r) => (r.group === '이탈' ? C.accent : C.muted);
+  const fill = (r) => (r.group === 'Churned' ? C.accent : C.muted);
   g.append('line').attr('x1', (r) => x(r.lo)).attr('x2', (r) => x(r.hi)).attr('y1', mid).attr('y2', mid).style('stroke', C.base).style('stroke-width', 1.5);
   g.append('line').attr('x1', (r) => x(r.lo)).attr('x2', (r) => x(r.lo)).attr('y1', mid - 8).attr('y2', mid + 8).style('stroke', C.base).style('stroke-width', 1.5);
   g.append('line').attr('x1', (r) => x(r.hi)).attr('x2', (r) => x(r.hi)).attr('y1', mid - 8).attr('y2', mid + 8).style('stroke', C.base).style('stroke-width', 1.5);
@@ -513,7 +513,7 @@ dash.draw('box-chart', (el) => {
   g.append('line').attr('x1', (r) => x(r.median)).attr('x2', (r) => x(r.median)).attr('y1', 0).attr('y2', bh).style('stroke', C.base).style('stroke-width', 3);
   g.append('circle').attr('cx', (r) => x(r.mean)).attr('cy', mid).attr('r', 4).style('fill', '#ffffff').style('stroke', C.base).style('stroke-width', 2);
   g.append('rect').attr('x', m.l).attr('width', W - m.l - m.r).attr('y', -6).attr('height', bh + 12).style('fill', 'transparent')
-    .on('pointerenter pointermove', (ev, r) => tip.show(ev, [r.group + ' 고객 ' + F.int(r.customers) + '명', '중앙값 ' + r.median + '세 · 평균 ' + r.mean + '세', '가운데 50%: ' + r.q1 + '~' + r.q3 + '세', '전체 범위: ' + r.min + '~' + r.max + '세']))
+    .on('pointerenter pointermove', (ev, r) => tip.show(ev, [r.group + ': ' + F.int(r.customers) + ' customers', 'Median age ' + r.median + ' · Mean ' + r.mean, 'Middle 50%: ' + r.q1 + '–' + r.q3, 'Full range: ' + r.min + '–' + r.max]))
     .on('pointerleave', () => tip.hide());
 });
 
@@ -521,7 +521,7 @@ dash.draw('box-chart', (el) => {
 dash.draw('stack-chart', (el) => {
   const rows = CB.guard(el, 'geo');
   if (!rows) return;
-  const { svg, W, H, tip } = CB.frame(el, 170, '국가별 이탈과 유지 비율 100% 누적 막대');
+  const { svg, W, H, tip } = CB.frame(el, 170, '100% stacked bar of churned vs stayed share by country');
   const m = { t: 6, r: 8, b: 22, l: 56 };
   const x = d3.scaleLinear().domain([0, 100]).range([m.l, W - m.r]);
   const y = d3.scaleBand().domain(rows.map((r) => r.label)).range([m.t, H - m.b]).padding(0.28);
@@ -533,7 +533,7 @@ dash.draw('stack-chart', (el) => {
   g.append('text').attr('class', 'vl').attr('x', x(0) + 6).attr('y', y.bandwidth() / 2 + 4).text((r) => F.pct(r.rate_pct));
   g.append('text').attr('class', 'vl').attr('x', x(100) - 6).attr('y', y.bandwidth() / 2 + 4).attr('text-anchor', 'end').text((r) => F.pct(r.stay_pct));
   g.append('rect').attr('x', m.l).attr('width', W - m.l - m.r).attr('height', y.bandwidth()).style('fill', 'transparent')
-    .on('pointerenter pointermove', (ev, r) => { g.classed('dim', (d) => d !== r); tip.show(ev, [r.label + ' 고객 ' + F.int(r.customers) + '명', '이탈 ' + F.int(r.exited) + '명 (' + F.pct(r.rate_pct) + ')', '유지 ' + F.int(r.customers - r.exited) + '명 (' + F.pct(r.stay_pct) + ')']); })
+    .on('pointerenter pointermove', (ev, r) => { g.classed('dim', (d) => d !== r); tip.show(ev, [r.label + ': ' + F.int(r.customers) + ' customers', 'Churned ' + F.int(r.exited) + ' (' + F.pct(r.rate_pct) + ')', 'Stayed ' + F.int(r.customers - r.exited) + ' (' + F.pct(r.stay_pct) + ')']); })
     .on('pointerleave', () => { g.classed('dim', false); tip.hide(); });
 });
 
@@ -542,13 +542,13 @@ dash.draw('lollipop-chart', (el) => {
   const rows = CB.guard(el, 'tenure_rates');
   if (!rows) return;
   const ov = CB.overall();
-  const { svg, W, H, tip } = CB.frame(el, 220, '거래 기간별 이탈률 롤리팝 차트');
+  const { svg, W, H, tip } = CB.frame(el, 220, 'Lollipop chart of churn rate by tenure');
   const m = { t: 20, r: 8, b: 26, l: 40 };
   const x = d3.scaleBand().domain(rows.map((r) => r.tenure)).range([m.l, W - m.r]).padding(0.3);
   const y = d3.scaleLinear().domain([0, 35]).range([H - m.b, m.t]);
   CB.yGrid(svg, y, m.l, W - m.r, (d) => d + '%', 4);
   svg.append('line').attr('class', 'ax').attr('x1', m.l).attr('x2', W - m.r).attr('y1', H - m.b).attr('y2', H - m.b);
-  svg.append('g').selectAll('text').data(rows).join('text').attr('class', 'tk').attr('x', (r) => x(r.tenure) + x.bandwidth() / 2).attr('y', H - m.b + 15).attr('text-anchor', 'middle').text((r) => r.tenure + '년');
+  svg.append('g').selectAll('text').data(rows).join('text').attr('class', 'tk').attr('x', (r) => x(r.tenure) + x.bandwidth() / 2).attr('y', H - m.b + 15).attr('text-anchor', 'middle').text((r) => r.tenure + 'y');
   if (ov != null) svg.append('line').attr('class', 'rf').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(ov)).attr('y2', y(ov));
   const cx = (r) => x(r.tenure) + x.bandwidth() / 2;
   const hot = (r) => ov != null && r.rate_pct > ov;
@@ -557,7 +557,7 @@ dash.draw('lollipop-chart', (el) => {
   g.append('circle').attr('cx', cx).attr('cy', (r) => y(r.rate_pct)).attr('r', 6).style('fill', (r) => (hot(r) ? C.accent : C.base));
   if (x.step() >= 34) g.append('text').attr('class', 'vl').attr('x', cx).attr('y', (r) => y(r.rate_pct) - 10).attr('text-anchor', 'middle').text((r) => d3.format('.0f')(r.rate_pct) + '%');
   g.append('rect').attr('x', (r) => x(r.tenure) - (x.step() - x.bandwidth()) / 2).attr('width', x.step()).attr('y', m.t).attr('height', H - m.t - m.b).style('fill', 'transparent')
-    .on('pointerenter pointermove', (ev, r) => { g.classed('dim', (d) => d !== r); tip.show(ev, ['거래 기간 ' + r.tenure + '년', '이탈률 ' + F.pct(r.rate_pct), '고객 ' + F.int(r.customers) + '명 · 이탈 ' + F.int(r.exited) + '명']); })
+    .on('pointerenter pointermove', (ev, r) => { g.classed('dim', (d) => d !== r); tip.show(ev, ['Tenure ' + r.tenure + ' yrs', 'Churn rate ' + F.pct(r.rate_pct), F.int(r.customers) + ' customers · ' + F.int(r.exited) + ' churned']); })
     .on('pointerleave', () => { g.classed('dim', false); tip.hide(); });
 });
 </script>
