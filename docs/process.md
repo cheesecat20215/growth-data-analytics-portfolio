@@ -1,109 +1,111 @@
-# 분석 과정 기록
+# Analysis Log
 
-이 문서는 프로젝트를 진행한 순서와 그때 내린 판단을 기록합니다. 면접에서 "어떻게 분석했나요?"에 답할 때의 뼈대입니다.
+**English** | [한국어](process.ko.md)
 
-## 0단계: 데이터 확인
-- 파일 2개를 받았습니다.
-  - `churn_train.csv`: 15,000행이고 이탈 여부(`Exited`)가 있습니다.
-  - `churn_test.csv`: `Exited`가 없어서 이탈률을 계산할 수 없습니다. 분석에서 제외했습니다.
-- 숫자 컬럼이 `40.0`, `1.0`처럼 소수로 저장돼 있어서 반올림해서 정수로 다뤘습니다.
-- **가상 데이터인지 확인했습니다.**
-  - 고객 ID가 중복되고 성 표기가 깨져 있습니다.
-  - 분포가 너무 깔끔합니다.
-  - 이런 이유로 합성 데이터로 판단했고, 결론의 한계로 기록했습니다.
-- 분석에서 뺀 컬럼은 다음과 같습니다.
-  - 행 번호, 고객 ID, 성: 식별자라서 이탈과 관계가 없습니다.
-  - `Exited`: 결과 변수라서 설명 변수 목록에서 뺐습니다.
+This document records the order of the work and the decisions made along the way. It is the backbone for answering "How did you approach the analysis?" in an interview.
 
-## 1단계: 첫 질문: 성별, 잔액, 나이
-- 처음 받은 질문은 세 가지였습니다: 성별에 따라 다른가? 잔액이 많으면 더 떠나는가? 나이가 많으면 더 떠나는가?
-- 결과
-  - 여성 28.3%, 남성 14.1%입니다.
-  - 잔액 0 고객이 절반 이상이고, 잔액 10~12.5만 구간이 가장 높습니다.
-  - 나이는 50대에서 정점을 찍습니다.
-- 여기서 배운 점: **잔액이 많을수록 더 떠난다**는 결과는 직관과 반대입니다. 이후 6단계에서 이 결과가 착시였음을 확인했습니다.
+## Step 0: Check the data
+- Two files were provided.
+  - `churn_train.csv`: 15,000 rows with the churn label (`Exited`).
+  - `churn_test.csv`: no `Exited` column, so churn rate cannot be calculated. It was excluded.
+- Numeric columns are stored as decimals such as `40.0` and `1.0`, so they were rounded to integers.
+- **Is the data synthetic?**
+  - Customer IDs are duplicated and surnames are garbled.
+  - The distributions look unusually clean.
+  - For these reasons the data was judged synthetic, and this was recorded as a limitation.
+- Columns left out of the analysis:
+  - Row number, customer ID and surname: identifiers with no relationship to churn.
+  - `Exited`: the outcome variable, so it was removed from the list of explanatory variables.
 
-## 2단계: 메인 EDA 대시보드
-- 대시보드에 요구된 것
-  - 이탈 영향 변수 TOP 5
-  - TOP 5 변수별 이탈률
-  - 실행 액션 포인트
-  - 드롭다운으로 변수별 상세 보기
-  - 마우스 툴팁
-  - 1~3색
-- **영향력 지표로 IV(Information Value)를 썼습니다.**
-  - IV는 이탈 고객과 유지 고객의 분포가 구간마다 얼마나 다른지를 한 숫자로 요약합니다.
-  - 숫자형 변수와 범주형 변수를 같은 기준으로 비교할 수 있어서 선택했습니다.
-  - 보통 0.1 이상이면 "중간 이상"으로 봅니다.
-- 숫자형 변수는 구간으로 나눴습니다. 예를 들어 나이는 10살 단위, 잔액은 0 / ~10만 / 10~12.5만 / 12.5~15만 / 15만+입니다.
-- **최고·최저 구간 비교는 고객 100명 이상인 구간만** 했습니다. 작은 표본 때문에 생기는 착시를 막기 위해서입니다.
-- 액션 포인트는 이탈률만이 아니라 **고객 수 × 이탈률(영향 규모)** 순서로 정렬했습니다.
-  - 예를 들어 상품 4개 고객은 이탈률이 97.5%로 가장 높습니다.
-  - 하지만 40명뿐이라 상품 1개 고객(6천여 명)보다 우선순위가 낮습니다.
+## Step 1: First questions: gender, balance, age
+- The first three questions were: Does churn differ by gender? Do customers with larger balances churn more? Do older customers churn more?
+- Results:
+  - Female 28.3%, male 14.1%.
+  - More than half of customers have a zero balance, and the 100k–125k balance band churns the most.
+  - Churn peaks in the 50s.
+- Lesson: **customers with more money churn more** is counter-intuitive. Step 6 later shows this result was an illusion.
 
-## 3단계: 사용성과 디자인 개선 (피드백 반영)
-- 화면이 복잡하다는 피드백을 받고 **100% 크기 한 화면**에 들어가게 줄였습니다.
-- 강조할 숫자와 제목은 굵게 처리했습니다.
-- 색상은 자주 보이는 조합(회색/파랑, 코랄/네이비)을 피해 머스터드·틸·세이지로 바꿨습니다.
-  - **머스터드는 "평균보다 높음 = 주의"라는 의미로만** 썼습니다.
-- "영향 1위 변수"를 "최대 이탈 요인"으로 바꿨습니다.
-  - 다만 IV는 연관성 지표이지 원인 지표가 아닙니다.
-  - 그래서 "IV 기준 연관성 1위"라는 설명을 함께 붙였습니다.
+## Step 2: Main EDA dashboard
+- Requirements for the dashboard:
+  - Top 5 churn drivers
+  - Churn rate for each Top 5 variable
+  - Action points
+  - A dropdown for each variable's detail view
+  - Hover tooltips
+  - 1–3 colors
+- **Information Value (IV) was used as the strength measure.**
+  - IV summarizes, in one number, how differently churned and retained customers are spread across a variable's bins.
+  - It was chosen because it compares numeric and categorical variables on the same scale.
+  - IV of 0.1 or more is usually read as "medium or stronger".
+- Numeric variables were binned. For example, age in 10-year bands, and balance as 0 / <100k / 100k–125k / 125k–150k / 150k+.
+- **Highest vs lowest bin comparisons only used bins with at least 100 customers.** This avoids illusions caused by small samples.
+- Action points were ordered by **customers × churn rate (impact)**, not by churn rate alone.
+  - For example, customers with 4 products have the highest churn rate, 97.5%.
+  - But there are only 40 of them, so they rank below 1-product customers (6,000+).
 
-## 4단계: 값 더블 체크
-- 대시보드의 모든 숫자를 별도 스크립트(awk/PowerShell)로 다시 계산해 일치하는지 확인했습니다.
-- 검증 중에 실제 버그를 하나 찾았습니다.
-  - PowerShell 변수 이름은 대소문자를 구분하지 않습니다.
-  - 그래서 `$e`와 `$E`가 서로 덮어써져 IV와 중앙값이 틀리게 나왔습니다.
-  - 변수 이름을 바꿔서 고쳤습니다.
-- 교훈: **검증용 코드도 검증이 필요합니다.**
+## Step 3: Usability and design (feedback rounds)
+- Feedback said the page was too busy, so it was compacted to **one screen at 100% zoom**.
+- Key numbers and headings were made bold.
+- Common color pairs (grey/blue, coral/navy) were replaced with mustard, teal and sage.
+  - **Mustard is used only to mean "above average = attention".**
+- "Top influencing variable" was renamed to "Top churn factor".
+  - However, IV measures association, not cause.
+  - So the label also says "#1 by IV (association)".
 
-## 5단계: 팀원과 결과가 다른 이유 찾기
-- 같은 데이터로 팀원들은 최대 이탈 요인이 "나이", 내 대시보드는 "상품 수"로 나왔습니다.
-- 원인
-  - 두 변수의 영향력이 거의 같았습니다.
-  - 나이를 **10살 단위**로 묶으면 상품 수가 1위, **5살 단위**로 묶거나 상관계수로 보면 나이가 1위였습니다.
-- 구간을 더 잘게 나누면 IV가 약간 커지는 경향이 있습니다. 그래서 IV를 비교할 때는 구간 기준을 맞춰야 합니다.
-- 결론
-  - "어느 쪽이 맞다"가 아닙니다. **두 변수가 사실상 공동 1위**입니다.
-  - 차트북의 슬로프 차트에 두 방법의 순위를 나란히 보여줬습니다.
+## Step 4: Double-check every number
+- Every number in the dashboard was recalculated with separate scripts (awk / PowerShell) and compared.
+- The check found a real bug.
+  - PowerShell variable names are case-insensitive.
+  - So `$e` and `$E` overwrote each other, which produced wrong IV values and medians.
+  - The variables were renamed to fix it.
+- Lesson: **verification code needs verifying too.**
 
-## 6단계: 차트북: 다양한 차트로 같은 데이터 보기
-- 같은 데이터를 9가지 차트로 표현했습니다. 차트마다 쓴 이유는 다음과 같습니다.
-  - 도넛: 전체 중 비율
-  - 슬로프: 두 방법의 순위 비교
-  - 버블: 그룹 크기와 이탈률을 함께 보기
-  - 콤보: 고객 수와 이탈률을 한 축에 놓기
-  - 겹친 영역: 분포 비교
-  - 히트맵: 두 변수 교차
-  - 박스 플롯: 분포의 중앙과 퍼짐
-  - 100% 누적 막대: 구성비
-  - 롤리팝: 많은 범주를 가볍게 보기
+## Step 5: Why teammates got a different answer
+- With the same data, teammates found "age" as the top churn factor, while this dashboard showed "number of products".
+- Cause:
+  - The two variables are almost equally strong.
+  - With age in **10-year bands**, number of products ranks first. With **5-year bands**, or using correlation, age ranks first.
+- Finer bins tend to raise IV slightly, so IV comparisons need consistent binning.
+- Conclusion:
+  - It is not that one answer is right. **The two variables are effectively tied for first.**
+  - The chart book's slope chart shows both methods' rankings side by side.
 
-## 7단계: 변수 조합 분석 (2~3개 변수)
-- 변수를 겹친 10개 페이지를 추가했습니다. 각 페이지는 질문 1개, 그래프 1개, 해석 5줄입니다.
-- 가장 중요한 발견은 **심슨의 역설**입니다.
-  - 잔액만 보면 '잔액 있음' 28.8%, '잔액 0' 15.8%입니다.
-  - 상품 1개 고객끼리 비교하면 '잔액 0' 47.8%, '잔액 있음' 31.9%로 방향이 뒤집힙니다.
-  - 잔액 0 고객의 대부분(7,046명)이 이탈이 낮은 상품 2개 그룹에 몰려 있어서 생긴 현상입니다.
-  - 1단계의 "잔액 많으면 더 떠난다"는 결론은 **상품 수라는 숨은 변수**가 만든 착시였습니다.
-- 그 밖의 발견
-  - 국가 × 나이: 독일 효과는 나이와 별개입니다.
-  - 활동 × 거래 기간: 거래 기간은 활동 여부를 통제해도 거의 영향이 없습니다.
-  - 3개 변수를 겹치면 가장 위험한 그룹(독일·여성·비활동 62.5%)과 가장 안전한 그룹(프랑스·남성·활동 5.7%)이 뚜렷이 갈립니다.
-- 그래프는 데이터 형태에 맞춰 골랐습니다.
-  - 순서가 있는 x축(나이, 기간)은 꺾은선
-  - 범주 비교는 묶음 막대
-  - 칸이 많은 교차표는 히트맵
+## Step 6: Chart book: the same data in many chart types
+- The same data was drawn in 9 chart types. Why each one was used:
+  - Donut: share of the whole
+  - Slope: comparing rankings from two methods
+  - Bubble: group size and churn rate together
+  - Combo: customer count and churn rate on one axis
+  - Overlapping area: comparing distributions
+  - Heatmap: crossing two variables
+  - Box plot: center and spread of a distribution
+  - 100% stacked bar: composition
+  - Lollipop: many categories with a light look
 
-## 검증한 핵심 숫자
-| 지표 | 값 |
+## Step 7: Variable combinations (2–3 variables)
+- Ten views combining variables were added. Each view has one question, one chart and a five-line reading.
+- The most important finding was **Simpson's paradox**.
+  - Balance alone: with balance 28.8%, zero balance 15.8%.
+  - Among 1-product customers only: zero balance 47.8%, with balance 31.9%. The direction flips.
+  - This happens because most zero-balance customers (7,046) are in the low-churn 2-product group.
+  - The Step 1 conclusion "more money, more churn" was an illusion created by a **hidden variable: number of products**.
+- Other findings:
+  - Country × Age: the Germany effect is independent of age.
+  - Active × Tenure: tenure has almost no effect even after controlling for activity.
+  - Combining three variables clearly separates the riskiest group (Germany / female / inactive 62.5%) from the safest (France / male / active 5.7%).
+- Chart types were chosen to fit the data:
+  - Ordered x-axis (age, tenure): line chart
+  - Category comparison: grouped bars
+  - Cross-tab with many cells: heatmap
+
+## Verified key numbers
+| Metric | Value |
 |---|---|
-| 전체 | 15,000명 / 이탈 3,058명 / 20.4% |
-| 상품 수 | 1개 38.1% · 2개 4.3% · 3개 95.4% (218명) · 4개 97.5% (40명) |
-| 나이 | 30세 미만 3.6% · 40대 37.3% · 50대 75.4% |
-| 국가 | 독일 42.0% · 프랑스 15.5% · 스페인 15.9% |
-| 활동 | 비활동 28.7% · 활동 12.1% |
-| 성별 | 여성 28.3% · 남성 14.1% |
-| 성별 × 나이 | 남성 30대 4.9% → 50대 66.5% · 여성 11.0% → 82.2% |
-| 국가 × 성별 × 활동 | 최고 독일·여성·비활동 62.5% · 최저 프랑스·남성·활동 5.7% |
+| Overall | 15,000 customers / 3,058 churned / 20.4% |
+| Number of products | 1: 38.1% · 2: 4.3% · 3: 95.4% (218 customers) · 4: 97.5% (40 customers) |
+| Age | Under 30: 3.6% · 40s: 37.3% · 50s: 75.4% |
+| Country | Germany 42.0% · France 15.5% · Spain 15.9% |
+| Active | Inactive 28.7% · Active 12.1% |
+| Gender | Female 28.3% · Male 14.1% |
+| Gender × Age | Men 30s 4.9% → 50s 66.5% · Women 11.0% → 82.2% |
+| Country × Gender × Active | Highest: Germany / female / inactive 62.5% · Lowest: France / male / active 5.7% |

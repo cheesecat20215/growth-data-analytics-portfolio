@@ -1,125 +1,127 @@
-# 은행 고객 이탈 분석 (Bank Customer Churn EDA)
+# Bank Customer Churn EDA
 
-은행 고객 15,000명의 데이터로 **누가, 얼마나, 왜 떠나는지**를 탐색하고 대시보드로 시각화한 그로스 분석 프로젝트입니다.
-전체 지표에서 시작해 변수 하나씩, 그다음 변수 2~3개 조합으로 좁혀 들어가고, 마지막에 **실행 가능한 액션**으로 연결하는 것을 목표로 했습니다.
+**English** | [한국어](README.ko.md)
 
-> 데이터 분석가 / 그로스 데이터 분석가를 준비하며 만든 포트폴리오 프로젝트입니다.
+An exploratory growth analysis of 15,000 bank customers. It looks at **who leaves, how many leave, and what is associated with leaving**, and presents the results in interactive dashboards.
+The analysis starts from the overall metric, then looks at one variable at a time, then at combinations of 2–3 variables. It ends with **actionable recommendations**.
+
+> A portfolio project built while preparing for a Data Analyst / Growth Data Analyst role.
 
 ---
 
-## 1. 한눈에 보기
+## 1. At a glance
 
-| 항목 | 내용 |
+| Item | Details |
 |---|---|
-| 데이터 | `churn_train.csv` 15,000행, 14개 컬럼 (`churn_test.csv`는 이탈 여부 컬럼이 없어 분석에서 제외) |
-| 핵심 지표 | 이탈률 = 이탈 고객 수 ÷ 고객 수 → **전체 20.4%** (3,058명) |
-| 분석 방법 | 구간별 이탈률, IV(Information Value), 상관계수, 변수 2~3개 교차 분석 |
-| 결과물 | 인터랙티브 HTML 대시보드 2개 (EDA 대시보드, 차트북) |
+| Data | `churn_train.csv`: 15,000 rows, 14 columns. `churn_test.csv` has no churn label, so it is excluded. |
+| Key metric | Churn rate = churned customers ÷ customers → **20.4% overall** (3,058 customers) |
+| Methods | Churn rate by segment, Information Value (IV), correlation, 2–3 variable cross-tabs |
+| Deliverables | Two interactive HTML dashboards (EDA dashboard, chart book) |
 
-## 2. 분석 질문
+## 2. Questions
 
-1. 전체 고객 중 몇 %가 떠나는가?
-2. 이탈에 가장 큰 영향을 주는 변수는 무엇인가? (TOP 5)
-3. 변수를 겹치면 위험 그룹이 얼마나 더 뚜렷해지는가? (예: 남성도 나이가 많을수록 더 떠나는가?)
-4. 그래서 무엇을 해야 하는가? (액션 포인트)
+1. What share of customers churn?
+2. Which variables are most strongly associated with churn? (Top 5)
+3. How much sharper do risk groups get when variables are combined? (e.g. do men also churn more as they get older?)
+4. So what should the bank do? (Action points)
 
-## 3. 핵심 발견
+## 3. Key findings
 
-### 변수 하나씩 봤을 때
-| 변수 | 이탈률이 높은 그룹 | 이탈률이 낮은 그룹 |
+### One variable at a time
+| Variable | High-churn groups | Low-churn groups |
 |---|---|---|
-| 상품 수 | 1개 38.1%, 3개 95.4%, 4개 97.5% (40명) | **2개 4.3%** |
-| 나이 | 50대 75.4%, 40대 37.3% | 30세 미만 3.6% |
-| 국가 | **독일 42.0%** | 프랑스 15.5%, 스페인 15.9% |
-| 활동 회원 | 비활동 28.7% | 활동 12.1% |
-| 성별 | 여성 28.3% | 남성 14.1% |
+| Number of products | 1 product 38.1%, 3 products 95.4%, 4 products 97.5% (40 customers) | **2 products 4.3%** |
+| Age | 50s 75.4%, 40s 37.3% | Under 30: 3.6% |
+| Country | **Germany 42.0%** | France 15.5%, Spain 15.9% |
+| Active member | Inactive 28.7% | Active 12.1% |
+| Gender | Female 28.3% | Male 14.1% |
 
-신용 점수, 거래 기간, 연봉, 신용카드 보유 여부는 이탈률 차이가 작았습니다.
+Credit score, tenure, salary and credit card ownership showed only small differences in churn rate.
 
-### 변수를 겹쳤을 때 (대시보드의 "변수 조합" 10개 페이지)
-- **성별 × 나이**: 남성도 나이가 들수록 이탈률이 오릅니다 (30대 4.9% → 50대 66.5%). 여성은 같은 구간에서 11.0% → 82.2%입니다.
-- **활동 회원 × 나이**: 50대 비활동 회원은 93.6%, 50대 활동 회원은 52.3%입니다.
-- **활동 회원 × 상품 수**: 상품 1개 + 비활동 고객은 49.9%이고, 3,485명으로 규모가 가장 큰 위험 그룹입니다.
-- **국가 × 나이**: 독일은 모든 연령대에서 가장 높습니다. 즉 국가 차이는 나이로 설명되지 않습니다.
-- **국가 × 성별 × 활동 회원**: 독일·여성·비활동 62.5%, 프랑스·남성·활동 5.7%로 약 11배 차이가 납니다.
-- **계좌 잔액 × 상품 수: 심슨의 역설**
-  - 잔액만 보면 '잔액 있음'(28.8%)이 '잔액 0'(15.8%)보다 많이 떠나는 것처럼 보입니다.
-  - 그런데 상품 1개 고객끼리 비교하면 방향이 반대입니다 (잔액 0 47.8% vs 잔액 있음 31.9%).
-  - 잔액 0 고객 대부분이 이탈이 적은 상품 2개 그룹(7,046명)이라서 생긴 착시입니다.
+### Combining variables (the 10 "variable combination" views in the dashboard)
+- **Gender × Age**: Men also churn more as they age (30s 4.9% → 50s 66.5%). For women the same bands go from 11.0% to 82.2%.
+- **Active member × Age**: Inactive customers in their 50s churn at 93.6%, versus 52.3% for active customers in their 50s.
+- **Active member × Products**: Customers with one product who are inactive churn at 49.9%. With 3,485 customers, this is the largest high-risk group.
+- **Country × Age**: Germany has the highest churn in every age band, so the country gap is not explained by age.
+- **Country × Gender × Active member**: Germany / female / inactive churn at 62.5%, while France / male / active churn at 5.7%, about 11× lower.
+- **Balance × Products: Simpson's paradox**
+  - On its own, balance suggests customers *with* a balance churn more (28.8% vs 15.8% for a zero balance).
+  - But among customers with one product, the direction flips: zero balance 47.8% vs with balance 31.9%.
+  - The illusion appears because most zero-balance customers (7,046) hold two products, the lowest-churn group.
 
-### "최대 이탈 요인"은 나이인가, 상품 수인가?
-- 나이와 상품 수는 영향력이 거의 같습니다.
-  - 나이를 **10살 단위**로 묶어 IV를 계산하면 **상품 수**가 1위입니다 (EDA 대시보드).
-  - **5살 단위**로 묶거나 상관계수로 보면 **나이**가 1위입니다 (차트북).
-- 이 차이는 분석 방법 선택이 결론을 바꿀 수 있다는 좋은 예시라서, 두 결과를 모두 남겼습니다. 자세한 내용은 [docs/process.md](docs/process.md)에 있습니다.
+### Is the top churn factor age or number of products?
+- The two are almost tied.
+  - With age in **10-year bands**, IV ranks **number of products** first (EDA dashboard).
+  - With **5-year bands**, or using correlation, **age** ranks first (chart book).
+- Both results are kept on purpose: they show how analysis choices can change a headline conclusion. See [docs/process.md](docs/process.md).
 
-## 4. 실행 액션 포인트
+## 4. Action points
 
-영향 규모(고객 수 × 이탈률)가 큰 순서입니다.
+These are ordered by impact (customers × churn rate).
 
-1. **상품 1개 → 2개 전환**: 두 번째 상품 교차 판매. 지표는 2개 보유 전환율.
-2. **비활동 회원 재활성화**: 앱 푸시, 사용 리워드. 지표는 활동 회원 전환율.
-3. **50대 고객 리텐션**: 자산관리·은퇴 설계 상담. 지표는 연령대별 이탈률.
-4. **독일 이탈 원인 조사**: 이탈 고객 설문, 경쟁사 비교. 지표는 독일 이탈률과 NPS.
-5. **상품 3~4개 고객 점검**: 불완전 판매나 불만 여부 확인. 지표는 이탈률과 민원 건수.
+1. **Move 1-product customers to 2 products**: cross-sell a second product. Metric: 2-product conversion rate.
+2. **Re-activate inactive members**: app push notifications and usage rewards. Metric: active-member conversion rate.
+3. **Retain customers in their 50s**: wealth management and retirement planning. Metric: churn rate by age band.
+4. **Investigate churn in Germany**: exit surveys and competitor benchmarking. Metrics: Germany churn rate, NPS.
+5. **Review customers with 3–4 products**: check for mis-selling or complaints. Metrics: churn rate, complaint count.
 
-> 모두 **상관관계**에서 나온 가설입니다. 실제 도입 전에는 A/B 테스트로 효과를 검증해야 합니다.
+> All of these are hypotheses drawn from **correlations**. Each should be validated with an A/B test before rollout.
 
-## 5. 대시보드
+## 5. Dashboards
 
-| 파일 | 내용 |
+| File | Contents |
 |---|---|
-| [dashboard/eda_dashboard.html](dashboard/eda_dashboard.html) | 메인 EDA 대시보드. 검은 배경이며 드롭다운에 홈, 변수 10개, 변수 조합 10개가 있습니다. 홈에는 KPI, 이탈 영향 TOP 5, TOP 5 변수별 이탈률, 액션 포인트가 있습니다. |
-| [dashboard/chartbook.html](dashboard/chartbook.html) | 같은 데이터를 9가지 차트로 표현한 차트북입니다. 도넛, 슬로프, 버블, 막대+선 콤보, 겹친 영역, 히트맵, 박스 플롯, 100% 누적 막대, 롤리팝 차트가 들어 있습니다. |
+| [dashboard/eda_dashboard.html](dashboard/eda_dashboard.html) | Main EDA dashboard on a dark background. The dropdown has a home view, 10 single-variable views and 10 variable-combination views. Home shows KPIs, the Top 5 churn drivers, churn rate for each Top 5 variable, and action points. |
+| [dashboard/chartbook.html](dashboard/chartbook.html) | The same data in 9 chart types: donut, slope, bubble, bar + line combo, overlapping area, heatmap, box plot, 100% stacked bar and lollipop. |
 
-**디자인 원칙**
-- 색은 3개만 씁니다: 머스터드는 주의(평균보다 높음), 틸은 기본, 세이지는 보조입니다.
-- 모든 그래프에 마우스를 올리면 수치가 나오는 툴팁이 있습니다.
-- 각 화면이 브라우저 100% 크기의 한 페이지에 들어가도록 만들었습니다.
-- 조합 페이지마다 오른쪽에 ①~⑤ 다섯 줄 이내의 해석을 붙였습니다.
-- 고객 50명 미만 그룹은 빈 점과 "표본 적음"으로 표시합니다.
+**Design principles**
+- Only three colors, each with a meaning: mustard = attention (above average), teal = base, sage = secondary.
+- Every chart has hover tooltips with the exact numbers.
+- Each view fits on one screen at 100% browser zoom.
+- Each combination view has a short reading of at most five numbered lines next to the chart.
+- Groups with fewer than 50 customers are drawn as hollow points and flagged as a small sample.
 
-> 두 HTML 파일은 Claude Artifact의 대시보드 런타임(`dash.calc`, `dash.draw`)과 d3 v7 위에서 동작하는 소스입니다. 브라우저에서 파일만 열면 데이터가 연결되지 않습니다. 그래프 로직과 계산 방법을 보여주는 코드로 봐 주세요.
+> The dashboard text is in **Korean**. Both HTML files are sources that run on the Claude Artifact dashboard runtime (`dash.calc`, `dash.draw`) with d3 v7. Opening a file directly in a browser will not load the data. Please read them as code showing the chart logic and calculations.
 
-## 6. 폴더 구조
+## 6. Repository structure
 
 ```
-├── README.md                 ← 지금 보는 문서
-├── churn_train.csv           ← 분석 데이터 (15,000행, Exited 포함)
-├── churn_test.csv            ← Exited 없음 → 분석 제외
+├── README.md / README.ko.md       ← project overview (English / Korean)
+├── churn_train.csv                ← analysis data (15,000 rows, includes Exited)
+├── churn_test.csv                 ← no Exited column → excluded
 ├── dashboard/
-│   ├── eda_dashboard.html    ← 메인 EDA 대시보드 소스
-│   └── chartbook.html        ← 9가지 차트 차트북 소스
+│   ├── eda_dashboard.html         ← main EDA dashboard source
+│   └── chartbook.html             ← 9-chart chart book source
 ├── analysis/
-│   ├── churn_eda.py          ← 같은 분석을 pandas로 재현하는 스크립트
-│   └── combo_rates.awk       ← 변수 조합 이탈률 검증에 실제로 쓴 스크립트
+│   ├── churn_eda.py               ← pandas script reproducing the analysis
+│   └── combo_rates.awk            ← script actually used to verify combination rates
 └── docs/
-    ├── process.md            ← 분석 과정 기록 (무엇을, 왜, 어떻게)
-    └── portfolio_notes.md    ← 포트폴리오·면접에서 강조할 점
+    ├── process(.ko).md            ← analysis log: what, why, how (English / Korean)
+    └── portfolio_notes(.ko).md    ← interview talking points (English / Korean)
 ```
 
-## 7. 직접 재현하기
+## 7. Reproduce
 
 ```bash
 pip install pandas numpy
 python analysis/churn_eda.py
 ```
 
-`analysis/churn_eda.py`는 이 저장소를 만든 환경에 Python이 없어 **실행해 보지 못했습니다**. 대시보드 수치는 대시보드 자체 계산과 `combo_rates.awk`로 따로 교차 검증했습니다.
+`analysis/churn_eda.py` **has not been run yet**, because the environment where this repo was built had no Python. The dashboard numbers were cross-checked separately with the dashboard's own calculations and with `combo_rates.awk`:
 
 ```bash
 awk -f analysis/combo_rates.awk churn_train.csv | sort
 ```
 
-## 8. 한계와 주의점
+## 8. Limitations
 
-- **합성 데이터**입니다. Kaggle Playground 대회용으로 보이며, 고객 ID가 중복되고 성(Surname) 표기가 깨져 있습니다. 결론을 실제 은행에 그대로 적용하기는 어렵습니다.
-- **상관관계 ≠ 인과관계**: "상품 2개면 덜 떠난다"가 "상품을 하나 더 팔면 이탈이 줄어든다"를 뜻하지는 않습니다.
-- **작은 표본**: 상품 4개(40명), 60세 이상 일부 조합처럼 고객이 적은 그룹의 이탈률은 크게 흔들릴 수 있습니다.
-- **구간 나누기에 따라 결론이 바뀔 수 있습니다**: 나이를 10살 단위로 묶는지 5살 단위로 묶는지에 따라 IV 1위가 달라집니다.
+- **Synthetic data.** It appears to come from a Kaggle Playground competition: customer IDs are duplicated and surnames are garbled. Conclusions should not be applied directly to a real bank.
+- **Correlation ≠ causation.** "Customers with 2 products churn less" does not mean "selling one more product will reduce churn".
+- **Small samples.** Rates for small groups, such as 4 products (40 customers) or some 60+ combinations, can swing a lot.
+- **Binning affects conclusions.** Whether age is grouped in 10-year or 5-year bands changes which variable ranks first by IV.
 
-## 9. 다음 단계
+## 9. Next steps
 
-- 로지스틱 회귀나 트리 모델로 변수들을 **동시에** 통제했을 때의 영향력 비교
-- 고객별 이탈 확률 점수로 리텐션 캠페인 대상자 우선순위 정하기
-- 캠페인 A/B 테스트 설계: 표본 크기, 성공 지표, 기간
+- Use logistic regression or tree models to compare effects while controlling for all variables at once.
+- Score each customer's churn probability to prioritize retention campaign targets.
+- Design an A/B test for a retention campaign: sample size, success metric and duration.

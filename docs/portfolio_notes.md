@@ -1,46 +1,48 @@
-# 포트폴리오·면접에서 강조할 점
+# Portfolio & Interview Notes
 
-## 이 프로젝트가 보여주는 역량
+**English** | [한국어](portfolio_notes.ko.md)
 
-| 역량 | 이 프로젝트에서의 근거 |
+## Skills this project shows
+
+| Skill | Evidence in this project |
 |---|---|
-| **그로스식 사고** | 전체 지표 → 세그먼트 → 기준선(평균 20.4%) 대비 비교 → 영향 규모 → 액션 순서로 분석 |
-| **우선순위 판단** | 이탈률이 가장 높은 그룹이 아니라 고객 수 × 이탈률이 큰 그룹부터 액션 제안 (상품 4개 97.5%는 40명뿐) |
-| **함정 인지** | 심슨의 역설을 직접 발견했고, 작은 표본은 표시했으며, 상관과 인과를 구분 |
-| **방법론 이해** | 같은 데이터에서 구간 기준·지표에 따라 1위가 바뀌는 이유를 설명 (나이 vs 상품 수) |
-| **검증 습관** | 대시보드 숫자를 별도 스크립트로 재계산했고, 검증 코드의 버그까지 찾음 |
-| **시각화 설계** | 3색 규칙(색 = 의미), 데이터 형태에 맞는 차트 선택, 툴팁, 한 화면 레이아웃 |
-| **커뮤니케이션** | 페이지마다 질문 1개 + 해석 5줄, 비전공자도 읽을 수 있는 표현 |
+| **Growth mindset** | Overall metric → segments → comparison to baseline (20.4% average) → impact → action |
+| **Prioritization** | Actions start from the groups with the largest customers × churn rate, not the highest churn rate (4 products churn 97.5% but are only 40 customers) |
+| **Awareness of pitfalls** | Found Simpson's paradox, flagged small samples, kept correlation separate from causation |
+| **Methodology** | Explained why the #1 factor changes with binning and metric choice (age vs number of products) |
+| **Verification habit** | Recalculated dashboard numbers with separate scripts and caught a bug in the verification code itself |
+| **Visualization design** | Three-color rule (color = meaning), chart types matched to data shape, tooltips, one-screen layout |
+| **Communication** | One question + a five-line reading per view, written for non-specialists |
 
-## 30초 소개 스크립트
-> "은행 고객 15,000명의 이탈 데이터를 분석했습니다. 전체 이탈률은 20.4%인데, 상품 수와 나이가 가장 큰 요인이었습니다. 변수를 겹쳐 보니 '잔액이 많을수록 더 떠난다'는 첫 결론이 사실 상품 수 때문에 생긴 착시라는 걸 발견했습니다. 심슨의 역설이죠. 최종적으로 영향 규모 기준으로 액션 5개를 제안했고, 모두 A/B 테스트로 검증해야 할 가설이라고 명시했습니다."
+## 30-second pitch
+> "I analyzed churn data for 15,000 bank customers. Overall churn was 20.4%, and the number of products and age were the strongest factors. When I combined variables, I found that my first conclusion, that customers with larger balances churn more, was actually an illusion caused by the number of products. That's Simpson's paradox. I ended with five actions ranked by impact, and I made clear they are hypotheses to validate with A/B tests."
 
-## 예상 질문과 답변 포인트
+## Likely questions and talking points
 
-**Q. 왜 IV를 썼나요?**
-- 숫자형 변수와 범주형 변수를 같은 기준으로 비교할 수 있기 때문입니다.
-- 한계도 있습니다. 구간을 어떻게 나누느냐에 따라 값이 달라지고, 다른 변수의 영향을 통제하지 못합니다.
-- 그래서 상관계수와 교차 분석으로 함께 확인했습니다.
+**Q. Why did you use IV?**
+- It compares numeric and categorical variables on the same scale.
+- It has limits: the value depends on how bins are cut, and it does not control for other variables.
+- So I cross-checked it with correlation and cross-tab analysis.
 
-**Q. 팀원과 결과가 달랐다면 어떻게 하나요?**
-- 먼저 차이가 어디서 왔는지 재현했습니다. 원인은 나이 구간 기준(10살 vs 5살)이었습니다.
-- 두 변수가 사실상 공동 1위라는 것을 확인했습니다.
-- 그 결과를 대시보드에 투명하게 보여줬습니다.
+**Q. What would you do if a teammate got a different result?**
+- First, I reproduced where the difference came from. The cause was the age binning (10-year vs 5-year bands).
+- That showed the two variables were effectively tied for first.
+- I then showed both results transparently in the dashboards.
 
-**Q. 액션 포인트는 확실한가요?**
-- 아닙니다. 상관관계에서 나온 가설입니다.
-- 예를 들어 "상품 1개 → 2개 전환"은 교차 판매 캠페인을 A/B 테스트로 돌려 이탈률 차이를 확인해야 합니다.
+**Q. Are your action points certain?**
+- No. They are hypotheses drawn from correlations.
+- For example, "move 1-product customers to 2 products" should be tested by running a cross-sell campaign as an A/B test and comparing churn rates.
 
-**Q. 이 데이터의 한계는?**
-- 합성 데이터입니다 (ID 중복, 깨진 성 표기).
-- 시간 정보가 없어서 코호트 분석이나 이탈 시점 분석이 불가능합니다.
+**Q. What are the limits of this data?**
+- It is synthetic (duplicated IDs, garbled surnames).
+- It has no time dimension, so cohort analysis and time-to-churn analysis are not possible.
 
-## 실무 도구로 바꾸면
-- **SQL**: `GROUP BY gender, age_band` 후 `AVG(exited)`로 같은 교차 이탈률을 계산할 수 있습니다.
-- **Python/pandas**: `df.groupby(['Gender', 'age_band'])['Exited'].agg(['size', 'mean'])` 한 줄로 됩니다. `analysis/churn_eda.py`에 예시가 있습니다.
-- **Tableau / Looker**: 나이 구간 계산 필드를 만들고, 성별을 색상으로 놓고, 이탈률을 평균 측정값으로 쓰면 됩니다. 전체 평균은 참조선으로 넣습니다.
+## Doing the same in industry tools
+- **SQL**: `GROUP BY gender, age_band` with `AVG(exited)` gives the same cross-tab churn rates.
+- **Python/pandas**: one line, `df.groupby(['Gender', 'age_band'])['Exited'].agg(['size', 'mean'])`. See `analysis/churn_eda.py`.
+- **Tableau / Looker**: create an age-band calculated field, put gender on color and churn rate as an average measure. Add the overall average as a reference line.
 
-## 더 발전시킬 수 있는 점
-- 로지스틱 회귀로 다른 변수를 통제한 상태에서 각 변수의 효과를 보기
-- 이탈 예측 모델(트리 기반)과 SHAP으로 고객별 위험 요인 설명하기
-- 리텐션 캠페인 A/B 테스트 설계 문서 작성하기 (표본 크기 계산 포함)
+## Possible extensions
+- Logistic regression to see each variable's effect while controlling for the others.
+- A churn prediction model (tree-based) with SHAP to explain each customer's risk factors.
+- A written A/B test design for a retention campaign, including a sample size calculation.
