@@ -149,8 +149,10 @@ def run() -> str:
     early_day = next((d for d, pv in zip(cum.index, cum_p) if pv < ALPHA), None)
     lo, hi = res["ci"]
     p_final = "< 0.0001" if res["p_value"] < 0.0001 else f"{res['p_value']:.3f}"
+    sig_days = sum(pv < ALPHA for pv in cum_p)
     if early_day and not significant:
-        peek_line = (f"- 🚨 **피킹의 함정이 실제로 나타났다.** 누적 p-value는 **{early_day}일째에 0.05 아래**로 떨어져 '성공'처럼 보였지만, "
+        peek_line = (f"- 🚨 **피킹의 함정이 실제로 나타났다.** 누적 p-value는 **{early_day}일째에 0.05 아래**로 떨어졌고, "
+                     f"14일 중 **{sig_days}일 동안** '성공'처럼 보였다. 하지만 "
                      f"사전에 정한 표본을 다 채운 최종 결과는 **p = {p_final}로 유의하지 않다.** {early_day}일째에 멈췄다면 효과가 불확실한 기능을 출시할 뻔했다. "
                      "그래서 표본 수와 기간을 **미리 정하고, 그 전에는 결론 내지 않는 것**이 원칙이다.")
         interview_line = (f"A/B 테스트에서 {early_day}일째 중간 결과는 유의했지만 사전에 정한 표본을 채운 최종 결과는 유의하지 않아, "

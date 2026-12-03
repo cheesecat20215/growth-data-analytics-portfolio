@@ -58,11 +58,11 @@ def run() -> str:
     for i, r in t.iterrows():
         ax.text(i, r["users"], f"{r['users']:,}\n({p(r['overall_rate'])})", ha="center", va="bottom", fontsize=9)
         if i > 0:
-            ax.annotate(f"→ {p(r['step_rate'])}", (i - 0.5, t["users"].max() * 0.55), ha="center",
+            ax.annotate(f"전환 {p(r['step_rate'])}", (i - 0.5, t["users"].max() * 0.55), ha="center",
                         fontsize=9, color=BAD if r["step"] == worst["step"] else "#374151")
     ax.set_ylim(0, t["users"].max() * 1.2)
     ax.set_yticks([])
-    title(ax, "구매 퍼널 — 막대 위: 인원(방문 대비 %), 화살표: 직전 단계 대비 전환율")
+    title(ax, "구매 퍼널 — 막대 위: 인원(방문 대비 %), 막대 사이: 직전 단계 대비 전환율")
     chart_all = save(fig, "funnel_overall.png")
 
     # 차트 2: 기기별 단계 전환율
