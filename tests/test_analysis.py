@@ -93,6 +93,12 @@ def test_srm():
     assert abtest.srm_check(5000, 5400) < 0.001          # 비율이 크게 어긋나면 경고
 
 
+def test_simulated_experiment_meets_planned_sample():
+    df = abtest.simulate()
+    need = abtest.sample_size_per_group(abtest.BASELINE, abtest.MDE)
+    assert df.groupby("group").size().min() >= need   # 설계한 표본을 실제로 채움
+
+
 def test_sample_size_reasonable():
     n = abtest.sample_size_per_group(0.03, 0.10)         # 3% → 3.3% 탐지
     assert 50_000 < n < 56_000

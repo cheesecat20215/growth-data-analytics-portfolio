@@ -16,6 +16,8 @@ from common import BAD, GOOD, MUTED, SERIES, easy, interview, p, save, title
 
 ALPHA = 0.05
 POWER = 0.80
+BASELINE = 0.031   # 실험 전 과거 데이터로 알고 있던 기존 전환율
+MDE = 0.15         # 최소 탐지 효과: "15% 이상 좋아져야 출시할 가치가 있다"고 사전에 합의
 
 
 def norm_cdf(z: float) -> float:
@@ -61,7 +63,7 @@ def sample_size_per_group(base: float, mde_rel: float) -> int:
     return math.ceil(n)
 
 
-def simulate(seed: int = 7, days: int = 14, daily: int = 3_000) -> pd.DataFrame:
+def simulate(seed: int = 7, days: int = 14, daily: int = 3_600) -> pd.DataFrame:
     rng = np.random.default_rng(seed)
     rows = []
     for d in range(days):
@@ -82,7 +84,8 @@ def run() -> str:
     n_a, x_a, n_b, x_b = g.loc["A", "users"], g.loc["A", "conv"], g.loc["B", "users"], g.loc["B", "conv"]
     res = two_proportion_test(int(x_a), int(n_a), int(x_b), int(n_b))
     srm_p = srm_check(int(n_a), int(n_b))
-    need = sample_size_per_group(res["pa"], 0.10)
+    need = sample_size_per_group(BASELINE, MDE)  # 실험 '전에' 아는 값으로만 계산
+    p_text = "< 0.0001" if res["p_value"] < 0.0001 else f"{res['p_value']:.4f}"
 
     # 가드레일: 구매자의 평균 주문 금액 (Welch 근사 z-검정)
     buyers = df[df["converted"]]
@@ -130,8 +133,11 @@ def run() -> str:
     significant = res["p_value"] < ALPHA
     guard_ok = not (aov_p < ALPHA and aov_diff < 0)
     srm_ok = srm_p >= 0.001
+    enough = min(n_a, n_b) >= need
     if not srm_ok:
         decision = "⛔ **판단 보류** — 그룹 인원 비율이 비정상(SRM)이라 실험 설정부터 점검해야 합니다."
+    elif not enough:
+        decision = "⏳ **판단 보류** — 사전에 정한 표본 수를 아직 채우지 못했습니다. 중간에 멈추면 피킹 문제가 생깁니다."
     elif significant and res["diff"] > 0 and guard_ok:
         decision = f"✅ **B 출시 권장** — 전환율이 통계적으로 유의하게 {p(res['lift'])} 올랐고, 객단가(가드레일)는 유의하게 나빠지지 않았습니다."
     elif significant and res["diff"] > 0:
@@ -159,11 +165,11 @@ def run() -> str:
 | 통계 검정 | 결과 | 쉽게 말해 |
 |---|---|---|
 | 상대 개선율 (lift) | **{p(res['lift'])}** | B가 A보다 전환율이 이만큼 높다 |
-| p-value | {res['p_value']:.4f} | 0.05보다 작으면 "우연이라고 보기 어렵다" |
+| p-value | {p_text} | 0.05보다 작으면 "우연이라고 보기 어렵다" |
 | 차이의 95% 신뢰구간 | {lo * 100:+.2f}%p ~ {hi * 100:+.2f}%p | 진짜 차이는 대략 이 범위 안. 0을 안 걸치면 차이가 있다 |
 | 가드레일 (객단가) p-value | {aov_p:.3f} | 0.05보다 크면 "객단가는 유의하게 안 변했다" |
 | SRM 검사 p-value | {srm_p:.3f} | 50:50으로 잘 나뉘었는지. 너무 작으면(＜0.001) 실험 고장 |
-| 필요 표본 (10% 개선 탐지, 검정력 80%) | 그룹당 {need:,}명 | 실험 시작 **전에** 정해 두는 숫자. 실제 {min(n_a, n_b):,}명으로 충분 {'✅' if min(n_a, n_b) >= need else '❌'} |
+| 사전 설계: 필요 표본 | 그룹당 {need:,}명 | 기존 전환율 {p(BASELINE)}에서 {p(MDE, 0)} 개선을 80% 확률로 잡아내려면 필요한 인원. 실험 **전에** 정함 → 실제 {min(n_a, n_b):,}명 {'✅ 충족' if min(n_a, n_b) >= need else '❌ 부족 (결론 보류 필요)'} |
 
 ![전환율 신뢰구간]({chart_ci})
 
