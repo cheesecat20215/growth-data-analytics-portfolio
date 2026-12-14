@@ -1,0 +1,1047 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+/* Black page in every theme: off-white text, warm mustard accent, bright teal base, dim sage for "below average" */
+#dash-root { background: #0d1012; }
+.eda {
+  --color-bg: #0d1012; --color-fg: #f1f3f2; --color-fg-muted: #a9b2ae; --color-panel: #161b1e; --color-border-line: #283135;
+  --cds-text-secondary: #9aa4a0; --cds-surface-popover: #1e2629; --cds-border: #38444a;
+  --cds-chart-grid: #222a2e; --cds-chart-axis: #3b474c; --cds-chart-reference: #d5dad7;
+  /* mustard = needs attention (above-average churn, selected); teal = base; sage = third series; dim sage = below average */
+  --eda-accent: #F2B84B; --eda-muted: #4c5d58; --eda-base: #3FB6A8; --eda-third: #B9CCC5;
+  color-scheme: dark; background: #0d1012; padding: var(--cds-pad-lg); border-radius: var(--cds-radius);
+}
+.eda .dash-select { background-color: #161b1e; color: #f1f3f2; border-color: #38444a; }
+.eda .dash-select option, .eda .dash-select optgroup { background: #161b1e; color: #f1f3f2; }
+.eda { display: grid; gap: var(--cds-gap-xl); font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+.eda h1, .eda h2, .eda h3, .eda p { margin: 0; }
+.eda-top { display: grid; gap: var(--cds-gap-md); }
+.eda-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); text-wrap: balance; }
+.eda-lede { color: var(--color-fg-muted); line-height: 1.6; max-width: 72ch; }
+.eda-lede b, .eda-find b, .eda-act b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; }
+.eda-nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cds-gap-sm); padding: var(--cds-pad-md); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); }
+.eda-nav label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.eda-nav select { min-width: 0; flex: 1 1 240px; max-width: 420px; font-size: var(--cds-font-size-body); }
+.eda-view { display: grid; gap: var(--cds-gap-xl); }
+.eda-sec { display: grid; gap: var(--cds-gap-md); }
+.eda-sec > h2, .eda-vhead h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); text-wrap: balance; }
+.eda-q { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.5; }
+.eda-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--cds-gap-md); }
+.eda-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: grid; gap: var(--cds-gap-sm); align-content: start; min-width: 0; }
+.eda-card h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); }
+.eda-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); letter-spacing: .02em; }
+.eda-big { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; line-height: 1.15; overflow-wrap: anywhere; }
+.eda-small { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+.eda-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--cds-gap-md); }
+.eda-top5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--cds-gap-md); }
+.eda-cardhead { display: flex; align-items: center; gap: var(--cds-gap-sm); }
+.eda-rank { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 999px; font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); color: var(--color-bg); flex: none; }
+.eda-find { line-height: 1.6; color: var(--color-fg-muted); }
+.eda-chart { min-height: 230px; position: relative; min-width: 0; }
+.eda-chart.tall { min-height: 330px; }
+.eda-chart.short { min-height: 90px; }
+.eda-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.eda-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.eda-sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.eda-sw.line { height: 0; width: 14px; border-top: 2px dashed var(--cds-chart-reference); border-radius: 0; }
+.eda-btn { justify-self: start; font: inherit; font-size: var(--cds-font-size-caption); color: var(--color-fg); background: transparent; border: 1px solid var(--color-border-line); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.eda-btn:hover { background: var(--color-bg); }
+.eda-btn:focus-visible, .eda-nav select:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+.eda-acts { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--cds-gap-md); }
+.eda-act { display: grid; gap: var(--cds-gap-sm); }
+.eda-act h3 { font-size: var(--cds-font-size-body); }
+.eda-act p { line-height: 1.55; color: var(--color-fg-muted); font-size: var(--cds-font-size-body); }
+.eda-act ul { margin: 0; padding-left: 1.1em; display: grid; gap: 4px; line-height: 1.5; }
+.eda-kv { display: grid; grid-template-columns: 4.2em 1fr; gap: 4px var(--cds-gap-sm); font-size: var(--cds-font-size-caption); }
+.eda-kv dt { color: var(--color-fg-muted); }
+.eda-kv dd { margin: 0; }
+.eda-pill { display: inline-block; font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); padding: 1px 9px; border-radius: 999px; border: 1px solid currentColor; }
+.eda-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.6; max-width: 80ch; }
+.eda-vhead { display: grid; gap: var(--cds-gap-xs); }
+.eda-eyebrow { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); letter-spacing: .04em; }
+.eda-desc { color: var(--color-fg-muted); line-height: 1.6; }
+.eda-chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--cds-gap-sm); }
+.eda-chip { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md); display: grid; gap: 2px; min-width: 0; }
+.eda-chip b { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.eda-wrap { position: relative; }
+.eda-wrap svg { display: block; overflow: visible; }
+.eda-wrap .tk { fill: var(--cds-text-secondary); font-size: 11px; font-family: var(--font-anthropic-sans); }
+.eda-wrap .vl { fill: var(--color-fg); font-size: 11px; font-weight: 500; font-family: var(--font-anthropic-sans); font-variant-numeric: tabular-nums; }
+.eda-wrap .gl { stroke: var(--cds-chart-grid); }
+.eda-wrap .ax { stroke: var(--cds-chart-axis); }
+.eda-wrap .rf { stroke: var(--cds-chart-reference); stroke-dasharray: 4 3; }
+.eda-wrap .bar { transition: opacity .15s; }
+.eda-wrap .bar.dim { opacity: .45; }
+.eda-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 7px 11px; font-size: var(--cds-font-size-caption); white-space: nowrap; z-index: 5; line-height: 1.55; font-variant-numeric: tabular-nums; }
+.eda-tip .t { font-weight: var(--cds-font-weight-medium); }
+.eda-tip .m { color: var(--cds-text-secondary); }
+.eda-err { color: var(--color-bad); font-size: var(--cds-font-size-caption); }
+.eda-stack { display: flex; height: 34px; border-radius: 6px; overflow: hidden; }
+.eda-stack div { display: grid; place-items: center; font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); color: var(--color-bg); min-width: 0; overflow: hidden; white-space: nowrap; }
+.eda details summary { cursor: pointer; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.eda details[open] summary { margin-bottom: var(--cds-gap-sm); }
+
+/* ---- Compact one-screen layout ---- */
+.eda, .eda-view { gap: var(--cds-gap-md); }
+.eda-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--cds-gap-sm) var(--cds-gap-lg); }
+.eda-titles { display: grid; gap: 2px; min-width: 0; flex: 1 1 320px; }
+.eda-title { font-size: var(--cds-font-size-heading); font-family: var(--font-anthropic-sans); font-weight: var(--cds-font-weight-medium); }
+.eda-lede { font-size: var(--cds-font-size-caption); }
+.eda-nav { flex: 0 1 340px; padding: 0; background: none; border: 0; flex-wrap: nowrap; }
+.eda-nav label { white-space: nowrap; }
+.eda-nav select { flex: 1 1 auto; max-width: none; }
+.eda-card { padding: var(--cds-pad-md); gap: var(--cds-gap-xs); }
+.eda-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--cds-gap-sm); }
+.eda-kpi { padding: var(--cds-pad-sm) var(--cds-pad-md); gap: 0; }
+.eda-kpi .eda-big { font-size: 1.6rem; }
+.eda-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: var(--cds-gap-md); }
+.eda-cardtitle { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px var(--cds-gap-md); }
+.eda-cardtitle h2 { margin: 0; font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); }
+.eda-chart { min-height: 200px; }
+.eda-chart.rank { min-height: 170px; }
+.eda-find { font-size: var(--cds-font-size-caption); line-height: 1.5; }
+.eda-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.eda-tab { font: inherit; font-size: var(--cds-font-size-caption); padding: 3px 12px; border-radius: 999px; border: 1px solid var(--color-border-line); background: var(--color-panel); color: var(--color-fg); cursor: pointer; }
+.eda-tab:hover { border-color: var(--eda-accent); }
+.eda-tab.on { background: var(--eda-accent); border-color: var(--eda-accent); color: var(--color-bg); }
+.eda-tab:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+.eda-acts { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--cds-gap-sm); }
+.eda-act { gap: 2px; }
+.eda-act h3 { display: flex; align-items: center; gap: 6px; font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); margin: 0 0 2px; }
+.eda-act p { font-size: var(--cds-font-size-caption); line-height: 1.45; margin: 0; }
+.eda-act .eda-rank { width: 20px; height: 20px; font-size: 11px; }
+.eda-vhead { grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: var(--cds-gap-md); }
+.eda-vhead > * { grid-column: 1; }
+.eda-vhead .eda-btn { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
+.eda-vhead h2 { font-size: var(--cds-font-size-body); }
+.eda-desc { font-size: var(--cds-font-size-caption); }
+.eda-chips { gap: var(--cds-gap-sm); grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.eda-chip { padding: var(--cds-pad-sm) var(--cds-pad-md); }
+.eda-chip b { font-size: var(--cds-font-size-body); }
+.eda-grid2 { gap: var(--cds-gap-md); }
+/* ---- Bold emphasis ---- */
+.eda .eda-title { font-weight: 700; }
+.eda h2, .eda h3, .eda .eda-cardtitle h2, .eda .eda-vhead h2, .eda .eda-act h3 { font-weight: 700; }
+.eda b, .eda .eda-lede b, .eda .eda-find b, .eda .eda-act b, .eda .eda-chip b, .eda .eda-small b { font-weight: 700; color: var(--color-fg); }
+.eda .eda-big { font-weight: 700; font-family: var(--font-anthropic-sans); }
+.eda .eda-label { font-weight: 600; }
+.eda .eda-tab.on { font-weight: 700; background: var(--eda-base); border-color: var(--eda-base); }
+.eda .eda-tab:hover { border-color: var(--eda-base); }
+.eda .eda-wrap .vl { font-weight: 700; }
+.eda .eda-nav label { font-weight: 700; color: var(--color-fg); }
+/* ---- Combination views: chart left, short numbered reading right ---- */
+.eda-combo { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(260px, 1fr); gap: var(--cds-gap-md); align-items: stretch; }
+.eda-chart.combo { min-height: 360px; }
+.eda-clegend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-bottom: 6px; }
+.eda-clegend span { display: inline-flex; align-items: center; gap: 6px; }
+.eda-clegend i { display: inline-block; width: 18px; height: 0; border-top: 3px solid; }
+.eda-clegend i.sq { width: 10px; height: 10px; border: 0; border-radius: 2px; }
+.eda-clegend i.grad { width: 90px; height: 8px; border: 0; border-radius: 4px; background: linear-gradient(90deg, #1b2427, #F2B84B); }
+.eda-ncard { gap: var(--cds-gap-sm); }
+.eda-ncard h3 { font-size: var(--cds-font-size-body); }
+.eda-notes { margin: 0; padding: 0; list-style: none; counter-reset: n; display: grid; gap: 12px; }
+.eda-notes li { counter-increment: n; display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: start; line-height: 1.5; font-size: var(--cds-font-size-body); color: var(--color-fg-muted); }
+.eda-notes li::before { content: counter(n); width: 22px; height: 22px; border-radius: 999px; background: var(--eda-base); color: var(--color-bg); font-weight: 700; font-size: 12px; display: grid; place-items: center; }
+.eda-notes b { color: var(--color-fg); font-weight: 700; }
+.eda-notes b.hi { color: var(--eda-accent); }
+.eda-ncard .eda-small { margin-top: auto; padding-top: var(--cds-gap-sm); border-top: 1px solid var(--color-border-line); }
+@media (max-width: 760px) { .eda-combo { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 900px) { .eda-acts { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); } }
+@media (max-width: 760px) { .eda-main { grid-template-columns: minmax(0, 1fr); } .eda-kpis, .eda-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+
+<div class="eda">
+  <header class="eda-top" id="top">
+    <div class="eda-titles">
+      <h1 class="eda-title">은행 고객 이탈 EDA</h1>
+      <p class="eda-lede">고객 <b data-draw="v" data-fmt="int" data-source="summary" data-field="customers" data-row="0" class="dash-skeleton">—</b>명 중 <b data-draw="v" data-fmt="pct" data-source="summary" data-field="overall_rate" data-row="0" class="dash-skeleton">—</b>가 이탈. 상품 수와 나이가 이탈을 가장 크게 가릅니다.</p>
+    </div>
+    <nav class="eda-nav" id="nav">
+      <label for="view-select">변수 선택</label>
+      <select class="dash-select" id="view-select" aria-label="변수 선택">
+        <optgroup label="요약">
+          <option value="home">홈 · 핵심 요약</option>
+        </optgroup>
+        <optgroup label="변수별 상세">
+          <option value="credit-score">CreditScore · 신용 점수</option>
+          <option value="geography">Geography · 국가</option>
+          <option value="gender">Gender · 성별</option>
+          <option value="age">Age · 나이</option>
+          <option value="tenure">Tenure · 거래 기간</option>
+          <option value="balance">Balance · 계좌 잔액</option>
+          <option value="products">NumOfProducts · 상품 수</option>
+          <option value="credit-card">HasCrCard · 신용카드 보유</option>
+          <option value="active">IsActiveMember · 활동 회원</option>
+          <option value="salary">EstimatedSalary · 예상 연봉</option>
+        </optgroup>
+        <optgroup label="변수 조합 (2~3개)">
+          <option value="combo-ga">성별 × 나이</option>
+          <option value="combo-gg">성별 × 국가</option>
+          <option value="combo-aa">활동 회원 × 나이</option>
+          <option value="combo-pa">활동 회원 × 상품 수</option>
+          <option value="combo-ap">상품 수 × 나이</option>
+          <option value="combo-geoa">국가 × 나이</option>
+          <option value="combo-bp">계좌 잔액 × 상품 수</option>
+          <option value="combo-ta">활동 회원 × 거래 기간</option>
+          <option value="combo-gga">국가 × 성별 × 활동 회원</option>
+          <option value="combo-gaa">성별 × 나이 × 활동 회원</option>
+        </optgroup>
+      </select>
+    </nav>
+  </header>
+
+  <!-- ================= HOME (one screen) ================= -->
+  <div class="eda-view" id="home">
+    <section class="eda-kpis" id="kpis" data-fetchpriority="high">
+      <div class="eda-card eda-kpi" id="kpi-customers"><span class="eda-label">전체 고객</span><span class="eda-big dash-skeleton" data-draw="v" data-fmt="int" data-source="summary" data-field="customers" data-row="0">—</span></div>
+      <div class="eda-card eda-kpi" id="kpi-exited"><span class="eda-label">이탈 고객</span><span class="eda-big dash-skeleton" data-draw="v" data-fmt="int" data-source="summary" data-field="exited" data-row="0">—</span></div>
+      <div class="eda-card eda-kpi" id="kpi-rate"><span class="eda-label">전체 이탈률</span><span class="eda-big dash-skeleton" data-draw="v" data-fmt="pct" data-source="summary" data-field="overall_rate" data-row="0">—</span></div>
+      <div class="eda-card eda-kpi" id="kpi-top"><span class="eda-label">최대 이탈 요인</span><span class="eda-big dash-skeleton" data-draw="v" data-fmt="text" data-source="importance" data-field="name" data-where="rank=1">—</span><span class="eda-small">IV 기준 연관성 1위</span></div>
+    </section>
+
+    <section class="eda-main" id="top5">
+      <div class="eda-card" id="top5-rank">
+        <div class="eda-cardtitle"><h2>이탈 영향 변수 TOP 5</h2><span class="eda-small">막대를 누르면 오른쪽 차트가 바뀝니다</span></div>
+        <div class="eda-chart rank dash-skeleton" id="chart-importance" data-draw="importance-chart" data-source="importance"></div>
+        <p class="eda-small">IV(Information Value): 이탈·유지 고객의 분포 차이. 0.1 이상이면 영향 중간 이상. 6위 계좌 잔액 <b data-draw="v" data-fmt="iv" data-source="importance" data-field="iv" data-where="var=Balance">—</b></p>
+      </div>
+      <div class="eda-card" id="top5-rates">
+        <div class="eda-cardtitle"><h2>TOP 5 변수별 이탈률</h2>
+          <span class="eda-legend"><span><i class="eda-sw" data-sw="accent"></i>평균보다 높음</span><span><i class="eda-sw" data-sw="muted"></i>평균 이하</span><span><i class="eda-sw line"></i>평균</span></span>
+        </div>
+        <div class="eda-tabs" role="group" aria-label="TOP 5 변수">
+          <button type="button" class="eda-tab on" aria-pressed="true" data-pick="NumOfProducts">상품 수</button>
+          <button type="button" class="eda-tab" aria-pressed="false" data-pick="Age">나이</button>
+          <button type="button" class="eda-tab" aria-pressed="false" data-pick="Geography">국가</button>
+          <button type="button" class="eda-tab" aria-pressed="false" data-pick="IsActiveMember">활동 회원</button>
+          <button type="button" class="eda-tab" aria-pressed="false" data-pick="Gender">성별</button>
+        </div>
+        <div class="eda-chart dash-skeleton" id="chart-top5" data-draw="top5-chart" data-source="var_bins summary"></div>
+        <p class="eda-find" data-find="NumOfProducts">상품 2개 고객은 <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=NumOfProducts_2">—</b>만 이탈하지만 1개는 <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=NumOfProducts_1">—</b>, 3개 이상은 90% 이상입니다.</p>
+        <p class="eda-find" data-find="Age" hidden>30세 미만 <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Age_0">—</b>에서 50대 <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Age_3">—</b>까지 나이가 들수록 이탈이 늘어납니다.</p>
+        <p class="eda-find" data-find="Geography" hidden>독일 <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Geography_1">—</b>로, 프랑스 <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Geography_0">—</b>·스페인 <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Geography_2">—</b>의 약 2.7배입니다.</p>
+        <p class="eda-find" data-find="IsActiveMember" hidden>비활동 회원 <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=IsActiveMember_0">—</b>로, 활동 회원 <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=IsActiveMember_1">—</b>의 2배가 넘습니다.</p>
+        <p class="eda-find" data-find="Gender" hidden>여성 <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Gender_0">—</b>, 남성 <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Gender_1">—</b>로 여성이 약 2배 높습니다.</p>
+      </div>
+    </section>
+
+    <section class="eda-sec" id="actions">
+      <div class="eda-cardtitle"><h2>실행 액션 포인트</h2><span class="eda-small">영향 규모(고객 수 × 이탈률)가 큰 순서 · 상관관계이므로 A/B 테스트로 검증 필요</span></div>
+      <div class="eda-acts">
+        <article class="eda-card eda-act" id="act-1">
+          <h3><span class="eda-rank" data-badge>1</span>상품 1개 → 2개 전환</h3>
+          <p>대상 <b data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=NumOfProducts_1">—</b>명 · 이탈률 <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=NumOfProducts_1">—</b></p>
+          <p>두 번째 상품 교차 판매</p>
+          <p class="eda-small">지표: 2개 보유 전환율</p>
+        </article>
+        <article class="eda-card eda-act" id="act-2">
+          <h3><span class="eda-rank" data-badge>2</span>비활동 회원 재활성화</h3>
+          <p>대상 <b data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=IsActiveMember_0">—</b>명 · 이탈률 <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=IsActiveMember_0">—</b></p>
+          <p>앱 푸시·사용 리워드</p>
+          <p class="eda-small">지표: 활동 회원 전환율</p>
+        </article>
+        <article class="eda-card eda-act" id="act-3">
+          <h3><span class="eda-rank" data-badge>3</span>50대 고객 리텐션</h3>
+          <p>대상 <b data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=Age_3">—</b>명 · 이탈률 <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Age_3">—</b></p>
+          <p>자산관리·은퇴 설계 상담</p>
+          <p class="eda-small">지표: 연령대별 이탈률</p>
+        </article>
+        <article class="eda-card eda-act" id="act-4">
+          <h3><span class="eda-rank" data-badge>4</span>독일 이탈 원인 조사</h3>
+          <p>대상 <b data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=Geography_1">—</b>명 · 이탈률 <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Geography_1">—</b></p>
+          <p>이탈 고객 설문·경쟁사 비교</p>
+          <p class="eda-small">지표: 독일 이탈률, NPS</p>
+        </article>
+        <article class="eda-card eda-act" id="act-5">
+          <h3><span class="eda-rank" data-badge>5</span>상품 3~4개 고객 점검</h3>
+          <p>3개 <b data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=NumOfProducts_3">—</b>명 <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=NumOfProducts_3">—</b> · 4개 <b data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=NumOfProducts_4">—</b>명 <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=NumOfProducts_4">—</b></p>
+          <p>불완전 판매·불만 확인</p>
+          <p class="eda-small">지표: 이탈률, 민원 건수</p>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= CREDIT SCORE ================= -->
+  <section class="eda-view" id="credit-score" hidden>
+    <div class="eda-vhead"><span class="eda-eyebrow">수치형 변수 · 영향도 <span data-draw="v" data-fmt="text" data-source="importance" data-field="rank" data-where="var=CreditScore">—</span>위</span><h2>CreditScore · 신용 점수</h2><p class="eda-desc">고객의 신용 점수(숫자)입니다.</p><button class="eda-btn" type="button" data-go="home">← 홈으로</button></div>
+    <div class="eda-chips">
+      <div class="eda-chip"><span class="eda-label">평균 / 중앙값</span><b><span data-draw="v" data-fmt="num" data-source="var_stats" data-field="mean" data-where="var=CreditScore">—</span> / <span data-draw="v" data-fmt="num" data-source="var_stats" data-field="median" data-where="var=CreditScore">—</span></b></div>
+      <div class="eda-chip"><span class="eda-label">범위</span><b><span data-draw="v" data-fmt="num" data-source="var_stats" data-field="min" data-where="var=CreditScore">—</span> ~ <span data-draw="v" data-fmt="num" data-source="var_stats" data-field="max" data-where="var=CreditScore">—</span></b></div>
+      <div class="eda-chip"><span class="eda-label">평균 (이탈 / 유지)</span><b><span data-draw="v" data-fmt="num" data-source="var_stats" data-field="churn_mean" data-where="var=CreditScore">—</span> / <span data-draw="v" data-fmt="num" data-source="var_stats" data-field="stay_mean" data-where="var=CreditScore">—</span></b></div>
+      <div class="eda-chip"><span class="eda-label">IV (영향력)</span><b data-draw="v" data-fmt="iv" data-source="importance" data-field="iv" data-where="var=CreditScore">—</b></div>
+    </div>
+    <p class="eda-find">구간별 이탈률 차이가 최대 <b data-draw="v" data-fmt="pp" data-source="importance" data-field="gap_pp" data-where="var=CreditScore">—</b>로 작습니다. 500점 미만 고객이 조금 더 이탈하지만, 신용 점수만으로는 이탈을 거의 설명하지 못합니다.</p>
+    <div class="eda-grid2">
+      <div class="eda-card"><h3>고객 분포</h3><div class="eda-chart" data-draw="dist-chart" data-var="CreditScore" data-source="var_bins"></div></div>
+      <div class="eda-card"><h3>구간별 이탈률</h3><div class="eda-chart" data-draw="rate-chart" data-var="CreditScore" data-source="var_bins summary"></div></div>
+    </div>
+  </section>
+
+  <!-- ================= GEOGRAPHY ================= -->
+  <section class="eda-view" id="geography" hidden>
+    <div class="eda-vhead"><span class="eda-eyebrow">범주형 변수 · 영향도 <span data-draw="v" data-fmt="text" data-source="importance" data-field="rank" data-where="var=Geography">—</span>위</span><h2>Geography · 국가</h2><p class="eda-desc">고객이 거주하는 국가입니다.</p><button class="eda-btn" type="button" data-go="home">← 홈으로</button></div>
+    <div class="eda-chips">
+      <div class="eda-chip"><span class="eda-label">이탈률 최고</span><b><span data-draw="v" data-fmt="text" data-source="importance" data-field="top_label" data-where="var=Geography">—</span> <span data-draw="v" data-fmt="pct" data-source="importance" data-field="top_rate" data-where="var=Geography">—</span></b></div>
+      <div class="eda-chip"><span class="eda-label">이탈률 최저</span><b><span data-draw="v" data-fmt="text" data-source="importance" data-field="low_label" data-where="var=Geography">—</span> <span data-draw="v" data-fmt="pct" data-source="importance" data-field="low_rate" data-where="var=Geography">—</span></b></div>
+      <div class="eda-chip"><span class="eda-label">최고–최저 차이</span><b data-draw="v" data-fmt="pp" data-source="importance" data-field="gap_pp" data-where="var=Geography">—</b></div>
+      <div class="eda-chip"><span class="eda-label">IV (영향력)</span><b data-draw="v" data-fmt="iv" data-source="importance" data-field="iv" data-where="var=Geography">—</b></div>
+    </div>
+    <p class="eda-find">고객은 프랑스가 가장 많지만(<b data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=Geography_0">—</b>명), 이탈률은 독일이 <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Geography_1">—</b>로 압도적으로 높습니다. 고객 수와 이탈률을 함께 봐야 하는 이유입니다.</p>
+    <div class="eda-grid2">
+      <div class="eda-card"><h3>고객 분포</h3><div class="eda-chart" data-draw="dist-chart" data-var="Geography" data-source="var_bins"></div></div>
+      <div class="eda-card"><h3>국가별 이탈률</h3><div class="eda-chart" data-draw="rate-chart" data-var="Geography" data-source="var_bins summary"></div></div>
+    </div>
+  </section>
+
+  <!-- ================= GENDER ================= -->
+  <section class="eda-view" id="gender" hidden>
+    <div class="eda-vhead"><span class="eda-eyebrow">범주형 변수 · 영향도 <span data-draw="v" data-fmt="text" data-source="importance" data-field="rank" data-where="var=Gender">—</span>위</span><h2>Gender · 성별</h2><p class="eda-desc">고객의 성별입니다.</p><button class="eda-btn" type="button" data-go="home">← 홈으로</button></div>
+    <div class="eda-chips">
+      <div class="eda-chip"><span class="eda-label">여성 이탈률</span><b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Gender_0">—</b></div>
+      <div class="eda-chip"><span class="eda-label">남성 이탈률</span><b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Gender_1">—</b></div>
+      <div class="eda-chip"><span class="eda-label">차이</span><b data-draw="v" data-fmt="pp" data-source="importance" data-field="gap_pp" data-where="var=Gender">—</b></div>
+      <div class="eda-chip"><span class="eda-label">IV (영향력)</span><b data-draw="v" data-fmt="iv" data-source="importance" data-field="iv" data-where="var=Gender">—</b></div>
+    </div>
+    <p class="eda-find">남성 고객이 더 많지만(<b data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=Gender_1">—</b>명), 이탈 고객 수는 여성(<b data-draw="v" data-fmt="int" data-source="var_bins" data-field="exited" data-where="key=Gender_0">—</b>명)이 남성(<b data-draw="v" data-fmt="int" data-source="var_bins" data-field="exited" data-where="key=Gender_1">—</b>명)보다 많습니다.</p>
+    <div class="eda-grid2">
+      <div class="eda-card"><h3>고객 분포</h3><div class="eda-chart" data-draw="dist-chart" data-var="Gender" data-source="var_bins"></div></div>
+      <div class="eda-card"><h3>성별 이탈률</h3><div class="eda-chart" data-draw="rate-chart" data-var="Gender" data-source="var_bins summary"></div></div>
+    </div>
+  </section>
+
+  <!-- ================= AGE ================= -->
+  <section class="eda-view" id="age" hidden>
+    <div class="eda-vhead"><span class="eda-eyebrow">수치형 변수 · 영향도 <span data-draw="v" data-fmt="text" data-source="importance" data-field="rank" data-where="var=Age">—</span>위</span><h2>Age · 나이</h2><p class="eda-desc">고객의 나이입니다.</p><button class="eda-btn" type="button" data-go="home">← 홈으로</button></div>
+    <div class="eda-chips">
+      <div class="eda-chip"><span class="eda-label">평균 / 중앙값</span><b><span data-draw="v" data-fmt="num" data-source="var_stats" data-field="mean" data-where="var=Age">—</span>세 / <span data-draw="v" data-fmt="num" data-source="var_stats" data-field="median" data-where="var=Age">—</span>세</b></div>
+      <div class="eda-chip"><span class="eda-label">범위</span><b><span data-draw="v" data-fmt="num" data-source="var_stats" data-field="min" data-where="var=Age">—</span> ~ <span data-draw="v" data-fmt="num" data-source="var_stats" data-field="max" data-where="var=Age">—</span>세</b></div>
+      <div class="eda-chip"><span class="eda-label">평균 (이탈 / 유지)</span><b><span data-draw="v" data-fmt="num" data-source="var_stats" data-field="churn_mean" data-where="var=Age">—</span> / <span data-draw="v" data-fmt="num" data-source="var_stats" data-field="stay_mean" data-where="var=Age">—</span>세</b></div>
+      <div class="eda-chip"><span class="eda-label">IV (영향력)</span><b data-draw="v" data-fmt="iv" data-source="importance" data-field="iv" data-where="var=Age">—</b></div>
+    </div>
+    <p class="eda-find">고객은 30대에 가장 많이 몰려 있지만(<b data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=Age_1">—</b>명), 이탈률은 50대가 <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Age_3">—</b>로 가장 높습니다. 60대 이후 다시 낮아지지만 해당 고객 수가 적습니다.</p>
+    <div class="eda-grid2">
+      <div class="eda-card"><h3>고객 분포</h3><div class="eda-chart" data-draw="dist-chart" data-var="Age" data-source="var_bins"></div></div>
+      <div class="eda-card"><h3>연령대별 이탈률</h3><div class="eda-chart" data-draw="rate-chart" data-var="Age" data-source="var_bins summary"></div></div>
+    </div>
+  </section>
+
+  <!-- ================= TENURE ================= -->
+  <section class="eda-view" id="tenure" hidden>
+    <div class="eda-vhead"><span class="eda-eyebrow">수치형 변수 · 영향도 <span data-draw="v" data-fmt="text" data-source="importance" data-field="rank" data-where="var=Tenure">—</span>위</span><h2>Tenure · 거래 기간</h2><p class="eda-desc">고객이 은행과 함께한 기간(년)입니다.</p><button class="eda-btn" type="button" data-go="home">← 홈으로</button></div>
+    <div class="eda-chips">
+      <div class="eda-chip"><span class="eda-label">평균 / 중앙값</span><b><span data-draw="v" data-fmt="num" data-source="var_stats" data-field="mean" data-where="var=Tenure">—</span> / <span data-draw="v" data-fmt="num" data-source="var_stats" data-field="median" data-where="var=Tenure">—</span>년</b></div>
+      <div class="eda-chip"><span class="eda-label">이탈률 최고</span><b><span data-draw="v" data-fmt="text" data-source="importance" data-field="top_label" data-where="var=Tenure">—</span> <span data-draw="v" data-fmt="pct" data-source="importance" data-field="top_rate" data-where="var=Tenure">—</span></b></div>
+      <div class="eda-chip"><span class="eda-label">이탈률 최저</span><b><span data-draw="v" data-fmt="text" data-source="importance" data-field="low_label" data-where="var=Tenure">—</span> <span data-draw="v" data-fmt="pct" data-source="importance" data-field="low_rate" data-where="var=Tenure">—</span></b></div>
+      <div class="eda-chip"><span class="eda-label">IV (영향력)</span><b data-draw="v" data-fmt="iv" data-source="importance" data-field="iv" data-where="var=Tenure">—</b></div>
+    </div>
+    <p class="eda-find">가입 첫해(0년) 고객이 조금 더 이탈하지만, 나머지 기간은 이탈률이 비슷합니다. 거래 기간은 이탈과 관계가 약합니다.</p>
+    <div class="eda-grid2">
+      <div class="eda-card"><h3>고객 분포</h3><div class="eda-chart" data-draw="dist-chart" data-var="Tenure" data-source="var_bins"></div></div>
+      <div class="eda-card"><h3>거래 기간별 이탈률</h3><div class="eda-chart" data-draw="rate-chart" data-var="Tenure" data-source="var_bins summary"></div></div>
+    </div>
+  </section>
+
+  <!-- ================= BALANCE ================= -->
+  <section class="eda-view" id="balance" hidden>
+    <div class="eda-vhead"><span class="eda-eyebrow">수치형 변수 · 영향도 <span data-draw="v" data-fmt="text" data-source="importance" data-field="rank" data-where="var=Balance">—</span>위</span><h2>Balance · 계좌 잔액</h2><p class="eda-desc">고객의 계좌 잔액입니다. "10만"은 100,000을 뜻합니다.</p><button class="eda-btn" type="button" data-go="home">← 홈으로</button></div>
+    <div class="eda-chips">
+      <div class="eda-chip"><span class="eda-label">평균 / 중앙값</span><b><span data-draw="v" data-fmt="num" data-source="var_stats" data-field="mean" data-where="var=Balance">—</span> / <span data-draw="v" data-fmt="num" data-source="var_stats" data-field="median" data-where="var=Balance">—</span></b></div>
+      <div class="eda-chip"><span class="eda-label">잔액 0 고객</span><b><span data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=Balance_0">—</span>명</b></div>
+      <div class="eda-chip"><span class="eda-label">평균 (이탈 / 유지)</span><b><span data-draw="v" data-fmt="num" data-source="var_stats" data-field="churn_mean" data-where="var=Balance">—</span> / <span data-draw="v" data-fmt="num" data-source="var_stats" data-field="stay_mean" data-where="var=Balance">—</span></b></div>
+      <div class="eda-chip"><span class="eda-label">IV (영향력)</span><b data-draw="v" data-fmt="iv" data-source="importance" data-field="iv" data-where="var=Balance">—</b></div>
+    </div>
+    <p class="eda-find">고객의 절반 이상이 잔액 0이며 이들의 이탈률은 <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Balance_0">—</b>입니다. 잔액 10~12.5만 구간은 <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Balance_2">—</b>로 가장 높아, 돈을 많이 맡긴 고객이 오히려 더 많이 떠납니다.</p>
+    <div class="eda-grid2">
+      <div class="eda-card"><h3>고객 분포</h3><div class="eda-chart" data-draw="dist-chart" data-var="Balance" data-source="var_bins"></div></div>
+      <div class="eda-card"><h3>잔액 구간별 이탈률</h3><div class="eda-chart" data-draw="rate-chart" data-var="Balance" data-source="var_bins summary"></div></div>
+    </div>
+  </section>
+
+  <!-- ================= PRODUCTS ================= -->
+  <section class="eda-view" id="products" hidden>
+    <div class="eda-vhead"><span class="eda-eyebrow">범주형 변수 · 영향도 <span data-draw="v" data-fmt="text" data-source="importance" data-field="rank" data-where="var=NumOfProducts">—</span>위</span><h2>NumOfProducts · 상품 수</h2><p class="eda-desc">고객이 사용하는 은행 상품 수입니다.</p><button class="eda-btn" type="button" data-go="home">← 홈으로</button></div>
+    <div class="eda-chips">
+      <div class="eda-chip"><span class="eda-label">이탈률 최고</span><b><span data-draw="v" data-fmt="text" data-source="importance" data-field="top_label" data-where="var=NumOfProducts">—</span> <span data-draw="v" data-fmt="pct" data-source="importance" data-field="top_rate" data-where="var=NumOfProducts">—</span></b></div>
+      <div class="eda-chip"><span class="eda-label">이탈률 최저</span><b><span data-draw="v" data-fmt="text" data-source="importance" data-field="low_label" data-where="var=NumOfProducts">—</span> <span data-draw="v" data-fmt="pct" data-source="importance" data-field="low_rate" data-where="var=NumOfProducts">—</span></b></div>
+      <div class="eda-chip"><span class="eda-label">최고–최저 차이</span><b data-draw="v" data-fmt="pp" data-source="importance" data-field="gap_pp" data-where="var=NumOfProducts">—</b></div>
+      <div class="eda-chip"><span class="eda-label">IV (영향력)</span><b data-draw="v" data-fmt="iv" data-source="importance" data-field="iv" data-where="var=NumOfProducts">—</b></div>
+    </div>
+    <p class="eda-find">이탈률이 U자 모양입니다. 2개가 가장 안정적이고(<b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=NumOfProducts_2">—</b>), 1개(<b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=NumOfProducts_1">—</b>)와 3~4개는 높습니다. 다만 3개(<b data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=NumOfProducts_3">—</b>명)와 4개(<b data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=NumOfProducts_4">—</b>명)는 고객 수가 적어 해석에 주의가 필요합니다.</p>
+    <div class="eda-grid2">
+      <div class="eda-card"><h3>고객 분포</h3><div class="eda-chart" data-draw="dist-chart" data-var="NumOfProducts" data-source="var_bins"></div></div>
+      <div class="eda-card"><h3>상품 수별 이탈률</h3><div class="eda-chart" data-draw="rate-chart" data-var="NumOfProducts" data-source="var_bins summary"></div></div>
+    </div>
+  </section>
+
+  <!-- ================= CREDIT CARD ================= -->
+  <section class="eda-view" id="credit-card" hidden>
+    <div class="eda-vhead"><span class="eda-eyebrow">범주형 변수 · 영향도 <span data-draw="v" data-fmt="text" data-source="importance" data-field="rank" data-where="var=HasCrCard">—</span>위</span><h2>HasCrCard · 신용카드 보유</h2><p class="eda-desc">고객이 신용카드를 보유했는지 여부입니다(1 = 보유).</p><button class="eda-btn" type="button" data-go="home">← 홈으로</button></div>
+    <div class="eda-chips">
+      <div class="eda-chip"><span class="eda-label">보유 고객 이탈률</span><b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=HasCrCard_1">—</b></div>
+      <div class="eda-chip"><span class="eda-label">미보유 고객 이탈률</span><b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=HasCrCard_0">—</b></div>
+      <div class="eda-chip"><span class="eda-label">차이</span><b data-draw="v" data-fmt="pp" data-source="importance" data-field="gap_pp" data-where="var=HasCrCard">—</b></div>
+      <div class="eda-chip"><span class="eda-label">IV (영향력)</span><b data-draw="v" data-fmt="iv" data-source="importance" data-field="iv" data-where="var=HasCrCard">—</b></div>
+    </div>
+    <p class="eda-find">카드 보유 여부에 따른 이탈률 차이는 거의 없습니다. 영향력이 가장 낮은 변수입니다.</p>
+    <div class="eda-grid2">
+      <div class="eda-card"><h3>고객 분포</h3><div class="eda-chart" data-draw="dist-chart" data-var="HasCrCard" data-source="var_bins"></div></div>
+      <div class="eda-card"><h3>보유 여부별 이탈률</h3><div class="eda-chart" data-draw="rate-chart" data-var="HasCrCard" data-source="var_bins summary"></div></div>
+    </div>
+  </section>
+
+  <!-- ================= ACTIVE ================= -->
+  <section class="eda-view" id="active" hidden>
+    <div class="eda-vhead"><span class="eda-eyebrow">범주형 변수 · 영향도 <span data-draw="v" data-fmt="text" data-source="importance" data-field="rank" data-where="var=IsActiveMember">—</span>위</span><h2>IsActiveMember · 활동 회원</h2><p class="eda-desc">고객이 현재 활동 중인 회원인지 여부입니다(1 = 활동).</p><button class="eda-btn" type="button" data-go="home">← 홈으로</button></div>
+    <div class="eda-chips">
+      <div class="eda-chip"><span class="eda-label">비활동 회원 이탈률</span><b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=IsActiveMember_0">—</b></div>
+      <div class="eda-chip"><span class="eda-label">활동 회원 이탈률</span><b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=IsActiveMember_1">—</b></div>
+      <div class="eda-chip"><span class="eda-label">차이</span><b data-draw="v" data-fmt="pp" data-source="importance" data-field="gap_pp" data-where="var=IsActiveMember">—</b></div>
+      <div class="eda-chip"><span class="eda-label">IV (영향력)</span><b data-draw="v" data-fmt="iv" data-source="importance" data-field="iv" data-where="var=IsActiveMember">—</b></div>
+    </div>
+    <p class="eda-find">고객이 비활동(<b data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=IsActiveMember_0">—</b>명)과 활동(<b data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=IsActiveMember_1">—</b>명)으로 거의 반반인데, 이탈률은 비활동 쪽이 2배 이상입니다. 규모가 커서 개선 효과도 큰 그룹입니다.</p>
+    <div class="eda-grid2">
+      <div class="eda-card"><h3>고객 분포</h3><div class="eda-chart" data-draw="dist-chart" data-var="IsActiveMember" data-source="var_bins"></div></div>
+      <div class="eda-card"><h3>활동 여부별 이탈률</h3><div class="eda-chart" data-draw="rate-chart" data-var="IsActiveMember" data-source="var_bins summary"></div></div>
+    </div>
+  </section>
+
+  <!-- ================= SALARY ================= -->
+  <section class="eda-view" id="salary" hidden>
+    <div class="eda-vhead"><span class="eda-eyebrow">수치형 변수 · 영향도 <span data-draw="v" data-fmt="text" data-source="importance" data-field="rank" data-where="var=EstimatedSalary">—</span>위</span><h2>EstimatedSalary · 예상 연봉</h2><p class="eda-desc">고객의 예상 연봉입니다. "4만"은 40,000을 뜻합니다.</p><button class="eda-btn" type="button" data-go="home">← 홈으로</button></div>
+    <div class="eda-chips">
+      <div class="eda-chip"><span class="eda-label">평균 / 중앙값</span><b><span data-draw="v" data-fmt="num" data-source="var_stats" data-field="mean" data-where="var=EstimatedSalary">—</span> / <span data-draw="v" data-fmt="num" data-source="var_stats" data-field="median" data-where="var=EstimatedSalary">—</span></b></div>
+      <div class="eda-chip"><span class="eda-label">최댓값 (이상치)</span><b data-draw="v" data-fmt="num" data-source="var_stats" data-field="max" data-where="var=EstimatedSalary">—</b></div>
+      <div class="eda-chip"><span class="eda-label">평균 (이탈 / 유지)</span><b><span data-draw="v" data-fmt="num" data-source="var_stats" data-field="churn_mean" data-where="var=EstimatedSalary">—</span> / <span data-draw="v" data-fmt="num" data-source="var_stats" data-field="stay_mean" data-where="var=EstimatedSalary">—</span></b></div>
+      <div class="eda-chip"><span class="eda-label">IV (영향력)</span><b data-draw="v" data-fmt="iv" data-source="importance" data-field="iv" data-where="var=EstimatedSalary">—</b></div>
+    </div>
+    <p class="eda-find">연봉 구간별 이탈률은 거의 평평합니다. 최댓값은 다른 고객보다 훨씬 큰 이상치라, 평균을 쓸 때는 중앙값도 함께 확인해야 합니다.</p>
+    <div class="eda-grid2">
+      <div class="eda-card"><h3>고객 분포</h3><div class="eda-chart" data-draw="dist-chart" data-var="EstimatedSalary" data-source="var_bins"></div></div>
+      <div class="eda-card"><h3>연봉 구간별 이탈률</h3><div class="eda-chart" data-draw="rate-chart" data-var="EstimatedSalary" data-source="var_bins summary"></div></div>
+    </div>
+  </section>
+
+
+  <!-- ================= COMBINATIONS ================= -->
+  <section class="eda-view" id="combo-ga" hidden>
+    <div class="eda-vhead"><span class="eda-eyebrow">변수 조합 · 2개</span><h2>성별 × 나이</h2><p class="eda-desc">남성도 나이가 많아질수록 이탈률이 높아질까?</p><button class="eda-btn" type="button" data-go="home">← 홈으로</button></div>
+    <div class="eda-combo">
+      <div class="eda-card"><div class="eda-cardtitle"><h3>연령대별 이탈률: 여성 vs 남성</h3><span class="eda-small">점선 = 전체 평균 · 빈 점 = 고객 50명 미만</span></div><div class="eda-chart combo dash-skeleton" data-draw="combo-line" data-combo="ga" data-source="combos summary"></div></div>
+      <aside class="eda-card eda-ncard"><h3>해석</h3><ol class="eda-notes">
+        <li><span>남녀 모두 <b>나이가 들수록 이탈률이 오르고</b> 50대에서 가장 높습니다.</span></li>
+        <li><span>남성: 30대 <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=ga_m_a1">—</b> → 50대 <b class="hi" data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=ga_m_a3">—</b></span></li>
+        <li><span>여성: 30대 <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=ga_f_a1">—</b> → 50대 <b class="hi" data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=ga_f_a3">—</b></span></li>
+        <li><span><b>모든 연령대에서 여성이 남성보다 높습니다.</b></span></li>
+        <li><span>60세 이상은 다시 낮아지지만 고객이 적어(남성 <b data-draw="v" data-fmt="int" data-source="combos" data-field="customers" data-where="key=ga_m_a4">—</b>명) 참고만 하세요.</span></li>
+      </ol><p class="eda-small">이탈률 = 그룹 이탈 고객 ÷ 그룹 고객 · 상관관계이며 원인은 아닙니다</p></aside>
+    </div>
+  </section>
+
+  <section class="eda-view" id="combo-gg" hidden>
+    <div class="eda-vhead"><span class="eda-eyebrow">변수 조합 · 2개</span><h2>성별 × 국가</h2><p class="eda-desc">어느 나라의 어떤 성별이 가장 많이 떠날까?</p><button class="eda-btn" type="button" data-go="home">← 홈으로</button></div>
+    <div class="eda-combo">
+      <div class="eda-card"><div class="eda-cardtitle"><h3>국가별 이탈률: 여성 vs 남성</h3><span class="eda-small">점선 = 전체 평균</span></div><div class="eda-chart combo dash-skeleton" data-draw="combo-bars" data-combo="gg" data-source="combos summary"></div></div>
+      <aside class="eda-card eda-ncard"><h3>해석</h3><ol class="eda-notes">
+        <li><span>세 나라 모두 <b>여성 이탈률이 남성의 약 2배</b>입니다.</span></li>
+        <li><span>독일 여성 <b class="hi" data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=gg_f_de">—</b>: 두 명 중 한 명이 이탈합니다.</span></li>
+        <li><span>독일 남성 <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=gg_m_de">—</b>도 프랑스 여성 <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=gg_f_fr">—</b>보다 높습니다.</span></li>
+        <li><span>국가와 성별 효과가 <b>겹치면서 더 커집니다.</b></span></li>
+        <li><span>우선 대상: 독일 여성 <b data-draw="v" data-fmt="int" data-source="combos" data-field="customers" data-where="key=gg_f_de">—</b>명</span></li>
+      </ol><p class="eda-small">이탈률 = 그룹 이탈 고객 ÷ 그룹 고객 · 상관관계이며 원인은 아닙니다</p></aside>
+    </div>
+  </section>
+
+  <section class="eda-view" id="combo-aa" hidden>
+    <div class="eda-vhead"><span class="eda-eyebrow">변수 조합 · 2개</span><h2>활동 회원 × 나이</h2><p class="eda-desc">활동 회원이면 나이가 많아도 덜 떠날까?</p><button class="eda-btn" type="button" data-go="home">← 홈으로</button></div>
+    <div class="eda-combo">
+      <div class="eda-card"><div class="eda-cardtitle"><h3>연령대별 이탈률: 비활동 vs 활동</h3><span class="eda-small">점선 = 전체 평균 · 빈 점 = 고객 50명 미만</span></div><div class="eda-chart combo dash-skeleton" data-draw="combo-line" data-combo="aa" data-source="combos summary"></div></div>
+      <aside class="eda-card eda-ncard"><h3>해석</h3><ol class="eda-notes">
+        <li><span>모든 연령대에서 <b>비활동 회원이 더 많이 이탈</b>합니다.</span></li>
+        <li><span>50대: 비활동 <b class="hi" data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=aa_ina_a3">—</b> vs 활동 <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=aa_act_a3">—</b></span></li>
+        <li><span>30대까지는 둘 다 낮습니다(비활동 30대 <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=aa_ina_a1">—</b>).</span></li>
+        <li><span>60세 이상 활동 회원은 <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=aa_act_a4">—</b>로 크게 낮아집니다.</span></li>
+        <li><span><b>40~50대 비활동 회원</b>을 다시 활동하게 만드는 효과가 가장 큽니다.</span></li>
+      </ol><p class="eda-small">이탈률 = 그룹 이탈 고객 ÷ 그룹 고객 · 상관관계이며 원인은 아닙니다</p></aside>
+    </div>
+  </section>
+
+  <section class="eda-view" id="combo-pa" hidden>
+    <div class="eda-vhead"><span class="eda-eyebrow">변수 조합 · 2개</span><h2>활동 회원 × 상품 수</h2><p class="eda-desc">상품 수의 효과는 활동 여부와 상관없이 나타날까?</p><button class="eda-btn" type="button" data-go="home">← 홈으로</button></div>
+    <div class="eda-combo">
+      <div class="eda-card"><div class="eda-cardtitle"><h3>상품 수별 이탈률: 비활동 vs 활동</h3><span class="eda-small">점선 = 전체 평균</span></div><div class="eda-chart combo dash-skeleton" data-draw="combo-bars" data-combo="pa" data-source="combos summary"></div></div>
+      <aside class="eda-card eda-ncard"><h3>해석</h3><ol class="eda-notes">
+        <li><span>상품 2개는 활동 여부와 관계없이 낮습니다(<b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=pa_ina_p2">—</b> / <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=pa_act_p2">—</b>).</span></li>
+        <li><span><b>상품 1개 + 비활동</b>은 <b class="hi" data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=pa_ina_p1">—</b>: 둘 중 한 명이 이탈합니다.</span></li>
+        <li><span>이 그룹은 <b data-draw="v" data-fmt="int" data-source="combos" data-field="customers" data-where="key=pa_ina_p1">—</b>명으로 규모도 가장 큽니다.</span></li>
+        <li><span>3개 이상은 활동해도 <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=pa_act_p3">—</b>지만 고객이 <b data-draw="v" data-fmt="int" data-source="combos" data-field="customers" data-where="key=pa_act_p3">—</b>명뿐입니다.</span></li>
+        <li><span><b>상품 1개 → 2개 전환</b>이 가장 큰 개선 포인트로 보입니다.</span></li>
+      </ol><p class="eda-small">이탈률 = 그룹 이탈 고객 ÷ 그룹 고객 · 상관관계이며 원인은 아닙니다</p></aside>
+    </div>
+  </section>
+
+  <section class="eda-view" id="combo-ap" hidden>
+    <div class="eda-vhead"><span class="eda-eyebrow">변수 조합 · 2개</span><h2>상품 수 × 나이</h2><p class="eda-desc">나이와 상품 수가 겹치면 위험이 얼마나 커질까?</p><button class="eda-btn" type="button" data-go="home">← 홈으로</button></div>
+    <div class="eda-combo">
+      <div class="eda-card"><div class="eda-cardtitle"><h3>상품 수 × 연령대 이탈률 히트맵</h3><span class="eda-small">칸 아래 숫자 = 고객 수</span></div><div class="eda-chart combo dash-skeleton" data-draw="combo-heat" data-combo="ap" data-source="combos summary"></div></div>
+      <aside class="eda-card eda-ncard"><h3>해석</h3><ol class="eda-notes">
+        <li><span>칸이 <b>밝을수록 이탈률이 높습니다.</b></span></li>
+        <li><span>상품 2개 줄은 40대까지 <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=ap_p2_a2">—</b> 이하로 안정적입니다.</span></li>
+        <li><span>상품 1개 + 50대: <b class="hi" data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=ap_p1_a3">—</b> (<b data-draw="v" data-fmt="int" data-source="combos" data-field="customers" data-where="key=ap_p1_a3">—</b>명)</span></li>
+        <li><span>3개 이상 줄은 칸마다 고객이 적어 참고만 하세요.</span></li>
+        <li><span><b>나이와 상품 수 위험이 겹치면</b> 이탈이 급격히 늘어납니다.</span></li>
+      </ol><p class="eda-small">이탈률 = 그룹 이탈 고객 ÷ 그룹 고객 · 상관관계이며 원인은 아닙니다</p></aside>
+    </div>
+  </section>
+
+  <section class="eda-view" id="combo-geoa" hidden>
+    <div class="eda-vhead"><span class="eda-eyebrow">변수 조합 · 2개</span><h2>국가 × 나이</h2><p class="eda-desc">독일의 높은 이탈률은 나이 때문일까?</p><button class="eda-btn" type="button" data-go="home">← 홈으로</button></div>
+    <div class="eda-combo">
+      <div class="eda-card"><div class="eda-cardtitle"><h3>연령대별 이탈률: 국가별</h3><span class="eda-small">점선 = 전체 평균 · 빈 점 = 고객 50명 미만</span></div><div class="eda-chart combo dash-skeleton" data-draw="combo-line" data-combo="geoa" data-source="combos summary"></div></div>
+      <aside class="eda-card eda-ncard"><h3>해석</h3><ol class="eda-notes">
+        <li><span>세 나라 모두 <b>50대에서 가장 높은</b> 같은 모양입니다.</span></li>
+        <li><span>독일은 모든 연령대에서 가장 높습니다(50대 <b class="hi" data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=geoa_de_a3">—</b>).</span></li>
+        <li><span>50대 프랑스 <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=geoa_fr_a3">—</b>와 스페인 <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=geoa_es_a3">—</b>은 거의 같습니다.</span></li>
+        <li><span>국가 차이는 <b>나이로 설명되지 않는 별도 요인</b>입니다.</span></li>
+        <li><span>핵심 타깃: 독일 40대 <b data-draw="v" data-fmt="int" data-source="combos" data-field="customers" data-where="key=geoa_de_a2">—</b>명 · 50대 <b data-draw="v" data-fmt="int" data-source="combos" data-field="customers" data-where="key=geoa_de_a3">—</b>명</span></li>
+      </ol><p class="eda-small">이탈률 = 그룹 이탈 고객 ÷ 그룹 고객 · 상관관계이며 원인은 아닙니다</p></aside>
+    </div>
+  </section>
+
+  <section class="eda-view" id="combo-bp" hidden>
+    <div class="eda-vhead"><span class="eda-eyebrow">변수 조합 · 2개</span><h2>계좌 잔액 × 상품 수</h2><p class="eda-desc">잔액이 있는 고객이 정말 더 많이 떠날까?</p><button class="eda-btn" type="button" data-go="home">← 홈으로</button></div>
+    <div class="eda-combo">
+      <div class="eda-card"><div class="eda-cardtitle"><h3>상품 수별 이탈률: 잔액 0 vs 잔액 있음</h3><span class="eda-small">점선 = 전체 평균</span></div><div class="eda-chart combo dash-skeleton" data-draw="combo-bars" data-combo="bp" data-source="combos summary"></div></div>
+      <aside class="eda-card eda-ncard"><h3>해석</h3><ol class="eda-notes">
+        <li><span>잔액만 보면 '잔액 있음'이 더 이탈합니다(<b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=bal_all_b1">—</b> vs <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=bal_all_b0">—</b>).</span></li>
+        <li><span>그런데 상품 1개끼리 보면 <b>잔액 0이 더 높습니다</b>(<b class="hi" data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=bp_b0_p1">—</b> vs <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=bp_b1_p1">—</b>).</span></li>
+        <li><span>잔액 0 고객 대부분(<b data-draw="v" data-fmt="int" data-source="combos" data-field="customers" data-where="key=bp_b0_p2">—</b>명)이 이탈이 적은 상품 2개라서 생긴 착시입니다.</span></li>
+        <li><span>이렇게 방향이 뒤집히는 현상을 <b>심슨의 역설</b>이라고 합니다.</span></li>
+        <li><span>변수 하나만 보고 결론 내리지 말고 함께 쪼개 보세요.</span></li>
+      </ol><p class="eda-small">이탈률 = 그룹 이탈 고객 ÷ 그룹 고객 · 상관관계이며 원인은 아닙니다</p></aside>
+    </div>
+  </section>
+
+  <section class="eda-view" id="combo-ta" hidden>
+    <div class="eda-vhead"><span class="eda-eyebrow">변수 조합 · 2개</span><h2>활동 회원 × 거래 기간</h2><p class="eda-desc">오래 거래한 고객은 덜 떠날까?</p><button class="eda-btn" type="button" data-go="home">← 홈으로</button></div>
+    <div class="eda-combo">
+      <div class="eda-card"><div class="eda-cardtitle"><h3>거래 기간별 이탈률: 비활동 vs 활동</h3><span class="eda-small">점선 = 전체 평균</span></div><div class="eda-chart combo dash-skeleton" data-draw="combo-line" data-combo="ta" data-source="combos summary"></div></div>
+      <aside class="eda-card eda-ncard"><h3>해석</h3><ol class="eda-notes">
+        <li><span>거래 기간이 길어져도 <b>이탈률은 거의 그대로</b>입니다.</span></li>
+        <li><span>비활동: 2~4년 <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=ta_ina_t1">—</b> → 8~10년 <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=ta_ina_t3">—</b></span></li>
+        <li><span>활동: 2~4년 <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=ta_act_t1">—</b> → 8~10년 <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=ta_act_t3">—</b></span></li>
+        <li><span>가입 0~1년 비활동 고객만 <b class="hi" data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=ta_ina_t0">—</b>로 조금 높습니다.</span></li>
+        <li><span><b>오래된 고객도 안심 금물</b>: 기간보다 활동 여부가 중요합니다.</span></li>
+      </ol><p class="eda-small">이탈률 = 그룹 이탈 고객 ÷ 그룹 고객 · 상관관계이며 원인은 아닙니다</p></aside>
+    </div>
+  </section>
+
+  <section class="eda-view" id="combo-gga" hidden>
+    <div class="eda-vhead"><span class="eda-eyebrow">변수 조합 · 3개</span><h2>국가 × 성별 × 활동 회원</h2><p class="eda-desc">세 변수를 모두 겹치면 누가 가장 위험할까?</p><button class="eda-btn" type="button" data-go="home">← 홈으로</button></div>
+    <div class="eda-combo">
+      <div class="eda-card"><div class="eda-cardtitle"><h3>국가 × 성별·활동 이탈률 히트맵</h3><span class="eda-small">칸 아래 숫자 = 고객 수</span></div><div class="eda-chart combo dash-skeleton" data-draw="combo-heat" data-combo="gga" data-source="combos summary"></div></div>
+      <aside class="eda-card eda-ncard"><h3>해석</h3><ol class="eda-notes">
+        <li><span>가장 위험: <b>독일·여성·비활동</b> <b class="hi" data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=gga_de_fi">—</b></span></li>
+        <li><span>가장 안전: 프랑스·남성·활동 <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=gga_fr_ma">—</b></span></li>
+        <li><span>어느 나라든 <b>'여성·비활동'</b> 칸이 가장 높습니다.</span></li>
+        <li><span>독일은 '남성·활동'도 <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=gga_de_ma">—</b>로 전체 평균 수준입니다.</span></li>
+        <li><span>변수를 3개 겹치면 <b>타깃이 더 좁고 정확</b>해집니다.</span></li>
+      </ol><p class="eda-small">이탈률 = 그룹 이탈 고객 ÷ 그룹 고객 · 상관관계이며 원인은 아닙니다</p></aside>
+    </div>
+  </section>
+
+  <section class="eda-view" id="combo-gaa" hidden>
+    <div class="eda-vhead"><span class="eda-eyebrow">변수 조합 · 3개</span><h2>성별 × 나이 × 활동 회원</h2><p class="eda-desc">남녀 차이와 활동 여부 차이 중 무엇이 더 클까?</p><button class="eda-btn" type="button" data-go="home">← 홈으로</button></div>
+    <div class="eda-combo">
+      <div class="eda-card"><div class="eda-cardtitle"><h3>연령대별 이탈률: 성별 × 활동 여부</h3><span class="eda-small">색 = 성별 · 실선 = 비활동, 점선 = 활동 · 빈 점 = 50명 미만</span></div><div class="eda-chart combo dash-skeleton" data-draw="combo-line" data-combo="gaa" data-source="combos summary"></div></div>
+      <aside class="eda-card eda-ncard"><h3>해석</h3><ol class="eda-notes">
+        <li><span>50대 비활동: 여성 <b class="hi" data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=gaa_fi_a3">—</b>, 남성 <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=gaa_mi_a3">—</b>로 거의 다 떠납니다.</span></li>
+        <li><span>같은 50대 남성이라도 활동 회원은 <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=gaa_ma_a3">—</b>입니다.</span></li>
+        <li><span>50대에서는 <b>성별보다 활동 여부 차이가 더 큽니다.</b></span></li>
+        <li><span>60세 이상 활동 회원은 크게 낮아집니다(남성 <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=gaa_ma_a4">—</b>).</span></li>
+        <li><span>60세 이상 비활동은 고객이 적어(남성 <b data-draw="v" data-fmt="int" data-source="combos" data-field="customers" data-where="key=gaa_mi_a4">—</b>명) 참고만 하세요.</span></li>
+      </ol><p class="eda-small">이탈률 = 그룹 이탈 고객 ÷ 그룹 고객 · 상관관계이며 원인은 아닙니다</p></aside>
+    </div>
+  </section>
+
+  <details id="notes">
+    <summary>데이터와 분석 방법</summary>
+    <p class="eda-note">데이터: churn_train.csv(15,000행). churn_test.csv에는 Exited 값이 없어 제외했습니다. 이탈률 = 그룹의 이탈 고객 수 ÷ 그룹 고객 수. 숫자형 변수는 구간으로 나눠 이탈률과 IV를 계산했고, 최고–최저 차이는 고객 100명 이상인 구간만 비교했습니다. 이 데이터는 Kaggle Playground 대회용 합성 데이터로 보이며(고객 ID 중복, 깨진 성 표기), 결론을 실제 은행에 그대로 적용하기는 어렵습니다.</p>
+  </details>
+</div>
+
+<script>
+window.EDA = (function () {
+  const F = {
+    int: d3.format(','),
+    pct: (v) => d3.format('.1f')(v) + '%',
+    pp: (v) => d3.format('.1f')(v) + '%p',
+    iv: d3.format('.3f'),
+    num: (v) => (Number.isInteger(v) ? d3.format(',')(v) : d3.format(',.1f')(v)),
+    text: (v) => String(v)
+  };
+  const accent = () => 'var(--eda-accent)';
+  const muted = 'var(--eda-muted)';
+  function guard(el, id) {
+    const d = dash.data(id);
+    if (d.status === 'loading') return null;
+    el.classList.remove('dash-skeleton');
+    if (d.status === 'error' || d.status === 'missing') {
+      el.replaceChildren();
+      const s = document.createElement('span'); s.className = 'eda-err'; s.textContent = '데이터를 불러오지 못했습니다.'; el.append(s);
+      return null;
+    }
+    if (d.status !== 'ok' || !Array.isArray(d.data) || !d.data.length) { el.textContent = '—'; return null; }
+    return d.data;
+  }
+  function overall() { const s = dash.data('summary'); return s.status === 'ok' && s.data && s.data[0] ? s.data[0].overall_rate : null; }
+  function tip(wrap) {
+    const t = wrap.append('div').attr('class', 'eda-tip').style('display', 'none');
+    return {
+      show(ev, lines) {
+        t.selectAll('div').data(lines).join('div').attr('class', (d, i) => (i === 0 ? 't' : 'm')).text((d) => d);
+        t.style('display', 'block');
+        const box = wrap.node().getBoundingClientRect();
+        const tw = t.node().offsetWidth, th = t.node().offsetHeight;
+        let x = ev.clientX - box.left + 14; if (x + tw > box.width) x = ev.clientX - box.left - tw - 14; if (x < 0) x = 0;
+        let y = ev.clientY - box.top - th - 8; if (y < 0) y = ev.clientY - box.top + 16;
+        t.style('left', x + 'px').style('top', y + 'px');
+      },
+      hide() { t.style('display', 'none'); }
+    };
+  }
+  // vertical bars
+  function vbars(el, rows, o) {
+    el.replaceChildren();
+    const W = Math.max(240, el.clientWidth), H = o.height || 200;
+    const m = { t: 22, r: 6, b: 40, l: o.left || 44 };
+    const x = d3.scaleBand().domain(rows.map((r) => r.label)).range([m.l, W - m.r]).padding(0.22);
+    const maxV = d3.max(rows, (r) => r[o.val]) || 1;
+    const yMax = o.yMax ? o.yMax(maxV) : maxV * 1.15;
+    const y = d3.scaleLinear().domain([0, yMax]).nice(4).range([H - m.b, m.t]);
+    const wrap = d3.select(el).append('div').attr('class', 'eda-wrap');
+    const svg = wrap.append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('width', '100%').attr('height', H).attr('role', 'img').attr('aria-label', o.aria);
+    const tk = y.ticks(4);
+    svg.append('g').selectAll('line').data(tk).join('line').attr('class', 'gl').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y);
+    svg.append('g').selectAll('text').data(tk).join('text').attr('class', 'tk').attr('x', m.l - 6).attr('y', (d) => y(d) + 4).attr('text-anchor', 'end').text(o.yFmt);
+    svg.append('line').attr('class', 'ax').attr('x1', m.l).attr('x2', W - m.r).attr('y1', H - m.b).attr('y2', H - m.b);
+    const bw = x.bandwidth(), step = x.step();
+    const widest = (sel) => d3.max(sel.nodes(), (n) => n.getComputedTextLength()) || 0;
+    const xl = svg.append('g').selectAll('g').data(rows).join('g').attr('transform', (r) => `translate(${x(r.label) + bw / 2},${H - m.b + 15})`);
+    const lab = xl.append('text').attr('class', 'tk').attr('text-anchor', 'middle').text((r) => r.label);
+    if (widest(lab) > step - 4) {
+      lab.attr('text-anchor', 'end').attr('transform', 'rotate(-30)');
+    } else if (o.sub) {
+      const sub = xl.append('text').attr('class', 'tk').attr('text-anchor', 'middle').attr('y', 14).text(o.sub);
+      if (widest(sub) > step - 4) sub.remove();
+    }
+    const T = tip(wrap);
+    if (o.ref != null) svg.append('line').attr('class', 'rf').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(o.ref)).attr('y2', y(o.ref));
+    const bars = svg.append('g').selectAll('rect').data(rows).join('rect').attr('class', 'bar')
+      .attr('x', (r) => x(r.label)).attr('width', bw).attr('y', (r) => y(r[o.val])).attr('height', (r) => Math.max(0, y(0) - y(r[o.val]))).attr('rx', 3)
+      .style('fill', o.color);
+    const vl = svg.append('g').selectAll('text').data(rows).join('text').attr('class', 'vl').attr('text-anchor', 'middle')
+      .attr('x', (r) => x(r.label) + bw / 2).attr('y', (r) => y(r[o.val]) - 5).text((r) => o.fmt(r[o.val]));
+    if (widest(vl) > step - 2) vl.remove();
+    // full-height hit areas so thin bars are easy to point at
+    svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', (r) => x(r.label) - (x.step() - bw) / 2).attr('width', x.step()).attr('y', m.t).attr('height', H - m.t - m.b).style('fill', 'transparent')
+      .on('pointerenter pointermove', (ev, r) => { bars.classed('dim', (b) => b !== r); T.show(ev, o.tip(r)); })
+      .on('pointerleave', () => { bars.classed('dim', false); T.hide(); });
+  }
+  // horizontal bars
+  function hbars(el, rows, o) {
+    el.replaceChildren();
+    const W = Math.max(240, el.clientWidth);
+    const rowH = 30, m = { t: 6, r: o.right || 56, b: 6, l: Math.min(o.labelW || 170, W * 0.42) };
+    const H = m.t + m.b + rows.length * rowH;
+    const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => r[o.val]) || 1]).range([m.l, W - m.r]);
+    const y = d3.scaleBand().domain(rows.map((r, i) => i)).range([m.t, H - m.b]).padding(0.25);
+    const wrap = d3.select(el).append('div').attr('class', 'eda-wrap');
+    const svg = wrap.append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('width', '100%').attr('height', H).attr('role', 'img').attr('aria-label', o.aria);
+    if (o.refX != null) svg.append('line').attr('class', 'rf').attr('x1', x(o.refX)).attr('x2', x(o.refX)).attr('y1', m.t).attr('y2', H - m.b);
+    svg.append('g').selectAll('text').data(rows).join('text').attr('class', 'tk').style('font-size', '12px').style('fill', 'var(--color-fg)')
+      .attr('x', m.l - 8).attr('y', (r, i) => y(i) + y.bandwidth() / 2 + 4).attr('text-anchor', 'end').text(o.label);
+    const T = tip(wrap);
+    const bars = svg.append('g').selectAll('rect').data(rows).join('rect').attr('class', 'bar')
+      .attr('x', m.l).attr('y', (r, i) => y(i)).attr('height', y.bandwidth()).attr('width', (r) => Math.max(1, x(r[o.val]) - m.l)).attr('rx', 3).style('fill', o.color);
+    svg.append('g').selectAll('text').data(rows).join('text').attr('class', 'vl')
+      .attr('x', (r) => x(r[o.val]) + 6).attr('y', (r, i) => y(i) + y.bandwidth() / 2 + 4).text(o.valText);
+    svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', 0).attr('width', W).attr('y', (r, i) => y(i) - 3).attr('height', y.bandwidth() + 6).style('fill', 'transparent')
+      .style('cursor', o.click ? 'pointer' : null)
+      .on('pointerenter pointermove', (ev, r) => { bars.classed('dim', (b) => b !== r); T.show(ev, o.tip(r)); })
+      .on('pointerleave', () => { bars.classed('dim', false); T.hide(); })
+      .on('click', (ev, r) => { if (o.click) o.click(r); });
+  }
+  // Which TOP 5 variable the home charts show
+  const state = { top: 'NumOfProducts' };
+  function pick(v) {
+    state.top = v;
+    document.querySelectorAll('[data-pick]').forEach((b) => { const on = b.dataset.pick === v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    document.querySelectorAll('[data-find]').forEach((p) => { p.hidden = p.dataset.find !== v; });
+    dash.draw('top5-chart');
+    dash.draw('importance-chart');
+  }
+  return { F, accent, muted, guard, overall, tip, vbars, hbars, state, pick };
+})();
+document.querySelectorAll('[data-pick]').forEach((b) => b.addEventListener('click', () => EDA.pick(b.dataset.pick)));
+
+// Legend swatches and rank badges use the same two colors as the charts
+document.querySelectorAll('[data-sw]').forEach((s) => { s.style.background = s.dataset.sw === 'accent' ? 'var(--eda-accent)' : 'var(--eda-muted)'; });
+document.querySelectorAll('[data-badge]').forEach((s) => { s.style.background = 'var(--eda-base)'; });
+</script>
+
+<script>
+// ---------- Calculations (all from churn_train.csv) ----------
+dash.calc('summary', {
+  inputs: ['customers'],
+  title: '전체 요약',
+  description: '전체 고객 수, 이탈·유지 고객 수와 비율, 고유 ID·성 개수',
+  fn: (customers) => {
+    const n = customers.length;
+    const exited = customers.filter((r) => +r.Exited === 1).length;
+    const ids = d3.rollup(customers, (v) => v.length, (r) => r.CustomerId);
+    return [{
+      customers: n,
+      exited,
+      stayed: n - exited,
+      overall_rate: Math.round(1000 * exited / n) / 10,
+      stay_rate: Math.round(1000 * (n - exited) / n) / 10,
+      unique_ids: ids.size,
+      dup_ids: [...ids.values()].filter((c) => c > 1).length,
+      unique_surnames: new Set(customers.map((r) => r.Surname)).size
+    }];
+  }
+});
+
+dash.calc('var_bins', {
+  inputs: ['customers'],
+  title: '변수별 구간 이탈률',
+  description: '각 변수를 구간(또는 값)으로 나눈 고객 수, 이탈 고객 수, 이탈률(%)',
+  fn: (customers) => {
+    const pick = (i, labels) => [i, labels[i]];
+    const B = {
+      CreditScore: (r) => { const c = +r.CreditScore; return pick(c < 500 ? 0 : c < 600 ? 1 : c < 700 ? 2 : c < 800 ? 3 : 4, ['~499', '500대', '600대', '700대', '800+']); },
+      Geography: (r) => pick(['France', 'Germany', 'Spain'].indexOf(r.Geography), ['프랑스', '독일', '스페인']),
+      Gender: (r) => pick(r.Gender === 'Female' ? 0 : 1, ['여성', '남성']),
+      Age: (r) => { const a = +r.Age; return pick(a < 30 ? 0 : a < 40 ? 1 : a < 50 ? 2 : a < 60 ? 3 : a < 70 ? 4 : 5, ['~29세', '30대', '40대', '50대', '60대', '70세+']); },
+      Tenure: (r) => { const t = Math.round(+r.Tenure); return [t, t + '년']; },
+      Balance: (r) => { const b = +r.Balance; return pick(b === 0 ? 0 : b < 100000 ? 1 : b < 125000 ? 2 : b < 150000 ? 3 : 4, ['0', '~10만', '10~12.5만', '12.5~15만', '15만+']); },
+      NumOfProducts: (r) => { const p = Math.round(+r.NumOfProducts); return [p, p + '개']; },
+      HasCrCard: (r) => pick(Math.round(+r.HasCrCard), ['미보유', '보유']),
+      IsActiveMember: (r) => pick(Math.round(+r.IsActiveMember), ['비활동', '활동']),
+      EstimatedSalary: (r) => { const s = +r.EstimatedSalary; return pick(s < 40000 ? 0 : s < 80000 ? 1 : s < 120000 ? 2 : s < 160000 ? 3 : 4, ['~4만', '4~8만', '8~12만', '12~16만', '16만+']); }
+    };
+    const out = [];
+    for (const v of Object.keys(B)) {
+      const m = new Map();
+      for (const r of customers) {
+        const [o, label] = B[v](r);
+        const g = m.get(o) || { label, n: 0, e: 0 };
+        g.n++; if (+r.Exited === 1) g.e++;
+        m.set(o, g);
+      }
+      for (const [o, g] of [...m].sort((a, b) => a[0] - b[0])) {
+        out.push({ key: v + '_' + o, var: v, order: o, label: g.label, customers: g.n, exited: g.e, rate_pct: Math.round(1000 * g.e / g.n) / 10 });
+      }
+    }
+    return out;
+  }
+});
+
+dash.calc('importance', {
+  inputs: ['var_bins'],
+  title: '이탈 영향도 (IV)',
+  description: '변수별 Information Value와 순위, 가장 높은·낮은 구간(고객 100명 이상)',
+  fn: (var_bins) => {
+    const names = { CreditScore: '신용 점수', Geography: '국가', Gender: '성별', Age: '나이', Tenure: '거래 기간', Balance: '계좌 잔액', NumOfProducts: '상품 수', HasCrCard: '신용카드 보유', IsActiveMember: '활동 회원', EstimatedSalary: '예상 연봉' };
+    const rows = [];
+    for (const v of Object.keys(names)) {
+      const bins = var_bins.filter((b) => b.var === v);
+      const E = d3.sum(bins, (b) => b.exited), N = d3.sum(bins, (b) => b.customers), S = N - E;
+      let iv = 0;
+      for (const b of bins) {
+        const pe = Math.max(b.exited, 0.5) / E, ps = Math.max(b.customers - b.exited, 0.5) / S;
+        iv += (ps - pe) * Math.log(ps / pe);
+      }
+      const big = bins.filter((b) => b.customers >= 100);
+      const top = d3.greatest(big, (b) => b.rate_pct), low = d3.least(big, (b) => b.rate_pct);
+      rows.push({ var: v, name: names[v], iv: Math.round(iv * 1000) / 1000, top_label: top.label, top_rate: top.rate_pct, low_label: low.label, low_rate: low.rate_pct, gap_pp: Math.round((top.rate_pct - low.rate_pct) * 10) / 10 });
+    }
+    rows.sort((a, b) => b.iv - a.iv);
+    rows.forEach((r, i) => { r.rank = i + 1; });
+    return rows;
+  }
+});
+
+dash.calc('var_stats', {
+  inputs: ['customers'],
+  title: '숫자형 변수 통계',
+  description: '평균, 중앙값, 최솟값, 최댓값, 이탈·유지 고객 평균',
+  fn: (customers) => {
+    const ex = customers.filter((r) => +r.Exited === 1), st = customers.filter((r) => +r.Exited !== 1);
+    return ['CreditScore', 'Age', 'Tenure', 'Balance', 'EstimatedSalary'].map((v) => {
+      const big = v === 'Balance' || v === 'EstimatedSalary';
+      const rd = (x) => (big ? Math.round(x) : Math.round(x * 10) / 10);
+      const val = (rows) => rows.map((r) => +r[v]);
+      const all = val(customers);
+      return { var: v, mean: rd(d3.mean(all)), median: rd(d3.median(all)), min: rd(d3.min(all)), max: rd(d3.max(all)), churn_mean: rd(d3.mean(val(ex))), stay_mean: rd(d3.mean(val(st))) };
+    });
+  }
+});
+
+dash.calc('combos', {
+  inputs: ['customers'],
+  title: '변수 조합별 이탈률',
+  description: '2~3개 변수를 겹친 그룹별 고객 수, 이탈 고객 수, 이탈률(%). key = 조합_시리즈_구간',
+  fn: (customers) => {
+    const AGE = (r) => { const a = +r.Age; const i = a < 30 ? 0 : a < 40 ? 1 : a < 50 ? 2 : a < 60 ? 3 : 4; return ['a' + i, ['~29세', '30대', '40대', '50대', '60세+'][i], i]; };
+    const GEN = (r) => (r.Gender === 'Female' ? ['f', '여성', 0] : ['m', '남성', 1]);
+    const ACT = (r) => (Math.round(+r.IsActiveMember) === 1 ? ['act', '활동', 1] : ['ina', '비활동', 0]);
+    const PRD = (r) => { const p = Math.min(3, Math.round(+r.NumOfProducts)); return ['p' + p, p === 3 ? '3개+' : p + '개', p]; };
+    const GEO = (r) => { const i = ['France', 'Germany', 'Spain'].indexOf(r.Geography); return [['fr', 'de', 'es'][i], ['프랑스', '독일', '스페인'][i], i]; };
+    const BAL = (r) => (+r.Balance === 0 ? ['b0', '잔액 0', 0] : ['b1', '잔액 있음', 1]);
+    const TEN = (r) => { const t = Math.round(+r.Tenure); const i = t <= 1 ? 0 : t <= 4 ? 1 : t <= 7 ? 2 : 3; return ['t' + i, ['0~1년', '2~4년', '5~7년', '8~10년'][i], i]; };
+    const GA2 = (r) => { const g = GEN(r), a = ACT(r); return [g[0] + a[0][0], g[1] + '·' + a[1], g[2] * 2 + a[2]]; };
+    const ALL = () => ['all', '전체', 0];
+    const spec = [['ga', GEN, AGE], ['gg', GEN, GEO], ['aa', ACT, AGE], ['pa', ACT, PRD], ['ap', PRD, AGE], ['geoa', GEO, AGE], ['bp', BAL, PRD], ['bal', ALL, BAL], ['ta', ACT, TEN], ['gga', GEO, GA2], ['gaa', GA2, AGE]];
+    const out = [];
+    spec.forEach(([id, S, X], ci) => {
+      const m = new Map();
+      for (const r of customers) {
+        const s = S(r), x = X(r), key = id + '_' + s[0] + '_' + x[0];
+        const g = m.get(key) || { key, combo: id, c_order: ci, s_code: s[0], series: s[1], s_order: s[2], x_code: x[0], x: x[1], x_order: x[2], customers: 0, exited: 0 };
+        g.customers++; if (+r.Exited === 1) g.exited++;
+        m.set(key, g);
+      }
+      const rows = [...m.values()].sort((a, b) => a.s_order - b.s_order || a.x_order - b.x_order);
+      rows.forEach((g) => { g.rate_pct = Math.round(1000 * g.exited / g.customers) / 10; out.push(g); });
+    });
+    return out;
+  }
+});
+
+</script>
+
+<script>
+// ---------- Numbers in text: one drawing reads its own mark ----------
+dash.draw('v', (el) => {
+  const id = el.dataset.source;
+  const rows = EDA.guard(el, id);
+  if (!rows) return;
+  let row = rows[0];
+  if (el.dataset.where) {
+    const [k, val] = el.dataset.where.split('=');
+    row = rows.find((r) => String(r[k]) === val);
+  } else if (el.dataset.row) row = rows[+el.dataset.row];
+  const v = row ? row[el.dataset.field] : null;
+  el.textContent = v == null ? '—' : (EDA.F[el.dataset.fmt] || EDA.F.text)(v);
+});
+</script>
+
+<script>
+// ---------- Charts ----------
+const tipLines = (r, ov) => [r.label, '이탈률 ' + EDA.F.pct(r.rate_pct) + (ov != null ? ' (평균 대비 ' + (r.rate_pct >= ov ? '+' : '') + EDA.F.pp(Math.round((r.rate_pct - ov) * 10) / 10) + ')' : ''), '고객 ' + EDA.F.int(r.customers) + '명 · 이탈 ' + EDA.F.int(r.exited) + '명'];
+
+dash.draw('rate-chart', (el) => {
+  const all = EDA.guard(el, 'var_bins');
+  if (!all) return;
+  const rows = all.filter((r) => r.var === el.dataset.var);
+  const ov = EDA.overall();
+  EDA.vbars(el, rows, {
+    val: 'rate_pct', fmt: EDA.F.pct, ref: ov, yFmt: (d) => d + '%',
+    yMax: (m) => Math.min(100, Math.max(m * 1.15, (ov || 0) * 1.3)),
+    color: (r) => (ov != null && r.rate_pct > ov ? EDA.accent() : EDA.muted),
+    sub: (r) => EDA.F.int(r.customers) + '명',
+    aria: el.dataset.var + ' 구간별 이탈률 막대 차트',
+    tip: (r) => tipLines(r, ov)
+  });
+});
+
+dash.draw('dist-chart', (el) => {
+  const all = EDA.guard(el, 'var_bins');
+  if (!all) return;
+  const rows = all.filter((r) => r.var === el.dataset.var);
+  const total = d3.sum(rows, (r) => r.customers);
+  EDA.vbars(el, rows, {
+    val: 'customers', fmt: (v) => d3.format('.0%')(v / total), yFmt: d3.format('~s'), left: 40,
+    color: () => 'var(--eda-base)',
+    aria: el.dataset.var + ' 구간별 고객 수 막대 차트',
+    tip: (r) => [r.label, '고객 ' + EDA.F.int(r.customers) + '명 (' + d3.format('.1%')(r.customers / total) + ')', '이탈 ' + EDA.F.int(r.exited) + '명 · 이탈률 ' + EDA.F.pct(r.rate_pct)]
+  });
+});
+
+dash.draw('importance-chart', (el) => {
+  const rows = EDA.guard(el, 'importance');
+  if (!rows) return;
+  EDA.hbars(el, rows.filter((r) => r.rank <= 5), {
+    val: 'iv', refX: 0.1, labelW: 96, right: 48,
+    label: (r) => r.rank + '. ' + r.name,
+    color: (r) => (r.var === EDA.state.top ? EDA.accent() : EDA.muted),
+    valText: (r) => EDA.F.iv(r.iv),
+    aria: '이탈 영향 변수 TOP 5 (IV) 가로 막대 차트',
+    click: (r) => EDA.pick(r.var),
+    tip: (r) => [r.rank + '위 ' + r.var + ' (' + r.name + ')', 'IV ' + EDA.F.iv(r.iv), '최고 ' + r.top_label + ' ' + EDA.F.pct(r.top_rate) + ' · 최저 ' + r.low_label + ' ' + EDA.F.pct(r.low_rate), '누르면 오른쪽에 이탈률 표시']
+  });
+});
+
+dash.draw('top5-chart', (el) => {
+  const all = EDA.guard(el, 'var_bins');
+  if (!all) return;
+  const rows = all.filter((r) => r.var === EDA.state.top);
+  const ov = EDA.overall();
+  EDA.vbars(el, rows, {
+    val: 'rate_pct', fmt: EDA.F.pct, ref: ov, yFmt: (d) => d + '%',
+    yMax: (m) => Math.min(100, Math.max(m * 1.15, (ov || 0) * 1.3)),
+    color: (r) => (ov != null && r.rate_pct > ov ? EDA.accent() : EDA.muted),
+    sub: (r) => EDA.F.int(r.customers) + '명',
+    aria: EDA.state.top + ' 구간별 이탈률 막대 차트',
+    tip: (r) => tipLines(r, ov)
+  });
+});
+
+</script>
+
+<script>
+// ---------- Combination charts: line, grouped bars, heatmap ----------
+window.CB = (function () {
+  const A = 'var(--eda-accent)', B = 'var(--eda-base)', T = 'var(--eda-third)';
+  const COL = { f: A, m: B, ina: A, act: B, de: A, fr: B, es: T, b0: A, b1: B, fi: A, fa: A, mi: B, ma: B, p1: A, p2: B, p3: T };
+  const DASH = { fa: '6 4', ma: '6 4' };
+  const SMALL = 50;
+  function prep(el) {
+    const all = EDA.guard(el, 'combos');
+    if (!all) return null;
+    const rows = all.filter((r) => r.combo === el.dataset.combo);
+    if (!rows.length) { el.textContent = '—'; return null; }
+    const ser = d3.groups(rows, (r) => r.s_code).map(([code, rs]) => ({ code, label: rs[0].series, order: rs[0].s_order, rows: rs.slice().sort((a, b) => a.x_order - b.x_order) })).sort((a, b) => a.order - b.order);
+    const xs = [...new Map(rows.slice().sort((a, b) => a.x_order - b.x_order).map((r) => [r.x_code, r.x])).entries()].map(([code, label]) => ({ code, label }));
+    el.replaceChildren();
+    return { rows, ser, xs, ov: EDA.overall() };
+  }
+  function legend(el, ser, kind) {
+    const lg = d3.select(el).append('div').attr('class', 'eda-clegend');
+    ser.forEach((s) => {
+      const sp = lg.append('span');
+      const i = sp.append('i').style('border-top-color', COL[s.code] || A);
+      if (kind === 'sq') i.attr('class', 'sq').style('background', COL[s.code] || A);
+      if (DASH[s.code]) i.style('border-top-style', 'dashed');
+      sp.append('span').text(s.label);
+    });
+    const ref = lg.append('span'); ref.append('i').style('border-top', '2px dashed var(--cds-chart-reference)'); ref.append('span').text('전체 평균');
+  }
+  const vs = (r, ov) => (ov == null ? '' : ' (평균 대비 ' + (r.rate_pct >= ov ? '+' : '') + EDA.F.pp(Math.round((r.rate_pct - ov) * 10) / 10) + ')');
+  function frame(el, H, m) {
+    const W = Math.max(280, el.clientWidth);
+    const wrap = d3.select(el).append('div').attr('class', 'eda-wrap');
+    const svg = wrap.append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('width', '100%').attr('height', H).attr('role', 'img');
+    return { W, wrap, svg };
+  }
+  function yAxis(svg, y, x1, x2) {
+    const tk = y.ticks(4);
+    svg.append('g').selectAll('line').data(tk).join('line').attr('class', 'gl').attr('x1', x1).attr('x2', x2).attr('y1', y).attr('y2', y);
+    svg.append('g').selectAll('text').data(tk).join('text').attr('class', 'tk').attr('x', x1 - 6).attr('y', (d) => y(d) + 4).attr('text-anchor', 'end').text((d) => d + '%');
+  }
+  function line(el) {
+    const P = prep(el); if (!P) return;
+    const { ser, xs, ov } = P;
+    legend(el, ser, 'line');
+    const H = 320, m = { t: 12, r: 18, b: 30, l: 44 };
+    const { W, wrap, svg } = frame(el, H, m);
+    svg.attr('aria-label', el.dataset.combo + ' 조합 이탈률 꺾은선 차트');
+    const x = d3.scalePoint().domain(xs.map((d) => d.code)).range([m.l, W - m.r]).padding(0.35);
+    const y = d3.scaleLinear().domain([0, 100]).range([H - m.b, m.t]);
+    yAxis(svg, y, m.l, W - m.r);
+    svg.append('line').attr('class', 'ax').attr('x1', m.l).attr('x2', W - m.r).attr('y1', H - m.b).attr('y2', H - m.b);
+    svg.append('g').selectAll('text').data(xs).join('text').attr('class', 'tk').style('font-size', '12px').attr('text-anchor', 'middle').attr('x', (d) => x(d.code)).attr('y', H - m.b + 18).text((d) => d.label);
+    if (ov != null) svg.append('line').attr('class', 'rf').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(ov)).attr('y2', y(ov));
+    const guide = svg.append('line').attr('class', 'ax').attr('y1', m.t).attr('y2', H - m.b).style('opacity', 0);
+    const ln = d3.line().x((r) => x(r.x_code)).y((r) => y(r.rate_pct));
+    ser.forEach((s) => {
+      svg.append('path').datum(s.rows).attr('d', ln).style('fill', 'none').style('stroke', COL[s.code] || A).style('stroke-width', 2.5).style('stroke-dasharray', DASH[s.code] || null).style('stroke-linejoin', 'round');
+      svg.append('g').selectAll('circle').data(s.rows).join('circle').attr('cx', (r) => x(r.x_code)).attr('cy', (r) => y(r.rate_pct)).attr('r', 4.5)
+        .style('stroke', COL[s.code] || A).style('stroke-width', 2).style('fill', (r) => (r.customers < SMALL ? 'var(--color-panel)' : COL[s.code] || A));
+    });
+    const T = EDA.tip(wrap), step = xs.length > 1 ? x(xs[1].code) - x(xs[0].code) : W;
+    svg.append('g').selectAll('rect').data(xs).join('rect').attr('x', (d) => x(d.code) - step / 2).attr('width', step).attr('y', m.t).attr('height', H - m.t - m.b).style('fill', 'transparent')
+      .on('pointerenter pointermove', (ev, d) => {
+        guide.attr('x1', x(d.code)).attr('x2', x(d.code)).style('opacity', 1);
+        const lines = [d.label];
+        ser.forEach((s) => { const r = s.rows.find((q) => q.x_code === d.code); if (r) lines.push(s.label + ' ' + EDA.F.pct(r.rate_pct) + ' · ' + EDA.F.int(r.customers) + '명' + (r.customers < SMALL ? ' (표본 적음)' : '')); });
+        if (ov != null) lines.push('전체 평균 ' + EDA.F.pct(ov));
+        T.show(ev, lines);
+      })
+      .on('pointerleave', () => { guide.style('opacity', 0); T.hide(); });
+  }
+  function bars(el) {
+    const P = prep(el); if (!P) return;
+    const { rows, ser, xs, ov } = P;
+    legend(el, ser, 'sq');
+    const H = 320, m = { t: 20, r: 8, b: 30, l: 44 };
+    const { W, wrap, svg } = frame(el, H, m);
+    svg.attr('aria-label', el.dataset.combo + ' 조합 이탈률 묶음 막대 차트');
+    const x0 = d3.scaleBand().domain(xs.map((d) => d.code)).range([m.l, W - m.r]).padding(0.22);
+    const x1 = d3.scaleBand().domain(ser.map((s) => s.code)).range([0, x0.bandwidth()]).padding(0.08);
+    const y = d3.scaleLinear().domain([0, Math.min(100, Math.max(d3.max(rows, (r) => r.rate_pct) * 1.12, (ov || 0) * 1.3))]).nice(4).range([H - m.b, m.t]);
+    yAxis(svg, y, m.l, W - m.r);
+    svg.append('line').attr('class', 'ax').attr('x1', m.l).attr('x2', W - m.r).attr('y1', H - m.b).attr('y2', H - m.b);
+    svg.append('g').selectAll('text').data(xs).join('text').attr('class', 'tk').style('font-size', '12px').attr('text-anchor', 'middle').attr('x', (d) => x0(d.code) + x0.bandwidth() / 2).attr('y', H - m.b + 18).text((d) => d.label);
+    const T = EDA.tip(wrap);
+    const bw = x1.bandwidth();
+    const bx = (r) => x0(r.x_code) + x1(r.s_code);
+    const bs = svg.append('g').selectAll('rect').data(rows).join('rect').attr('class', 'bar').attr('x', bx).attr('width', bw).attr('y', (r) => y(r.rate_pct)).attr('height', (r) => Math.max(0, y(0) - y(r.rate_pct))).attr('rx', 3).style('fill', (r) => COL[r.s_code] || A);
+    const vl = svg.append('g').selectAll('text').data(rows).join('text').attr('class', 'vl').attr('text-anchor', 'middle').attr('x', (r) => bx(r) + bw / 2).attr('y', (r) => y(r.rate_pct) - 5).text((r) => EDA.F.pct(r.rate_pct));
+    if ((d3.max(vl.nodes(), (n) => n.getComputedTextLength()) || 0) > bw + 6) vl.remove();
+    if (ov != null) svg.append('line').attr('class', 'rf').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(ov)).attr('y2', y(ov));
+    svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', bx).attr('width', bw).attr('y', m.t).attr('height', H - m.t - m.b).style('fill', 'transparent')
+      .on('pointerenter pointermove', (ev, r) => { bs.classed('dim', (b) => b !== r); T.show(ev, [r.x + ' · ' + r.series, '이탈률 ' + EDA.F.pct(r.rate_pct) + vs(r, ov), '고객 ' + EDA.F.int(r.customers) + '명 · 이탈 ' + EDA.F.int(r.exited) + '명' + (r.customers < SMALL ? ' (표본 적음)' : '')]); })
+      .on('pointerleave', () => { bs.classed('dim', false); T.hide(); });
+  }
+  const heatCol = d3.scaleLinear().domain([0, 100]).range(['#1b2427', '#F2B84B']).interpolate(d3.interpolateRgb);
+  function heat(el) {
+    const P = prep(el); if (!P) return;
+    const { rows, ser, xs, ov } = P;
+    const lg = d3.select(el).append('div').attr('class', 'eda-clegend');
+    const l1 = lg.append('span'); l1.append('span').text('0%'); l1.append('i').attr('class', 'grad'); l1.append('span').text('100%');
+    const H = 320, m = { t: 4, r: 4, b: 28, l: 70 };
+    const { W, wrap, svg } = frame(el, H, m);
+    svg.attr('aria-label', el.dataset.combo + ' 조합 이탈률 히트맵');
+    const x = d3.scaleBand().domain(xs.map((d) => d.code)).range([m.l, W - m.r]).padding(0.05);
+    const y = d3.scaleBand().domain(ser.map((s) => s.code)).range([m.t, H - m.b]).padding(0.07);
+    svg.append('g').selectAll('text').data(ser).join('text').attr('class', 'tk').style('font-size', '12px').style('fill', 'var(--color-fg)').attr('text-anchor', 'end').attr('x', m.l - 8).attr('y', (s) => y(s.code) + y.bandwidth() / 2 + 4).text((s) => s.label);
+    svg.append('g').selectAll('text').data(xs).join('text').attr('class', 'tk').style('font-size', '12px').attr('text-anchor', 'middle').attr('x', (d) => x(d.code) + x.bandwidth() / 2).attr('y', H - m.b + 18).text((d) => d.label);
+    const T = EDA.tip(wrap);
+    const g = svg.append('g').selectAll('g').data(rows).join('g').attr('transform', (r) => `translate(${x(r.x_code)},${y(r.s_code)})`);
+    const cells = g.append('rect').attr('class', 'bar').attr('width', x.bandwidth()).attr('height', y.bandwidth()).attr('rx', 4).style('fill', (r) => heatCol(r.rate_pct));
+    const ink = (r) => (r.rate_pct >= 55 ? '#0d1012' : 'var(--color-fg)');
+    const big = y.bandwidth() >= 44;
+    g.append('text').attr('text-anchor', 'middle').attr('x', x.bandwidth() / 2).attr('y', y.bandwidth() / 2 + (big ? -2 : 5)).style('font-size', '14px').style('font-weight', 700).style('font-variant-numeric', 'tabular-nums').style('fill', ink).text((r) => EDA.F.pct(r.rate_pct));
+    if (big) g.append('text').attr('text-anchor', 'middle').attr('x', x.bandwidth() / 2).attr('y', y.bandwidth() / 2 + 15).style('font-size', '11px').style('fill', ink).style('opacity', 0.8).text((r) => EDA.F.int(r.customers) + '명');
+    g.append('rect').attr('width', x.bandwidth()).attr('height', y.bandwidth()).style('fill', 'transparent')
+      .on('pointerenter pointermove', (ev, r) => { cells.classed('dim', (c) => c !== r); T.show(ev, [r.series + ' · ' + r.x, '이탈률 ' + EDA.F.pct(r.rate_pct) + vs(r, ov), '고객 ' + EDA.F.int(r.customers) + '명 · 이탈 ' + EDA.F.int(r.exited) + '명' + (r.customers < SMALL ? ' (표본 적음)' : '')]); })
+      .on('pointerleave', () => { cells.classed('dim', false); T.hide(); });
+  }
+  return { line, bars, heat };
+})();
+dash.draw('combo-line', (el) => CB.line(el));
+dash.draw('combo-bars', (el) => CB.bars(el));
+dash.draw('combo-heat', (el) => CB.heat(el));
+</script>
+
+<script>
+// ---------- View switching (dropdown + buttons) ----------
+(function () {
+  const sel = document.querySelector('#view-select');
+  const views = () => [...document.querySelectorAll('.eda-view')];
+  function show(v, scroll) {
+    if (!views().some((s) => s.id === v)) v = 'home';
+    views().forEach((s) => { s.hidden = s.id !== v; });
+    if (sel) sel.value = v;
+    dash.setLink(v);
+    if (scroll) { const top = document.querySelector('#nav'); if (top && top.scrollIntoView) top.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+  }
+  if (sel) sel.addEventListener('change', () => show(sel.value, false));
+  document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => show(b.dataset.go, true)));
+  window.addEventListener('hashchange', () => show((location.hash || '').slice(1), false));
+  show((location.hash || '').slice(1) || 'home', false);
+})();
+</script>

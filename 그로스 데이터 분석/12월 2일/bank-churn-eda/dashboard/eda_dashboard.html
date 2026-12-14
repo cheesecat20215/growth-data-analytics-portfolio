@@ -1,0 +1,1047 @@
+<meta name="dash-one-writer">
+<meta name="dash-form" content="dashboard">
+<style>
+/* Black page in every theme: off-white text, warm mustard accent, bright teal base, dim sage for "below average" */
+#dash-root { background: #0d1012; }
+.eda {
+  --color-bg: #0d1012; --color-fg: #f1f3f2; --color-fg-muted: #a9b2ae; --color-panel: #161b1e; --color-border-line: #283135;
+  --cds-text-secondary: #9aa4a0; --cds-surface-popover: #1e2629; --cds-border: #38444a;
+  --cds-chart-grid: #222a2e; --cds-chart-axis: #3b474c; --cds-chart-reference: #d5dad7;
+  /* mustard = needs attention (above-average churn, selected); teal = base; sage = third series; dim sage = below average */
+  --eda-accent: #F2B84B; --eda-muted: #4c5d58; --eda-base: #3FB6A8; --eda-third: #B9CCC5;
+  color-scheme: dark; background: #0d1012; padding: var(--cds-pad-lg); border-radius: var(--cds-radius);
+}
+.eda .dash-select { background-color: #161b1e; color: #f1f3f2; border-color: #38444a; }
+.eda .dash-select option, .eda .dash-select optgroup { background: #161b1e; color: #f1f3f2; }
+.eda { display: grid; gap: var(--cds-gap-xl); font-family: var(--font-anthropic-sans); color: var(--color-fg); }
+.eda h1, .eda h2, .eda h3, .eda p { margin: 0; }
+.eda-top { display: grid; gap: var(--cds-gap-md); }
+.eda-title { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); text-wrap: balance; }
+.eda-lede { color: var(--color-fg-muted); line-height: 1.6; max-width: 72ch; }
+.eda-lede b, .eda-find b, .eda-act b { color: var(--color-fg); font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; }
+.eda-nav { display: flex; flex-wrap: wrap; align-items: center; gap: var(--cds-gap-sm); padding: var(--cds-pad-md); background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); }
+.eda-nav label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.eda-nav select { min-width: 0; flex: 1 1 240px; max-width: 420px; font-size: var(--cds-font-size-body); }
+.eda-view { display: grid; gap: var(--cds-gap-xl); }
+.eda-sec { display: grid; gap: var(--cds-gap-md); }
+.eda-sec > h2, .eda-vhead h2 { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); text-wrap: balance; }
+.eda-q { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.5; }
+.eda-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); gap: var(--cds-gap-md); }
+.eda-card { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-lg); display: grid; gap: var(--cds-gap-sm); align-content: start; min-width: 0; }
+.eda-card h3 { font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); }
+.eda-label { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); letter-spacing: .02em; }
+.eda-big { font-family: var(--font-anthropic-serif); font-weight: 400; font-size: var(--cds-font-size-title); font-variant-numeric: tabular-nums; line-height: 1.15; overflow-wrap: anywhere; }
+.eda-small { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); font-variant-numeric: tabular-nums; }
+.eda-grid2 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--cds-gap-md); }
+.eda-top5 { display: grid; grid-template-columns: repeat(auto-fit, minmax(300px, 1fr)); gap: var(--cds-gap-md); }
+.eda-cardhead { display: flex; align-items: center; gap: var(--cds-gap-sm); }
+.eda-rank { display: inline-grid; place-items: center; width: 26px; height: 26px; border-radius: 999px; font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); color: var(--color-bg); flex: none; }
+.eda-find { line-height: 1.6; color: var(--color-fg-muted); }
+.eda-chart { min-height: 230px; position: relative; min-width: 0; }
+.eda-chart.tall { min-height: 330px; }
+.eda-chart.short { min-height: 90px; }
+.eda-legend { display: flex; flex-wrap: wrap; gap: var(--cds-gap-md); font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); }
+.eda-legend span { display: inline-flex; align-items: center; gap: 6px; }
+.eda-sw { width: 10px; height: 10px; border-radius: 2px; display: inline-block; }
+.eda-sw.line { height: 0; width: 14px; border-top: 2px dashed var(--cds-chart-reference); border-radius: 0; }
+.eda-btn { justify-self: start; font: inherit; font-size: var(--cds-font-size-caption); color: var(--color-fg); background: transparent; border: 1px solid var(--color-border-line); border-radius: 999px; padding: 4px 12px; cursor: pointer; }
+.eda-btn:hover { background: var(--color-bg); }
+.eda-btn:focus-visible, .eda-nav select:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+.eda-acts { display: grid; grid-template-columns: repeat(auto-fit, minmax(280px, 1fr)); gap: var(--cds-gap-md); }
+.eda-act { display: grid; gap: var(--cds-gap-sm); }
+.eda-act h3 { font-size: var(--cds-font-size-body); }
+.eda-act p { line-height: 1.55; color: var(--color-fg-muted); font-size: var(--cds-font-size-body); }
+.eda-act ul { margin: 0; padding-left: 1.1em; display: grid; gap: 4px; line-height: 1.5; }
+.eda-kv { display: grid; grid-template-columns: 4.2em 1fr; gap: 4px var(--cds-gap-sm); font-size: var(--cds-font-size-caption); }
+.eda-kv dt { color: var(--color-fg-muted); }
+.eda-kv dd { margin: 0; }
+.eda-pill { display: inline-block; font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); padding: 1px 9px; border-radius: 999px; border: 1px solid currentColor; }
+.eda-note { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); line-height: 1.6; max-width: 80ch; }
+.eda-vhead { display: grid; gap: var(--cds-gap-xs); }
+.eda-eyebrow { font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); letter-spacing: .04em; }
+.eda-desc { color: var(--color-fg-muted); line-height: 1.6; }
+.eda-chips { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: var(--cds-gap-sm); }
+.eda-chip { background: var(--color-panel); border: 1px solid var(--color-border-line); border-radius: var(--cds-radius); padding: var(--cds-pad-md); display: grid; gap: 2px; min-width: 0; }
+.eda-chip b { font-size: var(--cds-font-size-heading); font-weight: var(--cds-font-weight-medium); font-variant-numeric: tabular-nums; overflow-wrap: anywhere; }
+.eda-wrap { position: relative; }
+.eda-wrap svg { display: block; overflow: visible; }
+.eda-wrap .tk { fill: var(--cds-text-secondary); font-size: 11px; font-family: var(--font-anthropic-sans); }
+.eda-wrap .vl { fill: var(--color-fg); font-size: 11px; font-weight: 500; font-family: var(--font-anthropic-sans); font-variant-numeric: tabular-nums; }
+.eda-wrap .gl { stroke: var(--cds-chart-grid); }
+.eda-wrap .ax { stroke: var(--cds-chart-axis); }
+.eda-wrap .rf { stroke: var(--cds-chart-reference); stroke-dasharray: 4 3; }
+.eda-wrap .bar { transition: opacity .15s; }
+.eda-wrap .bar.dim { opacity: .45; }
+.eda-tip { position: absolute; pointer-events: none; background: var(--cds-surface-popover); border: 1px solid var(--cds-border); box-shadow: var(--cds-shadow-popover); border-radius: var(--cds-radius); padding: 7px 11px; font-size: var(--cds-font-size-caption); white-space: nowrap; z-index: 5; line-height: 1.55; font-variant-numeric: tabular-nums; }
+.eda-tip .t { font-weight: var(--cds-font-weight-medium); }
+.eda-tip .m { color: var(--cds-text-secondary); }
+.eda-err { color: var(--color-bad); font-size: var(--cds-font-size-caption); }
+.eda-stack { display: flex; height: 34px; border-radius: 6px; overflow: hidden; }
+.eda-stack div { display: grid; place-items: center; font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); color: var(--color-bg); min-width: 0; overflow: hidden; white-space: nowrap; }
+.eda details summary { cursor: pointer; color: var(--color-fg-muted); font-size: var(--cds-font-size-caption); }
+.eda details[open] summary { margin-bottom: var(--cds-gap-sm); }
+
+/* ---- Compact one-screen layout ---- */
+.eda, .eda-view { gap: var(--cds-gap-md); }
+.eda-top { display: flex; flex-wrap: wrap; align-items: flex-end; justify-content: space-between; gap: var(--cds-gap-sm) var(--cds-gap-lg); }
+.eda-titles { display: grid; gap: 2px; min-width: 0; flex: 1 1 320px; }
+.eda-title { font-size: var(--cds-font-size-heading); font-family: var(--font-anthropic-sans); font-weight: var(--cds-font-weight-medium); }
+.eda-lede { font-size: var(--cds-font-size-caption); }
+.eda-nav { flex: 0 1 340px; padding: 0; background: none; border: 0; flex-wrap: nowrap; }
+.eda-nav label { white-space: nowrap; }
+.eda-nav select { flex: 1 1 auto; max-width: none; }
+.eda-card { padding: var(--cds-pad-md); gap: var(--cds-gap-xs); }
+.eda-kpis { grid-template-columns: repeat(4, minmax(0, 1fr)); gap: var(--cds-gap-sm); }
+.eda-kpi { padding: var(--cds-pad-sm) var(--cds-pad-md); gap: 0; }
+.eda-kpi .eda-big { font-size: 1.6rem; }
+.eda-main { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1.3fr); gap: var(--cds-gap-md); }
+.eda-cardtitle { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: 4px var(--cds-gap-md); }
+.eda-cardtitle h2 { margin: 0; font-size: var(--cds-font-size-body); font-weight: var(--cds-font-weight-medium); }
+.eda-chart { min-height: 200px; }
+.eda-chart.rank { min-height: 170px; }
+.eda-find { font-size: var(--cds-font-size-caption); line-height: 1.5; }
+.eda-tabs { display: flex; flex-wrap: wrap; gap: 6px; }
+.eda-tab { font: inherit; font-size: var(--cds-font-size-caption); padding: 3px 12px; border-radius: 999px; border: 1px solid var(--color-border-line); background: var(--color-panel); color: var(--color-fg); cursor: pointer; }
+.eda-tab:hover { border-color: var(--eda-accent); }
+.eda-tab.on { background: var(--eda-accent); border-color: var(--eda-accent); color: var(--color-bg); }
+.eda-tab:focus-visible { outline: 2px solid var(--color-fg); outline-offset: 2px; }
+.eda-acts { grid-template-columns: repeat(5, minmax(0, 1fr)); gap: var(--cds-gap-sm); }
+.eda-act { gap: 2px; }
+.eda-act h3 { display: flex; align-items: center; gap: 6px; font-size: var(--cds-font-size-caption); font-weight: var(--cds-font-weight-medium); margin: 0 0 2px; }
+.eda-act p { font-size: var(--cds-font-size-caption); line-height: 1.45; margin: 0; }
+.eda-act .eda-rank { width: 20px; height: 20px; font-size: 11px; }
+.eda-vhead { grid-template-columns: minmax(0, 1fr) auto; align-items: end; column-gap: var(--cds-gap-md); }
+.eda-vhead > * { grid-column: 1; }
+.eda-vhead .eda-btn { grid-column: 2; grid-row: 1 / span 3; align-self: center; }
+.eda-vhead h2 { font-size: var(--cds-font-size-body); }
+.eda-desc { font-size: var(--cds-font-size-caption); }
+.eda-chips { gap: var(--cds-gap-sm); grid-template-columns: repeat(4, minmax(0, 1fr)); }
+.eda-chip { padding: var(--cds-pad-sm) var(--cds-pad-md); }
+.eda-chip b { font-size: var(--cds-font-size-body); }
+.eda-grid2 { gap: var(--cds-gap-md); }
+/* ---- Bold emphasis ---- */
+.eda .eda-title { font-weight: 700; }
+.eda h2, .eda h3, .eda .eda-cardtitle h2, .eda .eda-vhead h2, .eda .eda-act h3 { font-weight: 700; }
+.eda b, .eda .eda-lede b, .eda .eda-find b, .eda .eda-act b, .eda .eda-chip b, .eda .eda-small b { font-weight: 700; color: var(--color-fg); }
+.eda .eda-big { font-weight: 700; font-family: var(--font-anthropic-sans); }
+.eda .eda-label { font-weight: 600; }
+.eda .eda-tab.on { font-weight: 700; background: var(--eda-base); border-color: var(--eda-base); }
+.eda .eda-tab:hover { border-color: var(--eda-base); }
+.eda .eda-wrap .vl { font-weight: 700; }
+.eda .eda-nav label { font-weight: 700; color: var(--color-fg); }
+/* ---- Combination views: chart left, short numbered reading right ---- */
+.eda-combo { display: grid; grid-template-columns: minmax(0, 1.75fr) minmax(260px, 1fr); gap: var(--cds-gap-md); align-items: stretch; }
+.eda-chart.combo { min-height: 360px; }
+.eda-clegend { display: flex; flex-wrap: wrap; gap: 4px 16px; font-size: var(--cds-font-size-caption); color: var(--color-fg-muted); margin-bottom: 6px; }
+.eda-clegend span { display: inline-flex; align-items: center; gap: 6px; }
+.eda-clegend i { display: inline-block; width: 18px; height: 0; border-top: 3px solid; }
+.eda-clegend i.sq { width: 10px; height: 10px; border: 0; border-radius: 2px; }
+.eda-clegend i.grad { width: 90px; height: 8px; border: 0; border-radius: 4px; background: linear-gradient(90deg, #1b2427, #F2B84B); }
+.eda-ncard { gap: var(--cds-gap-sm); }
+.eda-ncard h3 { font-size: var(--cds-font-size-body); }
+.eda-notes { margin: 0; padding: 0; list-style: none; counter-reset: n; display: grid; gap: 12px; }
+.eda-notes li { counter-increment: n; display: grid; grid-template-columns: 22px minmax(0, 1fr); gap: 10px; align-items: start; line-height: 1.5; font-size: var(--cds-font-size-body); color: var(--color-fg-muted); }
+.eda-notes li::before { content: counter(n); width: 22px; height: 22px; border-radius: 999px; background: var(--eda-base); color: var(--color-bg); font-weight: 700; font-size: 12px; display: grid; place-items: center; }
+.eda-notes b { color: var(--color-fg); font-weight: 700; }
+.eda-notes b.hi { color: var(--eda-accent); }
+.eda-ncard .eda-small { margin-top: auto; padding-top: var(--cds-gap-sm); border-top: 1px solid var(--color-border-line); }
+@media (max-width: 760px) { .eda-combo { grid-template-columns: minmax(0, 1fr); } }
+@media (max-width: 900px) { .eda-acts { grid-template-columns: repeat(auto-fit, minmax(160px, 1fr)); } }
+@media (max-width: 760px) { .eda-main { grid-template-columns: minmax(0, 1fr); } .eda-kpis, .eda-chips { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+</style>
+
+<div class="eda">
+  <header class="eda-top" id="top">
+    <div class="eda-titles">
+      <h1 class="eda-title">Bank Customer Churn EDA</h1>
+      <p class="eda-lede">Of <b data-draw="v" data-fmt="int" data-source="summary" data-field="customers" data-row="0" class="dash-skeleton">—</b> customers, <b data-draw="v" data-fmt="pct" data-source="summary" data-field="overall_rate" data-row="0" class="dash-skeleton">—</b> churned. Product count and age separate churners most clearly.</p>
+    </div>
+    <nav class="eda-nav" id="nav">
+      <label for="view-select">Select view</label>
+      <select class="dash-select" id="view-select" aria-label="Select view">
+        <optgroup label="Summary">
+          <option value="home">Home · Key summary</option>
+        </optgroup>
+        <optgroup label="Variable deep dives">
+          <option value="credit-score">CreditScore · Credit score</option>
+          <option value="geography">Geography · Country</option>
+          <option value="gender">Gender · Customer gender</option>
+          <option value="age">Age · Customer age</option>
+          <option value="tenure">Tenure · Years with bank</option>
+          <option value="balance">Balance · Account balance</option>
+          <option value="products">NumOfProducts · Products held</option>
+          <option value="credit-card">HasCrCard · Has credit card</option>
+          <option value="active">IsActiveMember · Active member</option>
+          <option value="salary">EstimatedSalary · Estimated salary</option>
+        </optgroup>
+        <optgroup label="Variable combinations (2–3)">
+          <option value="combo-ga">Gender × Age</option>
+          <option value="combo-gg">Gender × Country</option>
+          <option value="combo-aa">Active member × Age</option>
+          <option value="combo-pa">Active member × Products</option>
+          <option value="combo-ap">Products × Age</option>
+          <option value="combo-geoa">Country × Age</option>
+          <option value="combo-bp">Balance × Products</option>
+          <option value="combo-ta">Active member × Tenure</option>
+          <option value="combo-gga">Country × Gender × Active member</option>
+          <option value="combo-gaa">Gender × Age × Active member</option>
+        </optgroup>
+      </select>
+    </nav>
+  </header>
+
+  <!-- ================= HOME (one screen) ================= -->
+  <div class="eda-view" id="home">
+    <section class="eda-kpis" id="kpis" data-fetchpriority="high">
+      <div class="eda-card eda-kpi" id="kpi-customers"><span class="eda-label">Total customers</span><span class="eda-big dash-skeleton" data-draw="v" data-fmt="int" data-source="summary" data-field="customers" data-row="0">—</span></div>
+      <div class="eda-card eda-kpi" id="kpi-exited"><span class="eda-label">Churned customers</span><span class="eda-big dash-skeleton" data-draw="v" data-fmt="int" data-source="summary" data-field="exited" data-row="0">—</span></div>
+      <div class="eda-card eda-kpi" id="kpi-rate"><span class="eda-label">Overall churn rate</span><span class="eda-big dash-skeleton" data-draw="v" data-fmt="pct" data-source="summary" data-field="overall_rate" data-row="0">—</span></div>
+      <div class="eda-card eda-kpi" id="kpi-top"><span class="eda-label">Top churn factor</span><span class="eda-big dash-skeleton" data-draw="v" data-fmt="text" data-source="importance" data-field="name" data-where="rank=1">—</span><span class="eda-small">#1 by IV (association)</span></div>
+    </section>
+
+    <section class="eda-main" id="top5">
+      <div class="eda-card" id="top5-rank">
+        <div class="eda-cardtitle"><h2>Top 5 churn drivers</h2><span class="eda-small">Click a bar to update the chart on the right</span></div>
+        <div class="eda-chart rank dash-skeleton" id="chart-importance" data-draw="importance-chart" data-source="importance"></div>
+        <p class="eda-small">IV (Information Value): how differently churned and retained customers are distributed. 0.1+ means medium impact or more. #6 Balance: <b data-draw="v" data-fmt="iv" data-source="importance" data-field="iv" data-where="var=Balance">—</b></p>
+      </div>
+      <div class="eda-card" id="top5-rates">
+        <div class="eda-cardtitle"><h2>Churn rate by top-5 variable</h2>
+          <span class="eda-legend"><span><i class="eda-sw" data-sw="accent"></i>Above average</span><span><i class="eda-sw" data-sw="muted"></i>At or below average</span><span><i class="eda-sw line"></i>Average</span></span>
+        </div>
+        <div class="eda-tabs" role="group" aria-label="Top 5 variables">
+          <button type="button" class="eda-tab on" aria-pressed="true" data-pick="NumOfProducts">Products</button>
+          <button type="button" class="eda-tab" aria-pressed="false" data-pick="Age">Age</button>
+          <button type="button" class="eda-tab" aria-pressed="false" data-pick="Geography">Country</button>
+          <button type="button" class="eda-tab" aria-pressed="false" data-pick="IsActiveMember">Active member</button>
+          <button type="button" class="eda-tab" aria-pressed="false" data-pick="Gender">Gender</button>
+        </div>
+        <div class="eda-chart dash-skeleton" id="chart-top5" data-draw="top5-chart" data-source="var_bins summary"></div>
+        <p class="eda-find" data-find="NumOfProducts">Customers with 2 products churn at just <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=NumOfProducts_2">—</b>, versus <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=NumOfProducts_1">—</b> with 1 product and over 90% with 3 or more.</p>
+        <p class="eda-find" data-find="Age" hidden>Churn rises with age, from <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Age_0">—</b> under 30 to <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Age_3">—</b> in the 50s.</p>
+        <p class="eda-find" data-find="Geography" hidden>Germany churns at <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Geography_1">—</b>, about 2.7× France (<b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Geography_0">—</b>) and Spain (<b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Geography_2">—</b>).</p>
+        <p class="eda-find" data-find="IsActiveMember" hidden>Inactive members churn at <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=IsActiveMember_0">—</b>, more than double active members (<b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=IsActiveMember_1">—</b>).</p>
+        <p class="eda-find" data-find="Gender" hidden>Women churn at <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Gender_0">—</b> vs <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Gender_1">—</b> for men, roughly twice as high.</p>
+      </div>
+    </section>
+
+    <section class="eda-sec" id="actions">
+      <div class="eda-cardtitle"><h2>Recommended actions</h2><span class="eda-small">Ranked by impact (customers × churn rate) · Correlational, so validate with A/B tests</span></div>
+      <div class="eda-acts">
+        <article class="eda-card eda-act" id="act-1">
+          <h3><span class="eda-rank" data-badge>1</span>Move 1-product customers to 2</h3>
+          <p><b data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=NumOfProducts_1">—</b> customers · <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=NumOfProducts_1">—</b> churn</p>
+          <p>Cross-sell a second product</p>
+          <p class="eda-small">KPI: 2-product conversion rate</p>
+        </article>
+        <article class="eda-card eda-act" id="act-2">
+          <h3><span class="eda-rank" data-badge>2</span>Re-engage inactive members</h3>
+          <p><b data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=IsActiveMember_0">—</b> customers · <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=IsActiveMember_0">—</b> churn</p>
+          <p>App push and usage rewards</p>
+          <p class="eda-small">KPI: inactive-to-active conversion rate</p>
+        </article>
+        <article class="eda-card eda-act" id="act-3">
+          <h3><span class="eda-rank" data-badge>3</span>Retain customers in their 50s</h3>
+          <p><b data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=Age_3">—</b> customers · <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Age_3">—</b> churn</p>
+          <p>Wealth and retirement planning advice</p>
+          <p class="eda-small">KPI: churn rate by age group</p>
+        </article>
+        <article class="eda-card eda-act" id="act-4">
+          <h3><span class="eda-rank" data-badge>4</span>Investigate churn in Germany</h3>
+          <p><b data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=Geography_1">—</b> customers · <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Geography_1">—</b> churn</p>
+          <p>Exit surveys and competitor benchmarking</p>
+          <p class="eda-small">KPI: Germany churn rate, NPS</p>
+        </article>
+        <article class="eda-card eda-act" id="act-5">
+          <h3><span class="eda-rank" data-badge>5</span>Review 3–4-product customers</h3>
+          <p>3 products: <b data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=NumOfProducts_3">—</b> customers, <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=NumOfProducts_3">—</b> · 4 products: <b data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=NumOfProducts_4">—</b> customers, <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=NumOfProducts_4">—</b></p>
+          <p>Check for mis-selling and complaints</p>
+          <p class="eda-small">KPI: churn rate, complaint volume</p>
+        </article>
+      </div>
+    </section>
+  </div>
+
+  <!-- ================= CREDIT SCORE ================= -->
+  <section class="eda-view" id="credit-score" hidden>
+    <div class="eda-vhead"><span class="eda-eyebrow">Numeric variable · Impact rank #<span data-draw="v" data-fmt="text" data-source="importance" data-field="rank" data-where="var=CreditScore">—</span></span><h2>CreditScore · Credit score</h2><p class="eda-desc">Customer credit score (numeric).</p><button class="eda-btn" type="button" data-go="home">← Back to home</button></div>
+    <div class="eda-chips">
+      <div class="eda-chip"><span class="eda-label">Mean / median</span><b><span data-draw="v" data-fmt="num" data-source="var_stats" data-field="mean" data-where="var=CreditScore">—</span> / <span data-draw="v" data-fmt="num" data-source="var_stats" data-field="median" data-where="var=CreditScore">—</span></b></div>
+      <div class="eda-chip"><span class="eda-label">Range</span><b><span data-draw="v" data-fmt="num" data-source="var_stats" data-field="min" data-where="var=CreditScore">—</span> ~ <span data-draw="v" data-fmt="num" data-source="var_stats" data-field="max" data-where="var=CreditScore">—</span></b></div>
+      <div class="eda-chip"><span class="eda-label">Mean (churned / retained)</span><b><span data-draw="v" data-fmt="num" data-source="var_stats" data-field="churn_mean" data-where="var=CreditScore">—</span> / <span data-draw="v" data-fmt="num" data-source="var_stats" data-field="stay_mean" data-where="var=CreditScore">—</span></b></div>
+      <div class="eda-chip"><span class="eda-label">IV (impact)</span><b data-draw="v" data-fmt="iv" data-source="importance" data-field="iv" data-where="var=CreditScore">—</b></div>
+    </div>
+    <p class="eda-find">Churn varies by at most <b data-draw="v" data-fmt="pp" data-source="importance" data-field="gap_pp" data-where="var=CreditScore">—</b> across score bands. Customers below 500 churn slightly more, but credit score alone explains little.</p>
+    <div class="eda-grid2">
+      <div class="eda-card"><h3>Customer distribution</h3><div class="eda-chart" data-draw="dist-chart" data-var="CreditScore" data-source="var_bins"></div></div>
+      <div class="eda-card"><h3>Churn rate by band</h3><div class="eda-chart" data-draw="rate-chart" data-var="CreditScore" data-source="var_bins summary"></div></div>
+    </div>
+  </section>
+
+  <!-- ================= GEOGRAPHY ================= -->
+  <section class="eda-view" id="geography" hidden>
+    <div class="eda-vhead"><span class="eda-eyebrow">Categorical variable · Impact rank #<span data-draw="v" data-fmt="text" data-source="importance" data-field="rank" data-where="var=Geography">—</span></span><h2>Geography · Country</h2><p class="eda-desc">Customer's country of residence.</p><button class="eda-btn" type="button" data-go="home">← Back to home</button></div>
+    <div class="eda-chips">
+      <div class="eda-chip"><span class="eda-label">Highest churn</span><b><span data-draw="v" data-fmt="text" data-source="importance" data-field="top_label" data-where="var=Geography">—</span> <span data-draw="v" data-fmt="pct" data-source="importance" data-field="top_rate" data-where="var=Geography">—</span></b></div>
+      <div class="eda-chip"><span class="eda-label">Lowest churn</span><b><span data-draw="v" data-fmt="text" data-source="importance" data-field="low_label" data-where="var=Geography">—</span> <span data-draw="v" data-fmt="pct" data-source="importance" data-field="low_rate" data-where="var=Geography">—</span></b></div>
+      <div class="eda-chip"><span class="eda-label">High–low gap</span><b data-draw="v" data-fmt="pp" data-source="importance" data-field="gap_pp" data-where="var=Geography">—</b></div>
+      <div class="eda-chip"><span class="eda-label">IV (impact)</span><b data-draw="v" data-fmt="iv" data-source="importance" data-field="iv" data-where="var=Geography">—</b></div>
+    </div>
+    <p class="eda-find">France has the most customers (<b data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=Geography_0">—</b>), but Germany has by far the highest churn at <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Geography_1">—</b>. Volume and rate need to be read together.</p>
+    <div class="eda-grid2">
+      <div class="eda-card"><h3>Customer distribution</h3><div class="eda-chart" data-draw="dist-chart" data-var="Geography" data-source="var_bins"></div></div>
+      <div class="eda-card"><h3>Churn rate by country</h3><div class="eda-chart" data-draw="rate-chart" data-var="Geography" data-source="var_bins summary"></div></div>
+    </div>
+  </section>
+
+  <!-- ================= GENDER ================= -->
+  <section class="eda-view" id="gender" hidden>
+    <div class="eda-vhead"><span class="eda-eyebrow">Categorical variable · Impact rank #<span data-draw="v" data-fmt="text" data-source="importance" data-field="rank" data-where="var=Gender">—</span></span><h2>Gender · Customer gender</h2><p class="eda-desc">Customer gender.</p><button class="eda-btn" type="button" data-go="home">← Back to home</button></div>
+    <div class="eda-chips">
+      <div class="eda-chip"><span class="eda-label">Female churn rate</span><b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Gender_0">—</b></div>
+      <div class="eda-chip"><span class="eda-label">Male churn rate</span><b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Gender_1">—</b></div>
+      <div class="eda-chip"><span class="eda-label">Gap</span><b data-draw="v" data-fmt="pp" data-source="importance" data-field="gap_pp" data-where="var=Gender">—</b></div>
+      <div class="eda-chip"><span class="eda-label">IV (impact)</span><b data-draw="v" data-fmt="iv" data-source="importance" data-field="iv" data-where="var=Gender">—</b></div>
+    </div>
+    <p class="eda-find">There are more male customers (<b data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=Gender_1">—</b>), yet more women churn (<b data-draw="v" data-fmt="int" data-source="var_bins" data-field="exited" data-where="key=Gender_0">—</b>) than men (<b data-draw="v" data-fmt="int" data-source="var_bins" data-field="exited" data-where="key=Gender_1">—</b>).</p>
+    <div class="eda-grid2">
+      <div class="eda-card"><h3>Customer distribution</h3><div class="eda-chart" data-draw="dist-chart" data-var="Gender" data-source="var_bins"></div></div>
+      <div class="eda-card"><h3>Churn rate by gender</h3><div class="eda-chart" data-draw="rate-chart" data-var="Gender" data-source="var_bins summary"></div></div>
+    </div>
+  </section>
+
+  <!-- ================= AGE ================= -->
+  <section class="eda-view" id="age" hidden>
+    <div class="eda-vhead"><span class="eda-eyebrow">Numeric variable · Impact rank #<span data-draw="v" data-fmt="text" data-source="importance" data-field="rank" data-where="var=Age">—</span></span><h2>Age · Customer age</h2><p class="eda-desc">Customer age.</p><button class="eda-btn" type="button" data-go="home">← Back to home</button></div>
+    <div class="eda-chips">
+      <div class="eda-chip"><span class="eda-label">Mean / median</span><b><span data-draw="v" data-fmt="num" data-source="var_stats" data-field="mean" data-where="var=Age">—</span> / <span data-draw="v" data-fmt="num" data-source="var_stats" data-field="median" data-where="var=Age">—</span> yrs</b></div>
+      <div class="eda-chip"><span class="eda-label">Range</span><b><span data-draw="v" data-fmt="num" data-source="var_stats" data-field="min" data-where="var=Age">—</span> ~ <span data-draw="v" data-fmt="num" data-source="var_stats" data-field="max" data-where="var=Age">—</span> yrs</b></div>
+      <div class="eda-chip"><span class="eda-label">Mean (churned / retained)</span><b><span data-draw="v" data-fmt="num" data-source="var_stats" data-field="churn_mean" data-where="var=Age">—</span> / <span data-draw="v" data-fmt="num" data-source="var_stats" data-field="stay_mean" data-where="var=Age">—</span> yrs</b></div>
+      <div class="eda-chip"><span class="eda-label">IV (impact)</span><b data-draw="v" data-fmt="iv" data-source="importance" data-field="iv" data-where="var=Age">—</b></div>
+    </div>
+    <p class="eda-find">Most customers are in their 30s (<b data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=Age_1">—</b>), but churn peaks in the 50s at <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Age_3">—</b>. It falls again from 60, but those groups are small.</p>
+    <div class="eda-grid2">
+      <div class="eda-card"><h3>Customer distribution</h3><div class="eda-chart" data-draw="dist-chart" data-var="Age" data-source="var_bins"></div></div>
+      <div class="eda-card"><h3>Churn rate by age group</h3><div class="eda-chart" data-draw="rate-chart" data-var="Age" data-source="var_bins summary"></div></div>
+    </div>
+  </section>
+
+  <!-- ================= TENURE ================= -->
+  <section class="eda-view" id="tenure" hidden>
+    <div class="eda-vhead"><span class="eda-eyebrow">Numeric variable · Impact rank #<span data-draw="v" data-fmt="text" data-source="importance" data-field="rank" data-where="var=Tenure">—</span></span><h2>Tenure · Years with bank</h2><p class="eda-desc">Years the customer has been with the bank.</p><button class="eda-btn" type="button" data-go="home">← Back to home</button></div>
+    <div class="eda-chips">
+      <div class="eda-chip"><span class="eda-label">Mean / median</span><b><span data-draw="v" data-fmt="num" data-source="var_stats" data-field="mean" data-where="var=Tenure">—</span> / <span data-draw="v" data-fmt="num" data-source="var_stats" data-field="median" data-where="var=Tenure">—</span> yrs</b></div>
+      <div class="eda-chip"><span class="eda-label">Highest churn</span><b><span data-draw="v" data-fmt="text" data-source="importance" data-field="top_label" data-where="var=Tenure">—</span> <span data-draw="v" data-fmt="pct" data-source="importance" data-field="top_rate" data-where="var=Tenure">—</span></b></div>
+      <div class="eda-chip"><span class="eda-label">Lowest churn</span><b><span data-draw="v" data-fmt="text" data-source="importance" data-field="low_label" data-where="var=Tenure">—</span> <span data-draw="v" data-fmt="pct" data-source="importance" data-field="low_rate" data-where="var=Tenure">—</span></b></div>
+      <div class="eda-chip"><span class="eda-label">IV (impact)</span><b data-draw="v" data-fmt="iv" data-source="importance" data-field="iv" data-where="var=Tenure">—</b></div>
+    </div>
+    <p class="eda-find">Customers in their first year (0 yrs) churn slightly more; beyond that, churn is flat. Tenure is only weakly related to churn.</p>
+    <div class="eda-grid2">
+      <div class="eda-card"><h3>Customer distribution</h3><div class="eda-chart" data-draw="dist-chart" data-var="Tenure" data-source="var_bins"></div></div>
+      <div class="eda-card"><h3>Churn rate by tenure</h3><div class="eda-chart" data-draw="rate-chart" data-var="Tenure" data-source="var_bins summary"></div></div>
+    </div>
+  </section>
+
+  <!-- ================= BALANCE ================= -->
+  <section class="eda-view" id="balance" hidden>
+    <div class="eda-vhead"><span class="eda-eyebrow">Numeric variable · Impact rank #<span data-draw="v" data-fmt="text" data-source="importance" data-field="rank" data-where="var=Balance">—</span></span><h2>Balance · Account balance</h2><p class="eda-desc">Customer account balance. "100k" means 100,000.</p><button class="eda-btn" type="button" data-go="home">← Back to home</button></div>
+    <div class="eda-chips">
+      <div class="eda-chip"><span class="eda-label">Mean / median</span><b><span data-draw="v" data-fmt="num" data-source="var_stats" data-field="mean" data-where="var=Balance">—</span> / <span data-draw="v" data-fmt="num" data-source="var_stats" data-field="median" data-where="var=Balance">—</span></b></div>
+      <div class="eda-chip"><span class="eda-label">Zero-balance customers</span><b><span data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=Balance_0">—</span></b></div>
+      <div class="eda-chip"><span class="eda-label">Mean (churned / retained)</span><b><span data-draw="v" data-fmt="num" data-source="var_stats" data-field="churn_mean" data-where="var=Balance">—</span> / <span data-draw="v" data-fmt="num" data-source="var_stats" data-field="stay_mean" data-where="var=Balance">—</span></b></div>
+      <div class="eda-chip"><span class="eda-label">IV (impact)</span><b data-draw="v" data-fmt="iv" data-source="importance" data-field="iv" data-where="var=Balance">—</b></div>
+    </div>
+    <p class="eda-find">Over half of customers have a zero balance, and they churn at <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Balance_0">—</b>. The 100k–125k band is highest at <b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=Balance_2">—</b>: customers with larger deposits are actually more likely to leave.</p>
+    <div class="eda-grid2">
+      <div class="eda-card"><h3>Customer distribution</h3><div class="eda-chart" data-draw="dist-chart" data-var="Balance" data-source="var_bins"></div></div>
+      <div class="eda-card"><h3>Churn rate by balance band</h3><div class="eda-chart" data-draw="rate-chart" data-var="Balance" data-source="var_bins summary"></div></div>
+    </div>
+  </section>
+
+  <!-- ================= PRODUCTS ================= -->
+  <section class="eda-view" id="products" hidden>
+    <div class="eda-vhead"><span class="eda-eyebrow">Categorical variable · Impact rank #<span data-draw="v" data-fmt="text" data-source="importance" data-field="rank" data-where="var=NumOfProducts">—</span></span><h2>NumOfProducts · Products held</h2><p class="eda-desc">Number of bank products the customer holds.</p><button class="eda-btn" type="button" data-go="home">← Back to home</button></div>
+    <div class="eda-chips">
+      <div class="eda-chip"><span class="eda-label">Highest churn</span><b><span data-draw="v" data-fmt="text" data-source="importance" data-field="top_label" data-where="var=NumOfProducts">—</span> <span data-draw="v" data-fmt="pct" data-source="importance" data-field="top_rate" data-where="var=NumOfProducts">—</span></b></div>
+      <div class="eda-chip"><span class="eda-label">Lowest churn</span><b><span data-draw="v" data-fmt="text" data-source="importance" data-field="low_label" data-where="var=NumOfProducts">—</span> <span data-draw="v" data-fmt="pct" data-source="importance" data-field="low_rate" data-where="var=NumOfProducts">—</span></b></div>
+      <div class="eda-chip"><span class="eda-label">High–low gap</span><b data-draw="v" data-fmt="pp" data-source="importance" data-field="gap_pp" data-where="var=NumOfProducts">—</b></div>
+      <div class="eda-chip"><span class="eda-label">IV (impact)</span><b data-draw="v" data-fmt="iv" data-source="importance" data-field="iv" data-where="var=NumOfProducts">—</b></div>
+    </div>
+    <p class="eda-find">Churn is U-shaped. 2 products is the most stable (<b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=NumOfProducts_2">—</b>), while 1 (<b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=NumOfProducts_1">—</b>) and 3–4 are high. But 3 (<b data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=NumOfProducts_3">—</b> customers) and 4 (<b data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=NumOfProducts_4">—</b> customers) are small groups, so read with caution.</p>
+    <div class="eda-grid2">
+      <div class="eda-card"><h3>Customer distribution</h3><div class="eda-chart" data-draw="dist-chart" data-var="NumOfProducts" data-source="var_bins"></div></div>
+      <div class="eda-card"><h3>Churn rate by product count</h3><div class="eda-chart" data-draw="rate-chart" data-var="NumOfProducts" data-source="var_bins summary"></div></div>
+    </div>
+  </section>
+
+  <!-- ================= CREDIT CARD ================= -->
+  <section class="eda-view" id="credit-card" hidden>
+    <div class="eda-vhead"><span class="eda-eyebrow">Categorical variable · Impact rank #<span data-draw="v" data-fmt="text" data-source="importance" data-field="rank" data-where="var=HasCrCard">—</span></span><h2>HasCrCard · Has credit card</h2><p class="eda-desc">Whether the customer has a credit card (1 = yes).</p><button class="eda-btn" type="button" data-go="home">← Back to home</button></div>
+    <div class="eda-chips">
+      <div class="eda-chip"><span class="eda-label">Churn rate, cardholders</span><b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=HasCrCard_1">—</b></div>
+      <div class="eda-chip"><span class="eda-label">Churn rate, non-holders</span><b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=HasCrCard_0">—</b></div>
+      <div class="eda-chip"><span class="eda-label">Gap</span><b data-draw="v" data-fmt="pp" data-source="importance" data-field="gap_pp" data-where="var=HasCrCard">—</b></div>
+      <div class="eda-chip"><span class="eda-label">IV (impact)</span><b data-draw="v" data-fmt="iv" data-source="importance" data-field="iv" data-where="var=HasCrCard">—</b></div>
+    </div>
+    <p class="eda-find">Churn barely differs by card ownership. This is the weakest variable.</p>
+    <div class="eda-grid2">
+      <div class="eda-card"><h3>Customer distribution</h3><div class="eda-chart" data-draw="dist-chart" data-var="HasCrCard" data-source="var_bins"></div></div>
+      <div class="eda-card"><h3>Churn rate by card ownership</h3><div class="eda-chart" data-draw="rate-chart" data-var="HasCrCard" data-source="var_bins summary"></div></div>
+    </div>
+  </section>
+
+  <!-- ================= ACTIVE ================= -->
+  <section class="eda-view" id="active" hidden>
+    <div class="eda-vhead"><span class="eda-eyebrow">Categorical variable · Impact rank #<span data-draw="v" data-fmt="text" data-source="importance" data-field="rank" data-where="var=IsActiveMember">—</span></span><h2>IsActiveMember · Active member</h2><p class="eda-desc">Whether the customer is currently an active member (1 = active).</p><button class="eda-btn" type="button" data-go="home">← Back to home</button></div>
+    <div class="eda-chips">
+      <div class="eda-chip"><span class="eda-label">Inactive churn rate</span><b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=IsActiveMember_0">—</b></div>
+      <div class="eda-chip"><span class="eda-label">Active churn rate</span><b data-draw="v" data-fmt="pct" data-source="var_bins" data-field="rate_pct" data-where="key=IsActiveMember_1">—</b></div>
+      <div class="eda-chip"><span class="eda-label">Gap</span><b data-draw="v" data-fmt="pp" data-source="importance" data-field="gap_pp" data-where="var=IsActiveMember">—</b></div>
+      <div class="eda-chip"><span class="eda-label">IV (impact)</span><b data-draw="v" data-fmt="iv" data-source="importance" data-field="iv" data-where="var=IsActiveMember">—</b></div>
+    </div>
+    <p class="eda-find">Customers split almost evenly between inactive (<b data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=IsActiveMember_0">—</b>) and active (<b data-draw="v" data-fmt="int" data-source="var_bins" data-field="customers" data-where="key=IsActiveMember_1">—</b>), yet inactive churn is more than double. A large group, so improvements pay off at scale.</p>
+    <div class="eda-grid2">
+      <div class="eda-card"><h3>Customer distribution</h3><div class="eda-chart" data-draw="dist-chart" data-var="IsActiveMember" data-source="var_bins"></div></div>
+      <div class="eda-card"><h3>Churn rate by activity status</h3><div class="eda-chart" data-draw="rate-chart" data-var="IsActiveMember" data-source="var_bins summary"></div></div>
+    </div>
+  </section>
+
+  <!-- ================= SALARY ================= -->
+  <section class="eda-view" id="salary" hidden>
+    <div class="eda-vhead"><span class="eda-eyebrow">Numeric variable · Impact rank #<span data-draw="v" data-fmt="text" data-source="importance" data-field="rank" data-where="var=EstimatedSalary">—</span></span><h2>EstimatedSalary · Estimated salary</h2><p class="eda-desc">Customer's estimated annual salary. "40k" means 40,000.</p><button class="eda-btn" type="button" data-go="home">← Back to home</button></div>
+    <div class="eda-chips">
+      <div class="eda-chip"><span class="eda-label">Mean / median</span><b><span data-draw="v" data-fmt="num" data-source="var_stats" data-field="mean" data-where="var=EstimatedSalary">—</span> / <span data-draw="v" data-fmt="num" data-source="var_stats" data-field="median" data-where="var=EstimatedSalary">—</span></b></div>
+      <div class="eda-chip"><span class="eda-label">Max (outlier)</span><b data-draw="v" data-fmt="num" data-source="var_stats" data-field="max" data-where="var=EstimatedSalary">—</b></div>
+      <div class="eda-chip"><span class="eda-label">Mean (churned / retained)</span><b><span data-draw="v" data-fmt="num" data-source="var_stats" data-field="churn_mean" data-where="var=EstimatedSalary">—</span> / <span data-draw="v" data-fmt="num" data-source="var_stats" data-field="stay_mean" data-where="var=EstimatedSalary">—</span></b></div>
+      <div class="eda-chip"><span class="eda-label">IV (impact)</span><b data-draw="v" data-fmt="iv" data-source="importance" data-field="iv" data-where="var=EstimatedSalary">—</b></div>
+    </div>
+    <p class="eda-find">Churn is nearly flat across salary bands. The max is a far outlier, so check the median alongside the mean.</p>
+    <div class="eda-grid2">
+      <div class="eda-card"><h3>Customer distribution</h3><div class="eda-chart" data-draw="dist-chart" data-var="EstimatedSalary" data-source="var_bins"></div></div>
+      <div class="eda-card"><h3>Churn rate by salary band</h3><div class="eda-chart" data-draw="rate-chart" data-var="EstimatedSalary" data-source="var_bins summary"></div></div>
+    </div>
+  </section>
+
+
+  <!-- ================= COMBINATIONS ================= -->
+  <section class="eda-view" id="combo-ga" hidden>
+    <div class="eda-vhead"><span class="eda-eyebrow">Combination · 2 variables</span><h2>Gender × Age</h2><p class="eda-desc">Does churn rise with age for men too?</p><button class="eda-btn" type="button" data-go="home">← Back to home</button></div>
+    <div class="eda-combo">
+      <div class="eda-card"><div class="eda-cardtitle"><h3>Churn rate by age: female vs male</h3><span class="eda-small">Dashed line = overall average · Hollow dot = under 50 customers</span></div><div class="eda-chart combo dash-skeleton" data-draw="combo-line" data-combo="ga" data-source="combos summary"></div></div>
+      <aside class="eda-card eda-ncard"><h3>Takeaways</h3><ol class="eda-notes">
+        <li><span>For both, <b>churn rises with age</b> and peaks in the 50s.</span></li>
+        <li><span>Men: 30s <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=ga_m_a1">—</b> → 50s <b class="hi" data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=ga_m_a3">—</b></span></li>
+        <li><span>Women: 30s <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=ga_f_a1">—</b> → 50s <b class="hi" data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=ga_f_a3">—</b></span></li>
+        <li><span><b>Women churn more than men in every age group.</b></span></li>
+        <li><span>60+ dips again, but the group is small (<b data-draw="v" data-fmt="int" data-source="combos" data-field="customers" data-where="key=ga_m_a4">—</b> men), so treat as indicative.</span></li>
+      </ol><p class="eda-small">Churn rate = churned ÷ customers in group · Correlation, not causation</p></aside>
+    </div>
+  </section>
+
+  <section class="eda-view" id="combo-gg" hidden>
+    <div class="eda-vhead"><span class="eda-eyebrow">Combination · 2 variables</span><h2>Gender × Country</h2><p class="eda-desc">Which country and gender churn the most?</p><button class="eda-btn" type="button" data-go="home">← Back to home</button></div>
+    <div class="eda-combo">
+      <div class="eda-card"><div class="eda-cardtitle"><h3>Churn rate by country: female vs male</h3><span class="eda-small">Dashed line = overall average</span></div><div class="eda-chart combo dash-skeleton" data-draw="combo-bars" data-combo="gg" data-source="combos summary"></div></div>
+      <aside class="eda-card eda-ncard"><h3>Takeaways</h3><ol class="eda-notes">
+        <li><span>In all three countries, <b>women churn about twice as much as men</b>.</span></li>
+        <li><span>German women: <b class="hi" data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=gg_f_de">—</b>, roughly one in two churn.</span></li>
+        <li><span>German men (<b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=gg_m_de">—</b>) churn more than French women (<b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=gg_f_fr">—</b>).</span></li>
+        <li><span>Country and gender effects <b>compound each other.</b></span></li>
+        <li><span>Priority segment: German women, <b data-draw="v" data-fmt="int" data-source="combos" data-field="customers" data-where="key=gg_f_de">—</b> customers</span></li>
+      </ol><p class="eda-small">Churn rate = churned ÷ customers in group · Correlation, not causation</p></aside>
+    </div>
+  </section>
+
+  <section class="eda-view" id="combo-aa" hidden>
+    <div class="eda-vhead"><span class="eda-eyebrow">Combination · 2 variables</span><h2>Active member × Age</h2><p class="eda-desc">Do active members churn less, even at older ages?</p><button class="eda-btn" type="button" data-go="home">← Back to home</button></div>
+    <div class="eda-combo">
+      <div class="eda-card"><div class="eda-cardtitle"><h3>Churn rate by age: inactive vs active</h3><span class="eda-small">Dashed line = overall average · Hollow dot = under 50 customers</span></div><div class="eda-chart combo dash-skeleton" data-draw="combo-line" data-combo="aa" data-source="combos summary"></div></div>
+      <aside class="eda-card eda-ncard"><h3>Takeaways</h3><ol class="eda-notes">
+        <li><span><b>Inactive members churn more</b> in every age group.</span></li>
+        <li><span>50s: inactive <b class="hi" data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=aa_ina_a3">—</b> vs active <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=aa_act_a3">—</b></span></li>
+        <li><span>Both stay low through the 30s (inactive 30s: <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=aa_ina_a1">—</b>).</span></li>
+        <li><span>Active members 60+ drop sharply to <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=aa_act_a4">—</b>.</span></li>
+        <li><span>Re-engaging <b>inactive members in their 40s–50s</b> has the biggest payoff.</span></li>
+      </ol><p class="eda-small">Churn rate = churned ÷ customers in group · Correlation, not causation</p></aside>
+    </div>
+  </section>
+
+  <section class="eda-view" id="combo-pa" hidden>
+    <div class="eda-vhead"><span class="eda-eyebrow">Combination · 2 variables</span><h2>Active member × Products</h2><p class="eda-desc">Does the product-count effect hold regardless of activity?</p><button class="eda-btn" type="button" data-go="home">← Back to home</button></div>
+    <div class="eda-combo">
+      <div class="eda-card"><div class="eda-cardtitle"><h3>Churn rate by products: inactive vs active</h3><span class="eda-small">Dashed line = overall average</span></div><div class="eda-chart combo dash-skeleton" data-draw="combo-bars" data-combo="pa" data-source="combos summary"></div></div>
+      <aside class="eda-card eda-ncard"><h3>Takeaways</h3><ol class="eda-notes">
+        <li><span>2 products stays low either way (<b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=pa_ina_p2">—</b> / <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=pa_act_p2">—</b>).</span></li>
+        <li><span><b>1 product + inactive</b>: <b class="hi" data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=pa_ina_p1">—</b>, one in two churn.</span></li>
+        <li><span>It is also the largest group, at <b data-draw="v" data-fmt="int" data-source="combos" data-field="customers" data-where="key=pa_ina_p1">—</b> customers.</span></li>
+        <li><span>3+ products churn at <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=pa_act_p3">—</b> even when active, but only <b data-draw="v" data-fmt="int" data-source="combos" data-field="customers" data-where="key=pa_act_p3">—</b> customers.</span></li>
+        <li><span><b>Moving 1-product customers to 2</b> looks like the biggest lever.</span></li>
+      </ol><p class="eda-small">Churn rate = churned ÷ customers in group · Correlation, not causation</p></aside>
+    </div>
+  </section>
+
+  <section class="eda-view" id="combo-ap" hidden>
+    <div class="eda-vhead"><span class="eda-eyebrow">Combination · 2 variables</span><h2>Products × Age</h2><p class="eda-desc">How much does risk grow when age and product count combine?</p><button class="eda-btn" type="button" data-go="home">← Back to home</button></div>
+    <div class="eda-combo">
+      <div class="eda-card"><div class="eda-cardtitle"><h3>Churn heatmap: products × age group</h3><span class="eda-small">Number under each cell = customers</span></div><div class="eda-chart combo dash-skeleton" data-draw="combo-heat" data-combo="ap" data-source="combos summary"></div></div>
+      <aside class="eda-card eda-ncard"><h3>Takeaways</h3><ol class="eda-notes">
+        <li><span><b>Brighter cells mean higher churn.</b></span></li>
+        <li><span>The 2-product row stays at or below <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=ap_p2_a2">—</b> through the 40s.</span></li>
+        <li><span>1 product + 50s: <b class="hi" data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=ap_p1_a3">—</b> (<b data-draw="v" data-fmt="int" data-source="combos" data-field="customers" data-where="key=ap_p1_a3">—</b> customers)</span></li>
+        <li><span>Cells in the 3+ row are small, so treat as indicative.</span></li>
+        <li><span>Churn jumps <b>when age and product risks overlap</b>.</span></li>
+      </ol><p class="eda-small">Churn rate = churned ÷ customers in group · Correlation, not causation</p></aside>
+    </div>
+  </section>
+
+  <section class="eda-view" id="combo-geoa" hidden>
+    <div class="eda-vhead"><span class="eda-eyebrow">Combination · 2 variables</span><h2>Country × Age</h2><p class="eda-desc">Is Germany's high churn explained by age?</p><button class="eda-btn" type="button" data-go="home">← Back to home</button></div>
+    <div class="eda-combo">
+      <div class="eda-card"><div class="eda-cardtitle"><h3>Churn rate by age, by country</h3><span class="eda-small">Dashed line = overall average · Hollow dot = under 50 customers</span></div><div class="eda-chart combo dash-skeleton" data-draw="combo-line" data-combo="geoa" data-source="combos summary"></div></div>
+      <aside class="eda-card eda-ncard"><h3>Takeaways</h3><ol class="eda-notes">
+        <li><span>All three countries share one shape, <b>peaking in the 50s</b>.</span></li>
+        <li><span>Germany is highest in every age group (50s: <b class="hi" data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=geoa_de_a3">—</b>).</span></li>
+        <li><span>In the 50s, France (<b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=geoa_fr_a3">—</b>) and Spain (<b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=geoa_es_a3">—</b>) are nearly equal.</span></li>
+        <li><span>The country gap is <b>a separate factor, not explained by age</b>.</span></li>
+        <li><span>Key target: Germany 40s, <b data-draw="v" data-fmt="int" data-source="combos" data-field="customers" data-where="key=geoa_de_a2">—</b> · 50s, <b data-draw="v" data-fmt="int" data-source="combos" data-field="customers" data-where="key=geoa_de_a3">—</b> customers</span></li>
+      </ol><p class="eda-small">Churn rate = churned ÷ customers in group · Correlation, not causation</p></aside>
+    </div>
+  </section>
+
+  <section class="eda-view" id="combo-bp" hidden>
+    <div class="eda-vhead"><span class="eda-eyebrow">Combination · 2 variables</span><h2>Balance × Products</h2><p class="eda-desc">Do customers with a balance really churn more?</p><button class="eda-btn" type="button" data-go="home">← Back to home</button></div>
+    <div class="eda-combo">
+      <div class="eda-card"><div class="eda-cardtitle"><h3>Churn rate by products: zero balance vs has balance</h3><span class="eda-small">Dashed line = overall average</span></div><div class="eda-chart combo dash-skeleton" data-draw="combo-bars" data-combo="bp" data-source="combos summary"></div></div>
+      <aside class="eda-card eda-ncard"><h3>Takeaways</h3><ol class="eda-notes">
+        <li><span>By balance alone, "Has balance" churns more (<b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=bal_all_b1">—</b> vs <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=bal_all_b0">—</b>).</span></li>
+        <li><span>But among 1-product customers, <b>zero balance is higher</b> (<b class="hi" data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=bp_b0_p1">—</b> vs <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=bp_b1_p1">—</b>).</span></li>
+        <li><span>Why: most zero-balance customers (<b data-draw="v" data-fmt="int" data-source="combos" data-field="customers" data-where="key=bp_b0_p2">—</b>) hold 2 products, a low-churn group.</span></li>
+        <li><span>This reversal is known as <b>Simpson's paradox</b>.</span></li>
+        <li><span>Don't conclude from one variable; segment by several.</span></li>
+      </ol><p class="eda-small">Churn rate = churned ÷ customers in group · Correlation, not causation</p></aside>
+    </div>
+  </section>
+
+  <section class="eda-view" id="combo-ta" hidden>
+    <div class="eda-vhead"><span class="eda-eyebrow">Combination · 2 variables</span><h2>Active member × Tenure</h2><p class="eda-desc">Do long-tenured customers churn less?</p><button class="eda-btn" type="button" data-go="home">← Back to home</button></div>
+    <div class="eda-combo">
+      <div class="eda-card"><div class="eda-cardtitle"><h3>Churn rate by tenure: inactive vs active</h3><span class="eda-small">Dashed line = overall average</span></div><div class="eda-chart combo dash-skeleton" data-draw="combo-line" data-combo="ta" data-source="combos summary"></div></div>
+      <aside class="eda-card eda-ncard"><h3>Takeaways</h3><ol class="eda-notes">
+        <li><span><b>Churn barely changes</b> as tenure grows.</span></li>
+        <li><span>Inactive: 2–4 yrs <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=ta_ina_t1">—</b> → 8–10 yrs <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=ta_ina_t3">—</b></span></li>
+        <li><span>Active: 2–4 yrs <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=ta_act_t1">—</b> → 8–10 yrs <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=ta_act_t3">—</b></span></li>
+        <li><span>Only inactive customers in years 0–1 run higher, at <b class="hi" data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=ta_ina_t0">—</b>.</span></li>
+        <li><span><b>Long tenure is no safety net</b>: activity matters more.</span></li>
+      </ol><p class="eda-small">Churn rate = churned ÷ customers in group · Correlation, not causation</p></aside>
+    </div>
+  </section>
+
+  <section class="eda-view" id="combo-gga" hidden>
+    <div class="eda-vhead"><span class="eda-eyebrow">Combination · 3 variables</span><h2>Country × Gender × Active member</h2><p class="eda-desc">Combining all three, who is most at risk?</p><button class="eda-btn" type="button" data-go="home">← Back to home</button></div>
+    <div class="eda-combo">
+      <div class="eda-card"><div class="eda-cardtitle"><h3>Churn heatmap: country × gender·activity</h3><span class="eda-small">Number under each cell = customers</span></div><div class="eda-chart combo dash-skeleton" data-draw="combo-heat" data-combo="gga" data-source="combos summary"></div></div>
+      <aside class="eda-card eda-ncard"><h3>Takeaways</h3><ol class="eda-notes">
+        <li><span>Highest risk: <b>Germany · Female · Inactive</b> <b class="hi" data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=gga_de_fi">—</b></span></li>
+        <li><span>Lowest risk: France · Male · Active <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=gga_fr_ma">—</b></span></li>
+        <li><span>In every country, the <b>Female·Inactive</b> row is highest.</span></li>
+        <li><span>In Germany, even Male·Active is <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=gga_de_ma">—</b>, around the overall average.</span></li>
+        <li><span>Three variables make <b>targeting narrower and sharper</b>.</span></li>
+      </ol><p class="eda-small">Churn rate = churned ÷ customers in group · Correlation, not causation</p></aside>
+    </div>
+  </section>
+
+  <section class="eda-view" id="combo-gaa" hidden>
+    <div class="eda-vhead"><span class="eda-eyebrow">Combination · 3 variables</span><h2>Gender × Age × Active member</h2><p class="eda-desc">Which gap is bigger: gender or activity?</p><button class="eda-btn" type="button" data-go="home">← Back to home</button></div>
+    <div class="eda-combo">
+      <div class="eda-card"><div class="eda-cardtitle"><h3>Churn rate by age: gender × activity</h3><span class="eda-small">Color = gender · Solid = inactive, dashed = active · Hollow dot = under 50</span></div><div class="eda-chart combo dash-skeleton" data-draw="combo-line" data-combo="gaa" data-source="combos summary"></div></div>
+      <aside class="eda-card eda-ncard"><h3>Takeaways</h3><ol class="eda-notes">
+        <li><span>Inactive 50s: women <b class="hi" data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=gaa_fi_a3">—</b>, men <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=gaa_mi_a3">—</b>; nearly all churn.</span></li>
+        <li><span>Active men in their 50s churn at just <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=gaa_ma_a3">—</b>.</span></li>
+        <li><span>In the 50s, <b>activity matters more than gender.</b></span></li>
+        <li><span>Active members 60+ drop sharply (men: <b data-draw="v" data-fmt="pct" data-source="combos" data-field="rate_pct" data-where="key=gaa_ma_a4">—</b>).</span></li>
+        <li><span>Inactive 60+ is a small group (<b data-draw="v" data-fmt="int" data-source="combos" data-field="customers" data-where="key=gaa_mi_a4">—</b> men), so treat as indicative.</span></li>
+      </ol><p class="eda-small">Churn rate = churned ÷ customers in group · Correlation, not causation</p></aside>
+    </div>
+  </section>
+
+  <details id="notes">
+    <summary>Data and method</summary>
+    <p class="eda-note">Data: churn_train.csv (15,000 rows). churn_test.csv was excluded because it has no Exited values. Churn rate = churned customers ÷ customers in the group. Numeric variables were binned to compute churn rate and IV; the high–low gap compares only bins with 100+ customers. The data appears to be synthetic, built for a Kaggle Playground competition (duplicate customer IDs, garbled surnames), so conclusions may not transfer directly to a real bank.</p>
+  </details>
+</div>
+
+<script>
+window.EDA = (function () {
+  const F = {
+    int: d3.format(','),
+    pct: (v) => d3.format('.1f')(v) + '%',
+    pp: (v) => d3.format('.1f')(v) + ' pp',
+    iv: d3.format('.3f'),
+    num: (v) => (Number.isInteger(v) ? d3.format(',')(v) : d3.format(',.1f')(v)),
+    text: (v) => String(v)
+  };
+  const accent = () => 'var(--eda-accent)';
+  const muted = 'var(--eda-muted)';
+  function guard(el, id) {
+    const d = dash.data(id);
+    if (d.status === 'loading') return null;
+    el.classList.remove('dash-skeleton');
+    if (d.status === 'error' || d.status === 'missing') {
+      el.replaceChildren();
+      const s = document.createElement('span'); s.className = 'eda-err'; s.textContent = 'Could not load data.'; el.append(s);
+      return null;
+    }
+    if (d.status !== 'ok' || !Array.isArray(d.data) || !d.data.length) { el.textContent = '—'; return null; }
+    return d.data;
+  }
+  function overall() { const s = dash.data('summary'); return s.status === 'ok' && s.data && s.data[0] ? s.data[0].overall_rate : null; }
+  function tip(wrap) {
+    const t = wrap.append('div').attr('class', 'eda-tip').style('display', 'none');
+    return {
+      show(ev, lines) {
+        t.selectAll('div').data(lines).join('div').attr('class', (d, i) => (i === 0 ? 't' : 'm')).text((d) => d);
+        t.style('display', 'block');
+        const box = wrap.node().getBoundingClientRect();
+        const tw = t.node().offsetWidth, th = t.node().offsetHeight;
+        let x = ev.clientX - box.left + 14; if (x + tw > box.width) x = ev.clientX - box.left - tw - 14; if (x < 0) x = 0;
+        let y = ev.clientY - box.top - th - 8; if (y < 0) y = ev.clientY - box.top + 16;
+        t.style('left', x + 'px').style('top', y + 'px');
+      },
+      hide() { t.style('display', 'none'); }
+    };
+  }
+  // vertical bars
+  function vbars(el, rows, o) {
+    el.replaceChildren();
+    const W = Math.max(240, el.clientWidth), H = o.height || 200;
+    const m = { t: 22, r: 6, b: 40, l: o.left || 44 };
+    const x = d3.scaleBand().domain(rows.map((r) => r.label)).range([m.l, W - m.r]).padding(0.22);
+    const maxV = d3.max(rows, (r) => r[o.val]) || 1;
+    const yMax = o.yMax ? o.yMax(maxV) : maxV * 1.15;
+    const y = d3.scaleLinear().domain([0, yMax]).nice(4).range([H - m.b, m.t]);
+    const wrap = d3.select(el).append('div').attr('class', 'eda-wrap');
+    const svg = wrap.append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('width', '100%').attr('height', H).attr('role', 'img').attr('aria-label', o.aria);
+    const tk = y.ticks(4);
+    svg.append('g').selectAll('line').data(tk).join('line').attr('class', 'gl').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y).attr('y2', y);
+    svg.append('g').selectAll('text').data(tk).join('text').attr('class', 'tk').attr('x', m.l - 6).attr('y', (d) => y(d) + 4).attr('text-anchor', 'end').text(o.yFmt);
+    svg.append('line').attr('class', 'ax').attr('x1', m.l).attr('x2', W - m.r).attr('y1', H - m.b).attr('y2', H - m.b);
+    const bw = x.bandwidth(), step = x.step();
+    const widest = (sel) => d3.max(sel.nodes(), (n) => n.getComputedTextLength()) || 0;
+    const xl = svg.append('g').selectAll('g').data(rows).join('g').attr('transform', (r) => `translate(${x(r.label) + bw / 2},${H - m.b + 15})`);
+    const lab = xl.append('text').attr('class', 'tk').attr('text-anchor', 'middle').text((r) => r.label);
+    if (widest(lab) > step - 4) {
+      lab.attr('text-anchor', 'end').attr('transform', 'rotate(-30)');
+    } else if (o.sub) {
+      const sub = xl.append('text').attr('class', 'tk').attr('text-anchor', 'middle').attr('y', 14).text(o.sub);
+      if (widest(sub) > step - 4) sub.remove();
+    }
+    const T = tip(wrap);
+    if (o.ref != null) svg.append('line').attr('class', 'rf').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(o.ref)).attr('y2', y(o.ref));
+    const bars = svg.append('g').selectAll('rect').data(rows).join('rect').attr('class', 'bar')
+      .attr('x', (r) => x(r.label)).attr('width', bw).attr('y', (r) => y(r[o.val])).attr('height', (r) => Math.max(0, y(0) - y(r[o.val]))).attr('rx', 3)
+      .style('fill', o.color);
+    const vl = svg.append('g').selectAll('text').data(rows).join('text').attr('class', 'vl').attr('text-anchor', 'middle')
+      .attr('x', (r) => x(r.label) + bw / 2).attr('y', (r) => y(r[o.val]) - 5).text((r) => o.fmt(r[o.val]));
+    if (widest(vl) > step - 2) vl.remove();
+    // full-height hit areas so thin bars are easy to point at
+    svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', (r) => x(r.label) - (x.step() - bw) / 2).attr('width', x.step()).attr('y', m.t).attr('height', H - m.t - m.b).style('fill', 'transparent')
+      .on('pointerenter pointermove', (ev, r) => { bars.classed('dim', (b) => b !== r); T.show(ev, o.tip(r)); })
+      .on('pointerleave', () => { bars.classed('dim', false); T.hide(); });
+  }
+  // horizontal bars
+  function hbars(el, rows, o) {
+    el.replaceChildren();
+    const W = Math.max(240, el.clientWidth);
+    const rowH = 30, m = { t: 6, r: o.right || 56, b: 6, l: Math.min(o.labelW || 170, W * 0.42) };
+    const H = m.t + m.b + rows.length * rowH;
+    const x = d3.scaleLinear().domain([0, d3.max(rows, (r) => r[o.val]) || 1]).range([m.l, W - m.r]);
+    const y = d3.scaleBand().domain(rows.map((r, i) => i)).range([m.t, H - m.b]).padding(0.25);
+    const wrap = d3.select(el).append('div').attr('class', 'eda-wrap');
+    const svg = wrap.append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('width', '100%').attr('height', H).attr('role', 'img').attr('aria-label', o.aria);
+    if (o.refX != null) svg.append('line').attr('class', 'rf').attr('x1', x(o.refX)).attr('x2', x(o.refX)).attr('y1', m.t).attr('y2', H - m.b);
+    svg.append('g').selectAll('text').data(rows).join('text').attr('class', 'tk').style('font-size', '12px').style('fill', 'var(--color-fg)')
+      .attr('x', m.l - 8).attr('y', (r, i) => y(i) + y.bandwidth() / 2 + 4).attr('text-anchor', 'end').text(o.label);
+    const T = tip(wrap);
+    const bars = svg.append('g').selectAll('rect').data(rows).join('rect').attr('class', 'bar')
+      .attr('x', m.l).attr('y', (r, i) => y(i)).attr('height', y.bandwidth()).attr('width', (r) => Math.max(1, x(r[o.val]) - m.l)).attr('rx', 3).style('fill', o.color);
+    svg.append('g').selectAll('text').data(rows).join('text').attr('class', 'vl')
+      .attr('x', (r) => x(r[o.val]) + 6).attr('y', (r, i) => y(i) + y.bandwidth() / 2 + 4).text(o.valText);
+    svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', 0).attr('width', W).attr('y', (r, i) => y(i) - 3).attr('height', y.bandwidth() + 6).style('fill', 'transparent')
+      .style('cursor', o.click ? 'pointer' : null)
+      .on('pointerenter pointermove', (ev, r) => { bars.classed('dim', (b) => b !== r); T.show(ev, o.tip(r)); })
+      .on('pointerleave', () => { bars.classed('dim', false); T.hide(); })
+      .on('click', (ev, r) => { if (o.click) o.click(r); });
+  }
+  // Which TOP 5 variable the home charts show
+  const state = { top: 'NumOfProducts' };
+  function pick(v) {
+    state.top = v;
+    document.querySelectorAll('[data-pick]').forEach((b) => { const on = b.dataset.pick === v; b.classList.toggle('on', on); b.setAttribute('aria-pressed', on ? 'true' : 'false'); });
+    document.querySelectorAll('[data-find]').forEach((p) => { p.hidden = p.dataset.find !== v; });
+    dash.draw('top5-chart');
+    dash.draw('importance-chart');
+  }
+  return { F, accent, muted, guard, overall, tip, vbars, hbars, state, pick };
+})();
+document.querySelectorAll('[data-pick]').forEach((b) => b.addEventListener('click', () => EDA.pick(b.dataset.pick)));
+
+// Legend swatches and rank badges use the same two colors as the charts
+document.querySelectorAll('[data-sw]').forEach((s) => { s.style.background = s.dataset.sw === 'accent' ? 'var(--eda-accent)' : 'var(--eda-muted)'; });
+document.querySelectorAll('[data-badge]').forEach((s) => { s.style.background = 'var(--eda-base)'; });
+</script>
+
+<script>
+// ---------- Calculations (all from churn_train.csv) ----------
+dash.calc('summary', {
+  inputs: ['customers'],
+  title: 'Overall summary',
+  description: 'Total customers, churned and retained counts and rates, unique IDs and surnames',
+  fn: (customers) => {
+    const n = customers.length;
+    const exited = customers.filter((r) => +r.Exited === 1).length;
+    const ids = d3.rollup(customers, (v) => v.length, (r) => r.CustomerId);
+    return [{
+      customers: n,
+      exited,
+      stayed: n - exited,
+      overall_rate: Math.round(1000 * exited / n) / 10,
+      stay_rate: Math.round(1000 * (n - exited) / n) / 10,
+      unique_ids: ids.size,
+      dup_ids: [...ids.values()].filter((c) => c > 1).length,
+      unique_surnames: new Set(customers.map((r) => r.Surname)).size
+    }];
+  }
+});
+
+dash.calc('var_bins', {
+  inputs: ['customers'],
+  title: 'Churn rate by variable bin',
+  description: 'Customers, churned customers and churn rate (%) for each variable, split into bins (or values)',
+  fn: (customers) => {
+    const pick = (i, labels) => [i, labels[i]];
+    const B = {
+      CreditScore: (r) => { const c = +r.CreditScore; return pick(c < 500 ? 0 : c < 600 ? 1 : c < 700 ? 2 : c < 800 ? 3 : 4, ['~499', '500s', '600s', '700s', '800+']); },
+      Geography: (r) => pick(['France', 'Germany', 'Spain'].indexOf(r.Geography), ['France', 'Germany', 'Spain']),
+      Gender: (r) => pick(r.Gender === 'Female' ? 0 : 1, ['Female', 'Male']),
+      Age: (r) => { const a = +r.Age; return pick(a < 30 ? 0 : a < 40 ? 1 : a < 50 ? 2 : a < 60 ? 3 : a < 70 ? 4 : 5, ['<30', '30s', '40s', '50s', '60s', '70+']); },
+      Tenure: (r) => { const t = Math.round(+r.Tenure); return [t, t + ' yr']; },
+      Balance: (r) => { const b = +r.Balance; return pick(b === 0 ? 0 : b < 100000 ? 1 : b < 125000 ? 2 : b < 150000 ? 3 : 4, ['0', '<100k', '100–125k', '125–150k', '150k+']); },
+      NumOfProducts: (r) => { const p = Math.round(+r.NumOfProducts); return [p, p + '']; },
+      HasCrCard: (r) => pick(Math.round(+r.HasCrCard), ['No card', 'Has card']),
+      IsActiveMember: (r) => pick(Math.round(+r.IsActiveMember), ['Inactive', 'Active']),
+      EstimatedSalary: (r) => { const s = +r.EstimatedSalary; return pick(s < 40000 ? 0 : s < 80000 ? 1 : s < 120000 ? 2 : s < 160000 ? 3 : 4, ['<40k', '40–80k', '80–120k', '120–160k', '160k+']); }
+    };
+    const out = [];
+    for (const v of Object.keys(B)) {
+      const m = new Map();
+      for (const r of customers) {
+        const [o, label] = B[v](r);
+        const g = m.get(o) || { label, n: 0, e: 0 };
+        g.n++; if (+r.Exited === 1) g.e++;
+        m.set(o, g);
+      }
+      for (const [o, g] of [...m].sort((a, b) => a[0] - b[0])) {
+        out.push({ key: v + '_' + o, var: v, order: o, label: g.label, customers: g.n, exited: g.e, rate_pct: Math.round(1000 * g.e / g.n) / 10 });
+      }
+    }
+    return out;
+  }
+});
+
+dash.calc('importance', {
+  inputs: ['var_bins'],
+  title: 'Churn impact (IV)',
+  description: 'Information Value and rank per variable, with the highest and lowest bins (100+ customers)',
+  fn: (var_bins) => {
+    const names = { CreditScore: 'Credit score', Geography: 'Country', Gender: 'Gender', Age: 'Age', Tenure: 'Tenure', Balance: 'Balance', NumOfProducts: 'Products', HasCrCard: 'Credit card', IsActiveMember: 'Activity', EstimatedSalary: 'Salary' };
+    const rows = [];
+    for (const v of Object.keys(names)) {
+      const bins = var_bins.filter((b) => b.var === v);
+      const E = d3.sum(bins, (b) => b.exited), N = d3.sum(bins, (b) => b.customers), S = N - E;
+      let iv = 0;
+      for (const b of bins) {
+        const pe = Math.max(b.exited, 0.5) / E, ps = Math.max(b.customers - b.exited, 0.5) / S;
+        iv += (ps - pe) * Math.log(ps / pe);
+      }
+      const big = bins.filter((b) => b.customers >= 100);
+      const top = d3.greatest(big, (b) => b.rate_pct), low = d3.least(big, (b) => b.rate_pct);
+      rows.push({ var: v, name: names[v], iv: Math.round(iv * 1000) / 1000, top_label: top.label, top_rate: top.rate_pct, low_label: low.label, low_rate: low.rate_pct, gap_pp: Math.round((top.rate_pct - low.rate_pct) * 10) / 10 });
+    }
+    rows.sort((a, b) => b.iv - a.iv);
+    rows.forEach((r, i) => { r.rank = i + 1; });
+    return rows;
+  }
+});
+
+dash.calc('var_stats', {
+  inputs: ['customers'],
+  title: 'Numeric variable stats',
+  description: 'Mean, median, min, max, and mean for churned vs retained customers',
+  fn: (customers) => {
+    const ex = customers.filter((r) => +r.Exited === 1), st = customers.filter((r) => +r.Exited !== 1);
+    return ['CreditScore', 'Age', 'Tenure', 'Balance', 'EstimatedSalary'].map((v) => {
+      const big = v === 'Balance' || v === 'EstimatedSalary';
+      const rd = (x) => (big ? Math.round(x) : Math.round(x * 10) / 10);
+      const val = (rows) => rows.map((r) => +r[v]);
+      const all = val(customers);
+      return { var: v, mean: rd(d3.mean(all)), median: rd(d3.median(all)), min: rd(d3.min(all)), max: rd(d3.max(all)), churn_mean: rd(d3.mean(val(ex))), stay_mean: rd(d3.mean(val(st))) };
+    });
+  }
+});
+
+dash.calc('combos', {
+  inputs: ['customers'],
+  title: 'Churn rate by variable combination',
+  description: 'Customers, churned customers and churn rate (%) for groups crossing 2–3 variables. key = combo_series_bin',
+  fn: (customers) => {
+    const AGE = (r) => { const a = +r.Age; const i = a < 30 ? 0 : a < 40 ? 1 : a < 50 ? 2 : a < 60 ? 3 : 4; return ['a' + i, ['<30', '30s', '40s', '50s', '60+'][i], i]; };
+    const GEN = (r) => (r.Gender === 'Female' ? ['f', 'Female', 0] : ['m', 'Male', 1]);
+    const ACT = (r) => (Math.round(+r.IsActiveMember) === 1 ? ['act', 'Active', 1] : ['ina', 'Inactive', 0]);
+    const PRD = (r) => { const p = Math.min(3, Math.round(+r.NumOfProducts)); return ['p' + p, p === 3 ? '3+' : p + '', p]; };
+    const GEO = (r) => { const i = ['France', 'Germany', 'Spain'].indexOf(r.Geography); return [['fr', 'de', 'es'][i], ['France', 'Germany', 'Spain'][i], i]; };
+    const BAL = (r) => (+r.Balance === 0 ? ['b0', 'Zero balance', 0] : ['b1', 'Has balance', 1]);
+    const TEN = (r) => { const t = Math.round(+r.Tenure); const i = t <= 1 ? 0 : t <= 4 ? 1 : t <= 7 ? 2 : 3; return ['t' + i, ['0–1 yrs', '2–4 yrs', '5–7 yrs', '8–10 yrs'][i], i]; };
+    const GA2 = (r) => { const g = GEN(r), a = ACT(r); return [g[0] + a[0][0], g[1] + '·' + a[1], g[2] * 2 + a[2]]; };
+    const ALL = () => ['all', 'All', 0];
+    const spec = [['ga', GEN, AGE], ['gg', GEN, GEO], ['aa', ACT, AGE], ['pa', ACT, PRD], ['ap', PRD, AGE], ['geoa', GEO, AGE], ['bp', BAL, PRD], ['bal', ALL, BAL], ['ta', ACT, TEN], ['gga', GEO, GA2], ['gaa', GA2, AGE]];
+    const out = [];
+    spec.forEach(([id, S, X], ci) => {
+      const m = new Map();
+      for (const r of customers) {
+        const s = S(r), x = X(r), key = id + '_' + s[0] + '_' + x[0];
+        const g = m.get(key) || { key, combo: id, c_order: ci, s_code: s[0], series: s[1], s_order: s[2], x_code: x[0], x: x[1], x_order: x[2], customers: 0, exited: 0 };
+        g.customers++; if (+r.Exited === 1) g.exited++;
+        m.set(key, g);
+      }
+      const rows = [...m.values()].sort((a, b) => a.s_order - b.s_order || a.x_order - b.x_order);
+      rows.forEach((g) => { g.rate_pct = Math.round(1000 * g.exited / g.customers) / 10; out.push(g); });
+    });
+    return out;
+  }
+});
+
+</script>
+
+<script>
+// ---------- Numbers in text: one drawing reads its own mark ----------
+dash.draw('v', (el) => {
+  const id = el.dataset.source;
+  const rows = EDA.guard(el, id);
+  if (!rows) return;
+  let row = rows[0];
+  if (el.dataset.where) {
+    const [k, val] = el.dataset.where.split('=');
+    row = rows.find((r) => String(r[k]) === val);
+  } else if (el.dataset.row) row = rows[+el.dataset.row];
+  const v = row ? row[el.dataset.field] : null;
+  el.textContent = v == null ? '—' : (EDA.F[el.dataset.fmt] || EDA.F.text)(v);
+});
+</script>
+
+<script>
+// ---------- Charts ----------
+const tipLines = (r, ov) => [r.label, 'Churn ' + EDA.F.pct(r.rate_pct) + (ov != null ? ' (vs avg ' + (r.rate_pct >= ov ? '+' : '') + EDA.F.pp(Math.round((r.rate_pct - ov) * 10) / 10) + ')' : ''), EDA.F.int(r.customers) + ' customers · ' + EDA.F.int(r.exited) + ' churned'];
+
+dash.draw('rate-chart', (el) => {
+  const all = EDA.guard(el, 'var_bins');
+  if (!all) return;
+  const rows = all.filter((r) => r.var === el.dataset.var);
+  const ov = EDA.overall();
+  EDA.vbars(el, rows, {
+    val: 'rate_pct', fmt: EDA.F.pct, ref: ov, yFmt: (d) => d + '%',
+    yMax: (m) => Math.min(100, Math.max(m * 1.15, (ov || 0) * 1.3)),
+    color: (r) => (ov != null && r.rate_pct > ov ? EDA.accent() : EDA.muted),
+    sub: (r) => EDA.F.int(r.customers),
+    aria: el.dataset.var + ' churn rate by bin, bar chart',
+    tip: (r) => tipLines(r, ov)
+  });
+});
+
+dash.draw('dist-chart', (el) => {
+  const all = EDA.guard(el, 'var_bins');
+  if (!all) return;
+  const rows = all.filter((r) => r.var === el.dataset.var);
+  const total = d3.sum(rows, (r) => r.customers);
+  EDA.vbars(el, rows, {
+    val: 'customers', fmt: (v) => d3.format('.0%')(v / total), yFmt: d3.format('~s'), left: 40,
+    color: () => 'var(--eda-base)',
+    aria: el.dataset.var + ' customers by bin, bar chart',
+    tip: (r) => [r.label, EDA.F.int(r.customers) + ' customers (' + d3.format('.1%')(r.customers / total) + ')', EDA.F.int(r.exited) + ' churned · churn rate ' + EDA.F.pct(r.rate_pct)]
+  });
+});
+
+dash.draw('importance-chart', (el) => {
+  const rows = EDA.guard(el, 'importance');
+  if (!rows) return;
+  EDA.hbars(el, rows.filter((r) => r.rank <= 5), {
+    val: 'iv', refX: 0.1, labelW: 96, right: 48,
+    label: (r) => r.rank + '. ' + r.name,
+    color: (r) => (r.var === EDA.state.top ? EDA.accent() : EDA.muted),
+    valText: (r) => EDA.F.iv(r.iv),
+    aria: 'Top 5 churn drivers by IV, horizontal bar chart',
+    click: (r) => EDA.pick(r.var),
+    tip: (r) => ['#' + r.rank + ' ' + r.var + ' (' + r.name + ')', 'IV ' + EDA.F.iv(r.iv), 'High ' + r.top_label + ' ' + EDA.F.pct(r.top_rate) + ' · Low ' + r.low_label + ' ' + EDA.F.pct(r.low_rate), 'Click to show churn rate on the right']
+  });
+});
+
+dash.draw('top5-chart', (el) => {
+  const all = EDA.guard(el, 'var_bins');
+  if (!all) return;
+  const rows = all.filter((r) => r.var === EDA.state.top);
+  const ov = EDA.overall();
+  EDA.vbars(el, rows, {
+    val: 'rate_pct', fmt: EDA.F.pct, ref: ov, yFmt: (d) => d + '%',
+    yMax: (m) => Math.min(100, Math.max(m * 1.15, (ov || 0) * 1.3)),
+    color: (r) => (ov != null && r.rate_pct > ov ? EDA.accent() : EDA.muted),
+    sub: (r) => EDA.F.int(r.customers),
+    aria: EDA.state.top + ' churn rate by bin, bar chart',
+    tip: (r) => tipLines(r, ov)
+  });
+});
+
+</script>
+
+<script>
+// ---------- Combination charts: line, grouped bars, heatmap ----------
+window.CB = (function () {
+  const A = 'var(--eda-accent)', B = 'var(--eda-base)', T = 'var(--eda-third)';
+  const COL = { f: A, m: B, ina: A, act: B, de: A, fr: B, es: T, b0: A, b1: B, fi: A, fa: A, mi: B, ma: B, p1: A, p2: B, p3: T };
+  const DASH = { fa: '6 4', ma: '6 4' };
+  const SMALL = 50;
+  function prep(el) {
+    const all = EDA.guard(el, 'combos');
+    if (!all) return null;
+    const rows = all.filter((r) => r.combo === el.dataset.combo);
+    if (!rows.length) { el.textContent = '—'; return null; }
+    const ser = d3.groups(rows, (r) => r.s_code).map(([code, rs]) => ({ code, label: rs[0].series, order: rs[0].s_order, rows: rs.slice().sort((a, b) => a.x_order - b.x_order) })).sort((a, b) => a.order - b.order);
+    const xs = [...new Map(rows.slice().sort((a, b) => a.x_order - b.x_order).map((r) => [r.x_code, r.x])).entries()].map(([code, label]) => ({ code, label }));
+    el.replaceChildren();
+    return { rows, ser, xs, ov: EDA.overall() };
+  }
+  function legend(el, ser, kind) {
+    const lg = d3.select(el).append('div').attr('class', 'eda-clegend');
+    ser.forEach((s) => {
+      const sp = lg.append('span');
+      const i = sp.append('i').style('border-top-color', COL[s.code] || A);
+      if (kind === 'sq') i.attr('class', 'sq').style('background', COL[s.code] || A);
+      if (DASH[s.code]) i.style('border-top-style', 'dashed');
+      sp.append('span').text(s.label);
+    });
+    const ref = lg.append('span'); ref.append('i').style('border-top', '2px dashed var(--cds-chart-reference)'); ref.append('span').text('Overall average');
+  }
+  const vs = (r, ov) => (ov == null ? '' : ' (vs avg ' + (r.rate_pct >= ov ? '+' : '') + EDA.F.pp(Math.round((r.rate_pct - ov) * 10) / 10) + ')');
+  function frame(el, H, m) {
+    const W = Math.max(280, el.clientWidth);
+    const wrap = d3.select(el).append('div').attr('class', 'eda-wrap');
+    const svg = wrap.append('svg').attr('viewBox', `0 0 ${W} ${H}`).attr('width', '100%').attr('height', H).attr('role', 'img');
+    return { W, wrap, svg };
+  }
+  function yAxis(svg, y, x1, x2) {
+    const tk = y.ticks(4);
+    svg.append('g').selectAll('line').data(tk).join('line').attr('class', 'gl').attr('x1', x1).attr('x2', x2).attr('y1', y).attr('y2', y);
+    svg.append('g').selectAll('text').data(tk).join('text').attr('class', 'tk').attr('x', x1 - 6).attr('y', (d) => y(d) + 4).attr('text-anchor', 'end').text((d) => d + '%');
+  }
+  function line(el) {
+    const P = prep(el); if (!P) return;
+    const { ser, xs, ov } = P;
+    legend(el, ser, 'line');
+    const H = 320, m = { t: 12, r: 18, b: 30, l: 44 };
+    const { W, wrap, svg } = frame(el, H, m);
+    svg.attr('aria-label', el.dataset.combo + ' combination churn rate, line chart');
+    const x = d3.scalePoint().domain(xs.map((d) => d.code)).range([m.l, W - m.r]).padding(0.35);
+    const y = d3.scaleLinear().domain([0, 100]).range([H - m.b, m.t]);
+    yAxis(svg, y, m.l, W - m.r);
+    svg.append('line').attr('class', 'ax').attr('x1', m.l).attr('x2', W - m.r).attr('y1', H - m.b).attr('y2', H - m.b);
+    svg.append('g').selectAll('text').data(xs).join('text').attr('class', 'tk').style('font-size', '12px').attr('text-anchor', 'middle').attr('x', (d) => x(d.code)).attr('y', H - m.b + 18).text((d) => d.label);
+    if (ov != null) svg.append('line').attr('class', 'rf').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(ov)).attr('y2', y(ov));
+    const guide = svg.append('line').attr('class', 'ax').attr('y1', m.t).attr('y2', H - m.b).style('opacity', 0);
+    const ln = d3.line().x((r) => x(r.x_code)).y((r) => y(r.rate_pct));
+    ser.forEach((s) => {
+      svg.append('path').datum(s.rows).attr('d', ln).style('fill', 'none').style('stroke', COL[s.code] || A).style('stroke-width', 2.5).style('stroke-dasharray', DASH[s.code] || null).style('stroke-linejoin', 'round');
+      svg.append('g').selectAll('circle').data(s.rows).join('circle').attr('cx', (r) => x(r.x_code)).attr('cy', (r) => y(r.rate_pct)).attr('r', 4.5)
+        .style('stroke', COL[s.code] || A).style('stroke-width', 2).style('fill', (r) => (r.customers < SMALL ? 'var(--color-panel)' : COL[s.code] || A));
+    });
+    const T = EDA.tip(wrap), step = xs.length > 1 ? x(xs[1].code) - x(xs[0].code) : W;
+    svg.append('g').selectAll('rect').data(xs).join('rect').attr('x', (d) => x(d.code) - step / 2).attr('width', step).attr('y', m.t).attr('height', H - m.t - m.b).style('fill', 'transparent')
+      .on('pointerenter pointermove', (ev, d) => {
+        guide.attr('x1', x(d.code)).attr('x2', x(d.code)).style('opacity', 1);
+        const lines = [d.label];
+        ser.forEach((s) => { const r = s.rows.find((q) => q.x_code === d.code); if (r) lines.push(s.label + ' ' + EDA.F.pct(r.rate_pct) + ' · ' + EDA.F.int(r.customers) + ' customers' + (r.customers < SMALL ? ' (small sample)' : '')); });
+        if (ov != null) lines.push('Overall average ' + EDA.F.pct(ov));
+        T.show(ev, lines);
+      })
+      .on('pointerleave', () => { guide.style('opacity', 0); T.hide(); });
+  }
+  function bars(el) {
+    const P = prep(el); if (!P) return;
+    const { rows, ser, xs, ov } = P;
+    legend(el, ser, 'sq');
+    const H = 320, m = { t: 20, r: 8, b: 30, l: 44 };
+    const { W, wrap, svg } = frame(el, H, m);
+    svg.attr('aria-label', el.dataset.combo + ' combination churn rate, grouped bar chart');
+    const x0 = d3.scaleBand().domain(xs.map((d) => d.code)).range([m.l, W - m.r]).padding(0.22);
+    const x1 = d3.scaleBand().domain(ser.map((s) => s.code)).range([0, x0.bandwidth()]).padding(0.08);
+    const y = d3.scaleLinear().domain([0, Math.min(100, Math.max(d3.max(rows, (r) => r.rate_pct) * 1.12, (ov || 0) * 1.3))]).nice(4).range([H - m.b, m.t]);
+    yAxis(svg, y, m.l, W - m.r);
+    svg.append('line').attr('class', 'ax').attr('x1', m.l).attr('x2', W - m.r).attr('y1', H - m.b).attr('y2', H - m.b);
+    svg.append('g').selectAll('text').data(xs).join('text').attr('class', 'tk').style('font-size', '12px').attr('text-anchor', 'middle').attr('x', (d) => x0(d.code) + x0.bandwidth() / 2).attr('y', H - m.b + 18).text((d) => d.label);
+    const T = EDA.tip(wrap);
+    const bw = x1.bandwidth();
+    const bx = (r) => x0(r.x_code) + x1(r.s_code);
+    const bs = svg.append('g').selectAll('rect').data(rows).join('rect').attr('class', 'bar').attr('x', bx).attr('width', bw).attr('y', (r) => y(r.rate_pct)).attr('height', (r) => Math.max(0, y(0) - y(r.rate_pct))).attr('rx', 3).style('fill', (r) => COL[r.s_code] || A);
+    const vl = svg.append('g').selectAll('text').data(rows).join('text').attr('class', 'vl').attr('text-anchor', 'middle').attr('x', (r) => bx(r) + bw / 2).attr('y', (r) => y(r.rate_pct) - 5).text((r) => EDA.F.pct(r.rate_pct));
+    if ((d3.max(vl.nodes(), (n) => n.getComputedTextLength()) || 0) > bw + 6) vl.remove();
+    if (ov != null) svg.append('line').attr('class', 'rf').attr('x1', m.l).attr('x2', W - m.r).attr('y1', y(ov)).attr('y2', y(ov));
+    svg.append('g').selectAll('rect').data(rows).join('rect').attr('x', bx).attr('width', bw).attr('y', m.t).attr('height', H - m.t - m.b).style('fill', 'transparent')
+      .on('pointerenter pointermove', (ev, r) => { bs.classed('dim', (b) => b !== r); T.show(ev, [r.x + ' · ' + r.series, 'Churn ' + EDA.F.pct(r.rate_pct) + vs(r, ov), EDA.F.int(r.customers) + ' customers · ' + EDA.F.int(r.exited) + ' churned' + (r.customers < SMALL ? ' (small sample)' : '')]); })
+      .on('pointerleave', () => { bs.classed('dim', false); T.hide(); });
+  }
+  const heatCol = d3.scaleLinear().domain([0, 100]).range(['#1b2427', '#F2B84B']).interpolate(d3.interpolateRgb);
+  function heat(el) {
+    const P = prep(el); if (!P) return;
+    const { rows, ser, xs, ov } = P;
+    const lg = d3.select(el).append('div').attr('class', 'eda-clegend');
+    const l1 = lg.append('span'); l1.append('span').text('0%'); l1.append('i').attr('class', 'grad'); l1.append('span').text('100%');
+    const H = 320, m = { t: 4, r: 4, b: 28, l: 70 };
+    const { W, wrap, svg } = frame(el, H, m);
+    svg.attr('aria-label', el.dataset.combo + ' combination churn rate heatmap');
+    const x = d3.scaleBand().domain(xs.map((d) => d.code)).range([m.l, W - m.r]).padding(0.05);
+    const y = d3.scaleBand().domain(ser.map((s) => s.code)).range([m.t, H - m.b]).padding(0.07);
+    svg.append('g').selectAll('text').data(ser).join('text').attr('class', 'tk').style('font-size', '12px').style('fill', 'var(--color-fg)').attr('text-anchor', 'end').attr('x', m.l - 8).attr('y', (s) => y(s.code) + y.bandwidth() / 2 + 4).text((s) => s.label);
+    svg.append('g').selectAll('text').data(xs).join('text').attr('class', 'tk').style('font-size', '12px').attr('text-anchor', 'middle').attr('x', (d) => x(d.code) + x.bandwidth() / 2).attr('y', H - m.b + 18).text((d) => d.label);
+    const T = EDA.tip(wrap);
+    const g = svg.append('g').selectAll('g').data(rows).join('g').attr('transform', (r) => `translate(${x(r.x_code)},${y(r.s_code)})`);
+    const cells = g.append('rect').attr('class', 'bar').attr('width', x.bandwidth()).attr('height', y.bandwidth()).attr('rx', 4).style('fill', (r) => heatCol(r.rate_pct));
+    const ink = (r) => (r.rate_pct >= 55 ? '#0d1012' : 'var(--color-fg)');
+    const big = y.bandwidth() >= 44;
+    g.append('text').attr('text-anchor', 'middle').attr('x', x.bandwidth() / 2).attr('y', y.bandwidth() / 2 + (big ? -2 : 5)).style('font-size', '14px').style('font-weight', 700).style('font-variant-numeric', 'tabular-nums').style('fill', ink).text((r) => EDA.F.pct(r.rate_pct));
+    if (big) g.append('text').attr('text-anchor', 'middle').attr('x', x.bandwidth() / 2).attr('y', y.bandwidth() / 2 + 15).style('font-size', '11px').style('fill', ink).style('opacity', 0.8).text((r) => EDA.F.int(r.customers));
+    g.append('rect').attr('width', x.bandwidth()).attr('height', y.bandwidth()).style('fill', 'transparent')
+      .on('pointerenter pointermove', (ev, r) => { cells.classed('dim', (c) => c !== r); T.show(ev, [r.series + ' · ' + r.x, 'Churn ' + EDA.F.pct(r.rate_pct) + vs(r, ov), EDA.F.int(r.customers) + ' customers · ' + EDA.F.int(r.exited) + ' churned' + (r.customers < SMALL ? ' (small sample)' : '')]); })
+      .on('pointerleave', () => { cells.classed('dim', false); T.hide(); });
+  }
+  return { line, bars, heat };
+})();
+dash.draw('combo-line', (el) => CB.line(el));
+dash.draw('combo-bars', (el) => CB.bars(el));
+dash.draw('combo-heat', (el) => CB.heat(el));
+</script>
+
+<script>
+// ---------- View switching (dropdown + buttons) ----------
+(function () {
+  const sel = document.querySelector('#view-select');
+  const views = () => [...document.querySelectorAll('.eda-view')];
+  function show(v, scroll) {
+    if (!views().some((s) => s.id === v)) v = 'home';
+    views().forEach((s) => { s.hidden = s.id !== v; });
+    if (sel) sel.value = v;
+    dash.setLink(v);
+    if (scroll) { const top = document.querySelector('#nav'); if (top && top.scrollIntoView) top.scrollIntoView({ block: 'start', behavior: 'smooth' }); }
+  }
+  if (sel) sel.addEventListener('change', () => show(sel.value, false));
+  document.querySelectorAll('[data-go]').forEach((b) => b.addEventListener('click', () => show(b.dataset.go, true)));
+  window.addEventListener('hashchange', () => show((location.hash || '').slice(1), false));
+  show((location.hash || '').slice(1) || 'home', false);
+})();
+</script>
