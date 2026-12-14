@@ -1,0 +1,4 @@
+﻿__pycache__/
+*.pyc
+# raw dataset (45MB) - download from UCI
+online_retail_II.xlsx
