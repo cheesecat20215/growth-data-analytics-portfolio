@@ -65,7 +65,7 @@ Each date page holds:
 | Problem | Cause | Fix |
 |---|---|---|
 | Notion connector missing in the session | Connector was not connected for the Claude team org | Reconnected Notion under that org |
-| Pages landed in the wrong workspace | A connector is bound to **one** workspace | Reconnected to the intended workspace (personal workspace) |
+| Pages landed in the wrong workspace | A connector is bound to **one** workspace | Reconnected to the intended personal workspace |
 | Could not move pages across workspaces | Notion allows **copy only** between workspaces | Copied the page tree with all subpages |
 | Workspace-name check almost failed | Notion returns a curly apostrophe (`’`) in the name | Compare by **workspace ID** instead |
 

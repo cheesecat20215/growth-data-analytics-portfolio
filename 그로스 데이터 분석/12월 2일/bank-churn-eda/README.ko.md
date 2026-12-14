@@ -87,8 +87,8 @@
 
 ```
 ├── README.md / README.ko.md  ← 프로젝트 소개 (영어 / 한국어)
-├── churn_train.csv           ← 분석 데이터 (15,000행, Exited 포함)
-├── churn_test.csv            ← Exited 없음 → 분석 제외
+├── churn_train.csv           ← 분석 데이터 (15,000행, Exited 포함) · 저장소에 미포함
+├── churn_test.csv            ← Exited 없음 → 분석 제외 · 저장소에 미포함
 ├── dashboard/
 │   ├── eda_dashboard(.ko).html ← 메인 EDA 대시보드 소스 (영어 / 한국어)
 │   └── chartbook(.ko).html   ← 9가지 차트 차트북 소스 (영어 / 한국어)
@@ -101,6 +101,8 @@
 ```
 
 ## 7. 직접 재현하기
+
+> **데이터는 저장소에 넣지 않았어요.** Kaggle 대회 데이터는 다른 곳에 다시 배포하는 것이 제한될 수 있어서, `churn_train.csv`와 `churn_test.csv`는 빼 두었어요. Kaggle에서 은행 고객 이탈(Bank Customer Churn) Playground 데이터를 받아 이 폴더에 같은 이름으로 넣으면 아래 명령이 그대로 동작해요.
 
 ```bash
 pip install pandas numpy

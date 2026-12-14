@@ -87,8 +87,8 @@ These are ordered by impact (customers × churn rate).
 
 ```
 ├── README.md / README.ko.md       ← project overview (English / Korean)
-├── churn_train.csv                ← analysis data (15,000 rows, includes Exited)
-├── churn_test.csv                 ← no Exited column → excluded
+├── churn_train.csv                ← analysis data (15,000 rows, includes Exited) · not in repo
+├── churn_test.csv                 ← no Exited column → excluded · not in repo
 ├── dashboard/
 │   ├── eda_dashboard(.ko).html    ← main EDA dashboard source (English / Korean)
 │   └── chartbook(.ko).html        ← 9-chart chart book source (English / Korean)
@@ -101,6 +101,8 @@ These are ordered by impact (customers × churn rate).
 ```
 
 ## 7. Reproduce
+
+> **The data is not included.** Kaggle competition data may not be redistributable, so `churn_train.csv` and `churn_test.csv` were left out. Download the Bank Customer Churn Playground data from Kaggle and place the files here under the same names; the commands below then work as-is.
 
 ```bash
 pip install pandas numpy
