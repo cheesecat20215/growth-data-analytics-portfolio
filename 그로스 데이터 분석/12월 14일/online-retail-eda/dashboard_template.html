@@ -1,0 +1,428 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Online Retail II 그로스 대시보드</title>
+<meta name="claude:search" content="영국 온라인 선물용품 소매 데이터(2009–2011)를 그로스 분석 관점으로 한 화면에 정리한 대시보드. 기간 위젯으로 전체·FY1·FY2를 바꿔 KPI, 국가·상품 순위를 비교하고, 월별 매출과 신규·재구매 고객, 코호트 리텐션, RFM 세그먼트, 재구매 퍼널, 그로스 실험 제안을 함께 본다. 흰 바탕에 딥 틸 포인트의 신문형 리포트 스타일.">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;500;600;700&family=Libre+Caslon+Text:wght@400;700&family=Noto+Sans+KR:wght@400;500;700&family=Noto+Serif+KR:wght@500;700&display=swap" rel="stylesheet">
+<style>
+:root{color-scheme:light dark;
+--bg:light-dark(#ffffff,#0d1416);--panel:light-dark(#ffffff,#121c1f);
+--ink:light-dark(#14161a,#e8ecec);--ink2:light-dark(#5b6168,#9aa6a8);
+--rule:light-dark(#dfe2e5,#25343a);--soft:light-dark(#f3f6f6,#172327);
+--teal:light-dark(#0b5d63,#4fb3ad);--teal2:light-dark(#9cc8c5,#2b6f6c);
+--grey:light-dark(#c3c8cc,#4a585d);--up:light-dark(#0b6b2e,#5fd08a);--down:light-dark(#b3261e,#ff8a80);
+--serif:"Libre Caslon Text","Noto Serif KR",Georgia,serif;
+--sans:Inter,"Noto Sans KR",system-ui,sans-serif}
+:root[data-theme=light]{color-scheme:light}:root[data-theme=dark]{color-scheme:dark}
+*{box-sizing:border-box;min-width:0}
+html{font-size:clamp(11px,1.42vh,15px)}
+body{margin:0;background:var(--bg);color:var(--ink);font:1rem/1.4 var(--sans);overflow-x:clip}
+.app{height:100vh;display:grid;grid-template-rows:auto auto minmax(0,1.15fr) minmax(0,1fr) auto;gap:.9rem;padding:1rem 1.4rem .6rem;max-width:2200px;margin:0 auto}
+header{display:grid;grid-template-columns:minmax(0,1fr) auto;gap:2rem;align-items:start;border-bottom:2px solid var(--ink);padding-bottom:.8rem}
+.kicker{font-size:.86rem;color:var(--ink2);margin:0 0 .25rem}
+h1{font:700 2.25rem/1.08 var(--serif);margin:0;letter-spacing:-.01em}
+h1 b{color:var(--teal)}
+.sub{margin:.35rem 0 0;color:var(--ink2);font-size:.92rem}
+/* widget */
+.widget{display:grid;grid-template-columns:auto auto;gap:.4rem 1.2rem;align-items:center;background:var(--soft);border:1px solid var(--rule);border-radius:10px;padding:.6rem .8rem}
+.seg,.tg{display:flex;border:1px solid var(--rule);border-radius:8px;overflow:hidden;grid-column:1/-1}
+.seg button,.tg button{flex:1;font:600 .86rem var(--sans);color:var(--ink2);background:var(--panel);border:0;padding:.45rem .8rem;min-height:2.4rem;cursor:pointer;white-space:nowrap}
+.seg button+button,.tg button+button{border-left:1px solid var(--rule)}
+.seg button[aria-pressed=true],.tg button[aria-pressed=true]{background:var(--teal);color:#fff}
+.seg button:focus-visible,.tg button:focus-visible{outline:2px solid var(--teal);outline-offset:-3px}
+/* rfm widget */
+.ph{display:flex;justify-content:space-between;align-items:flex-start;gap:.6rem}
+.tg{flex:none;border-radius:7px}
+.tg button{font-size:.76rem;min-height:1.9rem;padding:.2rem .6rem}
+.tg.mini button{font-size:.72rem;min-height:1.6rem;padding:.1rem .55rem;font-weight:500}
+.ctl{display:flex;gap:.6rem;align-items:center;margin-bottom:.4rem;font-size:.76rem;color:var(--ink2)}
+select{font:500 .78rem var(--sans);color:var(--ink);background:var(--panel);border:1px solid var(--rule);border-radius:6px;padding:.2rem .3rem;min-height:1.7rem}
+tr.pick{cursor:pointer}
+.rf{table-layout:fixed}
+.rf th,.rf td{text-align:center;border:0;padding:.08rem}
+.rf th:first-child,.rf td:first-child{text-align:left;width:3.4rem;padding:0}
+.rf td.c{border:2px solid var(--bg);height:2.35rem;line-height:1.1;font-weight:600;font-size:.8rem;border-radius:4px}
+.rf td.c small{display:block;font-weight:400;font-size:.64rem;opacity:.85}
+.bf{display:grid;grid-template-columns:7.2rem 4.4rem minmax(0,1fr) minmax(0,1fr) 4.4rem 3rem;gap:.42rem .4rem;align-items:center;font-size:.8rem;font-variant-numeric:tabular-nums}
+.bf .hd{font-size:.72rem;color:var(--ink2);font-weight:600;border-bottom:1px solid var(--ink);padding-bottom:.2rem}
+.bf .va{text-align:right}.bf .r{text-align:right;color:var(--ink2)}
+.bf .a,.bf .b{height:.85rem;background:var(--soft);position:relative}
+.bf .a b,.bf .b b{position:absolute;top:0;bottom:0}
+.bf .a b{right:0;background:var(--teal);border-radius:2px 0 0 2px}
+.bf .b b{left:0;background:var(--grey);border-radius:0 2px 2px 0}
+.mig td.c{text-align:center;border:2px solid var(--bg);font-size:.76rem;padding:.2rem .1rem}
+.mig th{text-align:center;padding:.3rem .15rem}
+.mig td.c.dg{outline:2px solid var(--ink);outline-offset:-2px;font-weight:700}
+.ns small{display:block;color:var(--ink2);font-size:.78rem}
+.ns strong{font:700 1.6rem/1.1 var(--sans)}
+.ns em{font-style:normal;font-size:.8rem;margin-left:.3rem}
+#spark{width:9rem;height:2.6rem;display:block}
+.asof{grid-column:1/-1;font-size:.74rem;color:var(--ink2)}
+/* kpis */
+.kpis{display:grid;grid-template-columns:repeat(7,minmax(0,1fr));border-bottom:1px solid var(--rule)}
+.kpi{padding:.2rem 1rem .7rem;border-left:1px solid var(--rule)}
+.kpi:first-child{border-left:0;padding-left:0}
+.kpi small{color:var(--ink2);font-size:.82rem}
+.kpi strong{display:block;font:700 1.75rem/1.15 var(--sans);font-variant-numeric:tabular-nums}
+.kpi span{font-size:.8rem;color:var(--ink2)}
+.up{color:var(--up)!important}.down{color:var(--down)!important}
+/* panels */
+.row{display:grid;gap:1.2rem;min-height:0}
+.r1{grid-template-columns:minmax(0,1.3fr) minmax(0,1fr) minmax(0,1.3fr)}
+.r2{grid-template-columns:minmax(0,1.1fr) minmax(0,1.25fr) minmax(0,.8fr) minmax(0,1.15fr)}
+section{display:flex;flex-direction:column;min-height:0;overflow:hidden}
+h2{font:600 1.02rem/1.25 var(--sans);margin:0 0 .15rem}
+.note{font-size:.78rem;color:var(--ink2);margin:0 0 .45rem}
+.fill{flex:1;min-height:0;position:relative}
+.fill>svg{display:block}
+svg text{fill:var(--ink2);font:.72rem var(--sans)}
+.legend{display:flex;gap:1rem;font-size:.76rem;color:var(--ink2);margin-bottom:.2rem}
+.legend i{display:inline-block;width:.7rem;height:.7rem;border-radius:2px;margin-right:.3rem;vertical-align:-1px}
+/* tables */
+table{width:100%;border-collapse:collapse;font-size:.82rem;font-variant-numeric:tabular-nums}
+th{font-weight:600;color:var(--ink2);font-size:.74rem;text-align:right;padding:.3rem .4rem;border-bottom:1px solid var(--ink);white-space:nowrap}
+td{padding:.24rem .4rem;border-bottom:1px solid var(--rule);text-align:right;white-space:nowrap}
+th:first-child,td:first-child{text-align:left;padding-left:0}
+td.l,th.l{text-align:left}
+td.name{max-width:13rem;overflow:hidden;text-overflow:ellipsis}
+tbody tr:hover td{background:var(--soft)}
+.rank{color:var(--ink2);width:1.4rem}
+.bar{position:relative;height:.62rem;background:var(--soft);border-radius:2px;min-width:4rem}
+.bar b{position:absolute;inset:0 auto 0 0;background:var(--teal);border-radius:0 2px 2px 0}
+.dual{display:grid;gap:2px;min-width:7rem}
+.dual b{display:block;height:.42rem;border-radius:0 2px 2px 0}
+.coh td,.coh th{padding:.12rem .1rem;text-align:center;font-size:.72rem;border:0}
+.coh th:first-child,.coh td:first-child{text-align:left;padding-right:.3rem}
+.coh td.c{border:1px solid var(--bg)}
+.coh tfoot td{border-top:1px solid var(--ink);font-weight:600}
+.act td{white-space:normal;vertical-align:top;text-align:left;line-height:1.3}
+.act td:first-child{font-weight:700;color:var(--teal);width:1.5rem}
+.act b{display:block}
+.funnel{display:grid;gap:.42rem;align-content:start}
+.fr{display:grid;grid-template-columns:5.5rem minmax(0,1fr) 3.6rem;gap:.5rem;align-items:center;font-size:.8rem}
+.fr .bar{height:1.15rem}
+.fr .bar span{position:absolute;left:.4rem;top:0;line-height:1.15rem;font-size:.72rem;color:#fff;font-weight:600}
+.fr em{font-style:normal;color:var(--ink2);text-align:right;font-size:.74rem}
+footer{font-size:.72rem;color:var(--ink2);border-top:1px solid var(--rule);padding-top:.35rem}
+#tip{position:fixed;pointer-events:none;background:var(--ink);color:var(--bg);font-size:.78rem;padding:.4rem .55rem;border-radius:6px;opacity:0;transition:opacity .1s;z-index:9;white-space:nowrap;font-variant-numeric:tabular-nums}
+@media(max-width:1100px),(max-height:620px){
+ html{font-size:14px}.app{height:auto;grid-template-rows:none}
+ header,.r1,.r2{grid-template-columns:minmax(0,1fr)}
+ .kpis{grid-template-columns:repeat(2,minmax(0,1fr))}.kpi,.kpi:first-child{border-left:0;padding-left:0}
+ section{overflow:visible}.fill{height:240px;flex:none}.scroll{overflow-x:auto}}
+@media(prefers-reduced-motion:reduce){#tip{transition:none}}
+</style>
+</head>
+<body>
+<div class="app">
+<header>
+ <div>
+  <p class="kicker">Online Retail II · 영국 온라인 선물용품 도매·소매 · 2009.12 – 2011.12 · 그로스 데이터 분석 포트폴리오</p>
+  <h1>FY2 매출 <b>+2.2%</b>는 객단가가 만들었다 — 주문은 줄고, 매출의 70%는 상위 25% 챔피언 고객에게서 나온다</h1>
+  <p class="sub">질문: 이 회사는 어디서 성장하고, 어디서 새고 있는가? → 객단가(AOV)·재구매·리텐션·세그먼트로 성장 동인을 분해하고 다음 실험을 제안</p>
+ </div>
+ <div class="widget" aria-label="기간 선택 위젯">
+  <div class="seg" role="group" aria-label="분석 기간">
+   <button id="p-all" data-p="all" aria-pressed="false">전체</button>
+   <button id="p-fy1" data-p="fy1" aria-pressed="false">FY1</button>
+   <button id="p-fy2" data-p="fy2" aria-pressed="true">FY2 vs FY1</button>
+  </div>
+  <div class="ns"><small>North Star · 월간 구매 고객 (2011-11)</small><strong id="nsv"></strong><em id="nsd"></em></div>
+  <svg id="spark" aria-hidden="true"></svg>
+  <div class="asof" id="asof"></div>
+ </div>
+</header>
+
+<div class="kpis" id="kpis"></div>
+
+<div class="row r1">
+ <section>
+  <h2>월별 매출과 구매 고객 구성</h2>
+  <p class="note">매년 9–11월 시즌 피크. 선택 기간은 음영 표시 · 2011-12는 9일까지의 부분 데이터</p>
+  <div class="fill" style="flex:1.25"><svg id="rev" width="100%" height="100%" role="img" aria-label="월별 매출 추이"></svg></div>
+  <div class="legend"><span><i style="background:var(--teal)"></i>재구매 고객</span><span><i style="background:var(--teal2)"></i>신규 고객</span></div>
+  <div class="fill"><svg id="cust" width="100%" height="100%" role="img" aria-label="월별 신규·재구매 고객 수"></svg></div>
+ </section>
+ <section>
+  <h2>코호트 리텐션 — 첫 구매 월 기준 재구매율</h2>
+  <p class="note">첫 구매 후 1개월 내 재구매가 평균 약 21%. 2009-12 코호트는 기존 고객이 섞여 과대 추정</p>
+  <div class="fill scroll"><table class="coh" id="coh"></table></div>
+ </section>
+ <section aria-label="RFM 분석 위젯">
+  <div class="ph">
+   <h2>RFM 분석 <span class="note" id="rfm-p"></span></h2>
+   <div class="tg" id="rfm-tabs" role="group" aria-label="RFM 보기">
+    <button data-v="seg" aria-pressed="true">세그먼트</button>
+    <button data-v="grid" aria-pressed="false">R×F 맵</button>
+    <button data-v="cmp" aria-pressed="false">A vs B</button>
+    <button data-v="mig" aria-pressed="false">이동 FY1→FY2</button>
+   </div>
+  </div>
+  <p class="note" id="rfm-note"></p>
+  <div class="fill scroll" id="rfm-body"></div>
+ </section>
+</div>
+
+<div class="row r2">
+ <section>
+  <h2>국가별 매출 Top 8 <span class="note" id="ct-p"></span></h2>
+  <p class="note">영국 의존도가 높아 해외 확장이 신규 유입의 레버</p>
+  <div class="fill scroll"><table id="ct"></table></div>
+ </section>
+ <section>
+  <h2>상품별 매출 Top 8 <span class="note" id="pr-p"></span></h2>
+  <p class="note">상위 21%의 상품(A등급)이 매출 80% · 홈데코·파티용품 중심</p>
+  <div class="fill scroll"><table id="pr"></table></div>
+ </section>
+ <section>
+  <h2>재구매 퍼널</h2>
+  <p class="note">누적 구매 횟수별 고객 수 · 오른쪽은 이전 단계 대비 전환율</p>
+  <div class="fill funnel" id="fun"></div>
+ </section>
+ <section>
+  <h2>그로스 액션 제안 — 가설 → 실험 → 지표</h2>
+  <p class="note">데이터에서 찾은 기회를 A/B 테스트 가능한 형태로 정리</p>
+  <div class="fill scroll"><table class="act"><tbody id="act"></tbody></table></div>
+ </section>
+</div>
+<footer id="foot"></footer>
+</div>
+<div id="tip" role="tooltip"></div>
+
+<script>
+{
+const D=/*DATA*/null;
+const $=s=>document.querySelector(s);
+const esc=s=>String(s).replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'}[c]));
+const nf=new Intl.NumberFormat('en-GB');
+const gbp=v=>v>=1e6?'£'+(v/1e6).toFixed(2)+'M':v>=1e4?'£'+Math.round(v/1e3)+'K':'£'+nf.format(Math.round(v));
+const pct=(v,d=1)=>(v*100).toFixed(d)+'%';
+const tip=$('#tip');
+const showTip=(e,html)=>{tip.innerHTML=html;tip.style.opacity=1;const w=tip.offsetWidth;let x=e.clientX+14;if(x+w>innerWidth-8)x=e.clientX-w-14;tip.style.left=x+'px';tip.style.top=(e.clientY-10-tip.offsetHeight)+'px'};
+const hideTip=()=>tip.style.opacity=0;
+let period='fy2';
+
+const kpiDefs=[
+ ['매출','revenue',gbp,'GBP · 취소 제외'],
+ ['주문수','orders',v=>nf.format(v),'고유 송장 수'],
+ ['객단가 (AOV)','aov',v=>'£'+v.toFixed(0),'주문당 평균 매출'],
+ ['구매 고객','customers',v=>nf.format(v),'Customer ID 기준'],
+ ['신규 고객','newCustomers',v=>nf.format(v),'첫 구매가 기간 내'],
+ ['재구매율','repeatRate',v=>pct(v),'기간 내 2회+ 구매 고객'],
+ ['취소율','cancelRate',v=>pct(v),'송장 기준 · 낮을수록 좋음'],
+];
+function renderKpis(){
+ const P=D.periods[period],B=period==='fy2'?D.periods.fy1:null;
+ $('#kpis').innerHTML=kpiDefs.map(([lab,k,f,hint])=>{
+  let d=`<span>${hint}</span>`;
+  if(B){
+   const rate=k==='repeatRate'||k==='cancelRate';
+   const ch=rate?(P[k]-B[k])*100:(P[k]/B[k]-1)*100;
+   const good=k==='cancelRate'?ch<0:ch>0;
+   const txt=rate?`${ch>0?'+':''}${ch.toFixed(1)}%p`:`${ch>0?'+':''}${ch.toFixed(1)}%`;
+   const caveat=k==='newCustomers'?' · FY1은 데이터 시작 효과로 과대':'';
+   d=`<span class="${good?'up':'down'}">${ch>0?'▲':'▼'} ${txt}</span><span> vs FY1${caveat}</span>`;
+  }
+  return `<div class="kpi"><small>${lab}</small><strong>${f(P[k])}</strong>${d}</div>`;
+ }).join('');
+}
+
+function axisTicks(max,n=4){const step=Math.pow(10,Math.floor(Math.log10(max/n)));const m=[1,2,2.5,5,10].find(m=>max/(step*m)<=n)*step;const t=[];for(let v=0;v<=max+1e-9;v+=m)t.push(v);return t}
+
+function drawRev(){
+ const svg=$('#rev'),W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+ const M=D.monthly,P=D.periods[period],pad={l:44,r:10,t:8,b:18};
+ const max=Math.max(...M.map(d=>d.rev)),ticks=axisTicks(max*1.05),top=ticks[ticks.length-1];
+ const x=i=>pad.l+(W-pad.l-pad.r)*i/(M.length-1),y=v=>pad.t+(H-pad.t-pad.b)*(1-v/top);
+ const i0=M.findIndex(d=>d.m===P.start),i1=M.findIndex(d=>d.m===P.end);
+ const half=(W-pad.l-pad.r)/(M.length-1)/2;
+ let s=`<rect x="${x(i0)-half}" y="${pad.t}" width="${x(i1)-x(i0)+2*half}" height="${H-pad.t-pad.b}" fill="var(--soft)"/>`;
+ s+=ticks.map(t=>`<line x1="${pad.l}" x2="${W-pad.r}" y1="${y(t)}" y2="${y(t)}" stroke="var(--rule)"/><text x="${pad.l-6}" y="${y(t)+4}" text-anchor="end">${t?'£'+(t/1e6).toFixed(1)+'M':'0'}</text>`).join('');
+ const pts=M.map((d,i)=>`${x(i)},${y(d.rev)}`).join(' ');
+ s+=`<polygon points="${x(0)},${y(0)} ${pts} ${x(M.length-1)},${y(0)}" fill="var(--teal)" opacity=".08"/>`;
+ s+=`<polyline points="${pts}" fill="none" stroke="var(--teal)" stroke-width="2" stroke-linejoin="round"/>`;
+ s+=M.map((d,i)=>d.m.endsWith('-01')?`<text x="${x(i)}" y="${H-4}" text-anchor="middle">${d.m.slice(0,4)}.${d.m.slice(5)}</text>`:'').join('');
+ [M.findIndex(d=>d.m==='2010-11'),M.findIndex(d=>d.m==='2011-11')].forEach(i=>{s+=`<circle cx="${x(i)}" cy="${y(M[i].rev)}" r="4" fill="var(--teal)" stroke="var(--panel)" stroke-width="2"/><text x="${x(i)-6}" y="${y(M[i].rev)+3}" text-anchor="end" style="fill:var(--ink);font-weight:600">${gbp(M[i].rev)}</text>`});
+ s+=`<line id="xh" y1="${pad.t}" y2="${H-pad.b}" stroke="var(--ink2)" stroke-dasharray="3 3" opacity="0"/><circle id="xd" r="4" fill="var(--teal)" opacity="0"/>`;
+ s+=`<rect id="hit" x="${pad.l}" y="0" width="${W-pad.l-pad.r}" height="${H}" fill="transparent"/>`;
+ svg.innerHTML=s;
+ const hit=svg.querySelector('#hit'),xh=svg.querySelector('#xh'),xd=svg.querySelector('#xd');
+ hit.onmousemove=e=>{const r=svg.getBoundingClientRect();const i=Math.max(0,Math.min(M.length-1,Math.round((e.clientX-r.left-pad.l)/(W-pad.l-pad.r)*(M.length-1))));const d=M[i];
+  xh.setAttribute('x1',x(i));xh.setAttribute('x2',x(i));xh.setAttribute('opacity',1);xd.setAttribute('cx',x(i));xd.setAttribute('cy',y(d.rev));xd.setAttribute('opacity',1);
+  showTip(e,`<b>${d.m}</b><br>매출 ${gbp(d.rev)}<br>주문 ${nf.format(d.orders)} · AOV £${(d.rev/d.orders).toFixed(0)}`)};
+ hit.onmouseleave=()=>{xh.setAttribute('opacity',0);xd.setAttribute('opacity',0);hideTip()};
+}
+
+function drawCust(){
+ const svg=$('#cust'),W=svg.clientWidth,H=svg.clientHeight;if(!W||!H)return;
+ const M=D.monthly,P=D.periods[period],pad={l:44,r:10,t:6,b:6};
+ const ticks=axisTicks(Math.max(...M.map(d=>d.cust))*1.05),top=ticks[ticks.length-1];
+ const bw=(W-pad.l-pad.r)/M.length,y=v=>pad.t+(H-pad.t-pad.b)*(1-v/top);
+ let s=ticks.map(t=>`<line x1="${pad.l}" x2="${W-pad.r}" y1="${y(t)}" y2="${y(t)}" stroke="var(--rule)"/><text x="${pad.l-6}" y="${y(t)+4}" text-anchor="end">${nf.format(t)}</text>`).join('');
+ s+=M.map((d,i)=>{const x0=pad.l+i*bw+1,w=Math.max(1,bw-2),inP=d.m>=P.start&&d.m<=P.end,op=inP?1:.35;
+  return `<g opacity="${op}" data-i="${i}"><rect x="${x0}" y="${y(d.ret)}" width="${w}" height="${y(0)-y(d.ret)}" fill="var(--teal)"/><rect x="${x0}" y="${y(d.ret+d.new)}" width="${w}" height="${Math.max(0,y(d.ret)-y(d.ret+d.new)-1)}" fill="var(--teal2)"/><rect x="${x0-1}" y="0" width="${bw}" height="${H}" fill="transparent"/></g>`}).join('');
+ svg.innerHTML=s;
+ svg.querySelectorAll('g[data-i]').forEach(g=>{const d=M[+g.dataset.i];g.onmousemove=e=>showTip(e,`<b>${d.m}</b><br>구매 고객 ${nf.format(d.cust)}<br>재구매 ${nf.format(d.ret)} · 신규 ${nf.format(d.new)} (${pct(d.new/d.cust,0)})`);g.onmouseleave=hideTip});
+}
+
+function heat(v){const t=Math.min(1,v/0.45);const a=[242,247,247],b=[11,93,99];return `rgb(${a.map((c,i)=>Math.round(c+(b[i]-c)*t)).join(',')})`}
+function renderCohort(){
+ const C=D.cohort,n=C.ret[0].length;
+ let h=`<thead><tr><th>코호트</th><th>고객</th>${Array.from({length:n-1},(_,j)=>`<th>M${j+1}</th>`).join('')}</tr></thead><tbody>`;
+ h+=C.rows.map((r,i)=>`<tr><td>${esc(r)}</td><td>${nf.format(C.size[i])}</td>${C.ret[i].slice(1).map((v,j)=>v==null?'<td></td>':`<td class="c" style="background:${heat(v)};color:${v>.27?'#fff':'var(--ink)'}" data-t="${esc(r)} 코호트 · M${j+1}: ${pct(v)} (${nf.format(Math.round(v*C.size[i]))}명)">${Math.round(v*100)}</td>`).join('')}</tr>`).join('');
+ const avg=Array.from({length:n-1},(_,j)=>{const vs=C.ret.map(r=>r[j+1]).filter(v=>v!=null);return vs.reduce((a,b)=>a+b,0)/vs.length});
+ h+=`</tbody><tfoot><tr><td>평균</td><td></td>${avg.map(v=>`<td>${Math.round(v*100)}</td>`).join('')}</tr></tfoot>`;
+ $('#coh').innerHTML=h;
+ $('#coh').querySelectorAll('td[data-t]').forEach(td=>{td.onmousemove=e=>showTip(e,esc(td.dataset.t));td.onmouseleave=hideTip});
+}
+
+const segAct={'챔피언':'VIP·추천','충성 고객':'업셀','이탈 위험':'윈백 1순위','휴면':'저비용 리마케팅','신규·최근 고객':'2번째 구매 유도','관심 필요':'개인화 추천'};
+/* ---------- RFM widget ---------- */
+const SHORT={'챔피언':'챔피언','충성 고객':'충성','신규·최근 고객':'신규','관심 필요':'관심','이탈 위험':'위험','휴면':'휴면','FY2 미구매':'미구매'};
+const GOOD_UP=new Set(['챔피언','충성 고객','신규·최근 고객']);
+const segOf=(r,f)=>r>=4&&f>=4?'챔피언':r>=3&&f>=3?'충성 고객':r>=4&&f<=2?'신규·최근 고객':r<=2&&f>=3?'이탈 위험':r<=2&&f<=2?'휴면':'관심 필요';
+const shade=t=>heat(Math.max(0,Math.min(1,t))*0.45);
+let rfmView='seg',rfmMetric='n',cmpA='챔피언',cmpB='이탈 위험';
+const rfmNotes={
+ seg:'R(최근성)·F(빈도) 5분위 점수로 분류 · 행을 클릭하면 A vs B 비교로 이동',
+ grid:'행 = R 점수(5가 최근), 열 = F 점수(5가 자주) · 칸 아래 글자는 세그먼트 · 마우스를 올리면 상세값',
+ cmp:'두 세그먼트의 고객 규모와 R·F·M을 나란히 비교 · 배수 = A ÷ B',
+ mig:'FY1 세그먼트 고객이 FY2에 어느 세그먼트로 이동했는지 (행 기준 %) · 기간 선택과 무관',
+};
+const bindTips=root=>root.querySelectorAll('[data-t]').forEach(el=>{el.onmousemove=e=>showTip(e,el.dataset.t);el.onmouseleave=hideTip});
+
+function viewSeg(R,B){
+ const S=R.segments,mx=Math.max(...S.map(s=>Math.max(s.n/R.n,s.rev/R.rev)));
+ const last=B?'<th>고객 Δ vs FY1</th>':'<th class="l">액션</th>';
+ return `<div class="legend"><span><i style="background:var(--grey)"></i>고객 비중</span><span><i style="background:var(--teal)"></i>매출 비중</span></div>
+ <table><thead><tr><th class="l">세그먼트</th><th>고객</th><th class="l">고객 / 매출 비중</th><th>매출</th><th>평균 F</th><th>평균 M</th><th>경과일</th>${last}</tr></thead><tbody>`+
+ S.map(s=>{
+  let tail=`<td class="l">${esc(segAct[s.name]||'')}</td>`;
+  if(B){const b=B.segments.find(x=>x.name===s.name),ch=s.n/b.n-1,good=GOOD_UP.has(s.name)?ch>0:ch<0;
+   tail=`<td class="${good?'up':'down'}" data-t="${esc(s.name)} · FY1 ${nf.format(b.n)}명 → FY2 ${nf.format(s.n)}명">${ch>0?'▲':'▼'} ${pct(Math.abs(ch))}</td>`}
+  return `<tr class="pick" data-seg="${esc(s.name)}"><td>${esc(s.name)}</td><td>${nf.format(s.n)}</td><td class="l"><div class="dual" data-t="${esc(s.name)} · 고객 ${pct(s.n/R.n)} · 매출 ${pct(s.rev/R.rev)}"><b style="width:${s.n/R.n/mx*100}%;background:var(--grey)"></b><b style="width:${s.rev/R.rev/mx*100}%;background:var(--teal)"></b></div></td><td><b>${pct(s.rev/R.rev,0)}</b></td><td>${s.f.toFixed(1)}</td><td>£${nf.format(Math.round(s.m))}</td><td>${Math.round(s.r)}</td>${tail}</tr>`}).join('')+'</tbody></table>';
+}
+
+function viewGrid(R,B){
+ const defs={n:['고객 수',c=>c.n,v=>nf.format(v)],rev:['매출 비중',(c,T)=>c.rev/T.rev,v=>pct(v)],m:['평균 구매액',c=>c.m,v=>gbp(v)]};
+ const [lab,get,fmt]=defs[rfmMetric],vals=R.grid.flat().map(c=>get(c,R)),mx=Math.max(...vals);
+ let h=`<div class="ctl"><span>색 기준</span><div class="tg mini" id="rfm-metric">${Object.entries(defs).map(([k,d])=>`<button data-m="${k}" aria-pressed="${k===rfmMetric}">${d[0]}</button>`).join('')}</div></div>
+ <table class="rf"><thead><tr><th>R ＼ F</th>${[1,2,3,4,5].map(f=>`<th>F${f}</th>`).join('')}</tr></thead><tbody>`;
+ for(let r=5;r>=1;r--){
+  h+=`<tr><td>R${r}${r===5?' 최근':r===1?' 오래':''}</td>`;
+  for(let f=1;f<=5;f++){
+   const c=R.grid[r-1][f-1],v=get(c,R),t=v/mx,sg=segOf(r,f);
+   let tipTxt=`<b>R${r} · F${f} · ${esc(sg)}</b><br>고객 ${nf.format(c.n)}명 · 매출 ${pct(c.rev/R.rev)}<br>평균 구매액 ${gbp(c.m)}`;
+   if(B){const b=B.grid[r-1][f-1];tipTxt+=`<br><span style='opacity:.75'>FY1: 고객 ${nf.format(b.n)}명 · 매출 ${pct(b.rev/B.rev)}</span>`}
+   h+=`<td class="c" style="background:${shade(t)};color:${t>.55?'#fff':'var(--ink)'}" data-t="${tipTxt}">${fmt(v)}<small>${SHORT[sg]}</small></td>`;
+  }
+  h+='</tr>';
+ }
+ const best=R.grid[4][4];
+ return h+`</tbody></table><p class="note" style="margin-top:.35rem">R5·F5 칸 ${nf.format(best.n)}명(${pct(best.n/R.n)})이 매출의 ${pct(best.rev/R.rev)} · 색 = ${lab}</p>`;
+}
+
+function viewCmp(R,B){
+ const names=R.segments.map(s=>s.name),A=R.segments.find(s=>s.name===cmpA),Bs=R.segments.find(s=>s.name===cmpB);
+ const opt=sel=>names.map(n=>`<option${n===sel?' selected':''}>${esc(n)}</option>`).join('');
+ const rows=[
+  ['고객 수',s=>s.n,v=>nf.format(v)+'명'],
+  ['매출 비중',s=>s.rev/R.rev,v=>pct(v)],
+  ['경과일 (R) ↓',s=>s.r,v=>Math.round(v)+'일'],
+  ['구매횟수 (F)',s=>s.f,v=>v.toFixed(1)+'회'],
+  ['평균 구매액 (M)',s=>s.m,v=>gbp(v)],
+  ['구매액 중앙값',s=>s.mMed,v=>gbp(v)],
+ ];
+ let h=`<div class="ctl"><label>A <select id="cmp-a">${opt(cmpA)}</select></label><span>vs</span><label>B <select id="cmp-b">${opt(cmpB)}</select></label></div>
+ <div class="bf"><span class="hd">지표</span><span class="hd va" style="color:var(--teal)">A</span><span class="hd"></span><span class="hd"></span><span class="hd">B</span><span class="hd r">배수</span>`;
+ h+=rows.map(([lab,get,fmt])=>{const a=get(A),b=get(Bs),m=Math.max(a,b)||1,ratio=b?a/b:0;
+  return `<span>${lab}</span><span class="va"><b>${fmt(a)}</b></span><div class="a" data-t="${esc(cmpA)} · ${lab} ${fmt(a)}"><b style="width:${a/m*100}%"></b></div><div class="b" data-t="${esc(cmpB)} · ${lab} ${fmt(b)}"><b style="width:${b/m*100}%"></b></div><span>${fmt(b)}</span><span class="r">${ratio?ratio.toFixed(1)+'×':'–'}</span>`}).join('');
+ const sameP=cmpA===cmpB?'같은 세그먼트를 골랐습니다.':`${esc(cmpA)} 1명은 ${esc(cmpB)} 1명보다 평균 ${(A.m/Bs.m).toFixed(1)}배 구매하고, ${(A.f/Bs.f).toFixed(1)}배 자주 산다.`;
+ let fy='';
+ if(B){const a1=B.segments.find(s=>s.name===cmpA),b1=B.segments.find(s=>s.name===cmpB);fy=` FY1에는 고객 ${nf.format(a1.n)} vs ${nf.format(b1.n)}명, 평균 구매액 ${gbp(a1.m)} vs ${gbp(b1.m)}.`}
+ return h+`</div><p class="note" style="margin-top:.5rem">${sameP}${fy}</p>`;
+}
+
+function viewMig(){
+ const G=D.migration;
+ let h=`<table class="mig"><thead><tr><th class="l">FY1 ＼ FY2</th>${G.to.map(t=>`<th>${SHORT[t]}</th>`).join('')}<th>고객</th></tr></thead><tbody>`;
+ h+=G.from.map((f,i)=>{const row=G.counts[i],tot=row.reduce((a,b)=>a+b,0);
+  return `<tr><td class="l">${esc(f)}</td>${row.map((v,j)=>{const p=v/tot,to=G.to[j];
+   return `<td class="c${to===f?' dg':''}" style="background:${shade(p/0.6)};color:${p>.33?'#fff':'var(--ink)'}" data-t="FY1 ${esc(f)} ${nf.format(tot)}명 중 ${nf.format(v)}명 (${pct(p)})<br>→ FY2 ${esc(to)}">${Math.round(p*100)}</td>`}).join('')}<td>${nf.format(tot)}</td></tr>`}).join('');
+ const ci=G.from.indexOf('챔피언'),cr=G.counts[ci],ct=cr.reduce((a,b)=>a+b,0);
+ const ri=G.from.indexOf('이탈 위험'),rr=G.counts[ri],rt=rr.reduce((a,b)=>a+b,0);
+ const up=rr[G.to.indexOf('챔피언')]+rr[G.to.indexOf('충성 고객')];
+ return h+`</tbody></table><p class="note" style="margin-top:.4rem">FY1 챔피언의 ${pct(cr[ci]/ct,0)}가 FY2에도 챔피언, ${pct(cr.at(-1)/ct,0)}는 FY2 미구매. 이탈 위험 고객의 ${pct(up/rt,0)}(${nf.format(up)}명)는 챔피언·충성으로 복귀 → 윈백 여지. FY2 신규 ${nf.format(G.newInFy2)}명은 표에서 제외.</p>`;
+}
+
+function renderRfm(){
+ const R=D.rfm[period],B=period==='fy2'?D.rfm.fy1:null;
+ $('#rfm-p').textContent=rfmView==='mig'?'· FY1 → FY2':`· ${D.periods[period].label} · 기준일 ${R.snapshot} · ${nf.format(R.n)}명`;
+ $('#rfm-note').textContent=rfmNotes[rfmView]+(B&&rfmView!=='mig'?' · FY1 대비 비교 포함':'');
+ document.querySelectorAll('#rfm-tabs button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.v===rfmView));
+ const body=$('#rfm-body');
+ body.innerHTML=rfmView==='seg'?viewSeg(R,B):rfmView==='grid'?viewGrid(R,B):rfmView==='cmp'?viewCmp(R,B):viewMig();
+ bindTips(body);
+ body.querySelectorAll('tr.pick').forEach(tr=>tr.onclick=()=>{cmpA=tr.dataset.seg;if(cmpA===cmpB)cmpB=cmpA==='챔피언'?'이탈 위험':'챔피언';rfmView='cmp';hideTip();renderRfm()});
+ body.querySelectorAll('#rfm-metric button').forEach(b=>b.onclick=()=>{rfmMetric=b.dataset.m;renderRfm()});
+ const sa=$('#cmp-a'),sb=$('#cmp-b');
+ if(sa){sa.onchange=()=>{cmpA=sa.value;renderRfm()};sb.onchange=()=>{cmpB=sb.value;renderRfm()}}
+}
+document.querySelectorAll('#rfm-tabs button').forEach(b=>b.addEventListener('click',()=>{rfmView=b.dataset.v;hideTip();renderRfm()}));
+
+function renderTables(){
+ const P=D.periods[period];
+ $('#ct-p').textContent=$('#pr-p').textContent='· '+P.label;
+ const tot=P.revenue,mx=P.countries[0].rev/tot;
+ $('#ct').innerHTML=`<thead><tr><th></th><th class="l">국가</th><th>매출</th><th class="l">비중</th><th></th><th>주문</th><th>AOV</th><th>고객</th></tr></thead><tbody>`+
+  P.countries.map((c,i)=>`<tr><td class="rank">${i+1}</td><td class="l">${esc(c.name)}</td><td>${gbp(c.rev)}</td><td class="l" style="width:22%"><div class="bar"><b style="width:${c.rev/tot/mx*100}%"></b></div></td><td>${pct(c.rev/tot)}</td><td>${nf.format(c.orders)}</td><td>£${nf.format(Math.round(c.rev/c.orders))}</td><td>${nf.format(c.cust)}</td></tr>`).join('')+
+  `<tr><td></td><td class="l" style="color:var(--ink2)">기타 국가</td><td>${gbp(P.countryOther)}</td><td></td><td>${pct(P.countryOther/tot)}</td><td colspan="3"></td></tr></tbody>`;
+ const pm=P.products[0].rev;
+ $('#pr').innerHTML=`<thead><tr><th></th><th class="l">상품</th><th>매출</th><th class="l">상대 규모</th><th>수량</th><th>주문</th><th>평균 단가</th></tr></thead><tbody>`+
+  P.products.map((p,i)=>`<tr><td class="rank">${i+1}</td><td class="l name" title="${esc(p.name)} (${esc(p.code)})">${esc(p.name)}</td><td>${gbp(p.rev)}</td><td class="l" style="width:18%"><div class="bar"><b style="width:${p.rev/pm*100}%"></b></div></td><td>${nf.format(p.qty)}</td><td>${nf.format(p.orders)}</td><td>£${(p.rev/p.qty).toFixed(2)}</td></tr>`).join('')+'</tbody>';
+}
+
+function renderFunnel(){
+ const F=D.funnel,top=F[0].n;
+ $('#fun').innerHTML=F.map((f,i)=>`<div class="fr"><span>${esc(f.label)}</span><div class="bar"><b style="width:${f.n/top*100}%"></b><span>${nf.format(f.n)}</span></div><em>${i?pct(f.n/F[i-1].n,0):'100%'}</em></div>`).join('')+
+ `<p class="note" style="margin-top:.4rem">가장 큰 이탈은 1→2회 구매 (${pct(1-F[1].n/F[0].n)} 이탈, ${nf.format(F[0].n-F[1].n)}명). 2회만 넘기면 3회 전환은 ${pct(F[2].n/F[1].n,0)}.</p>`;
+}
+
+const actions=[
+ ['2번째 구매 전환','1회 구매 고객 27.6%(1,613명), M+1 리텐션 약 21%','첫 구매 후 14일 내 재구매 쿠폰 vs 미발송 A/B','30일 재구매율'],
+ ['이탈 위험 윈백','과거 우수 고객 825명이 £1.43M(8.6%) 기여 후 평균 1년 가까이 미구매','최근 구매 카테고리 기반 개인화 메일 vs 일반 메일','90일 재활성화율 · 증분 매출'],
+ ['신규 유입 확대','FY2 신규 1,586명 · 매출 85%가 영국에 집중','EIRE·NL·DE 대상 무료배송 기준 완화 테스트','월 신규 구매 고객 · CAC'],
+ ['시즌 선점','9–11월 매출 피크, 11월이 연중 최고','9월 사전 주문·번들 프로모션으로 수요 앞당기기','Q4 AOV · 피크 월 품절률'],
+];
+function renderActions(){
+ $('#act').innerHTML=actions.map((a,i)=>`<tr><td>${i+1}</td><td><b>${esc(a[0])}</b><span style="color:var(--ink2)">${esc(a[1])}</span></td><td><b style="font-weight:500">${esc(a[2])}</b><span style="color:var(--teal)">KPI · ${esc(a[3])}</span></td></tr>`).join('');
+}
+
+function renderWidget(){
+ const M=D.monthly,i=M.findIndex(d=>d.m==='2011-11'),cur=M[i].cust,prev=M[i-12].cust,ch=cur/prev-1;
+ $('#nsv').textContent=nf.format(cur)+'명';
+ const nsd=$('#nsd');nsd.textContent=`${ch>0?'▲':'▼'} ${pct(Math.abs(ch))} YoY`;nsd.className=ch>0?'up':'down';
+ const svg=$('#spark'),W=svg.clientWidth,H=svg.clientHeight,vals=M.slice(0,-1).map(d=>d.cust),mx=Math.max(...vals),mn=Math.min(...vals);
+ const pts=vals.map((v,k)=>`${2+(W-4)*k/(vals.length-1)},${2+(H-4)*(1-(v-mn)/(mx-mn))}`);
+ svg.innerHTML=`<polyline points="${pts.join(' ')}" fill="none" stroke="var(--teal)" stroke-width="1.6"/><circle cx="${pts.at(-1).split(',')[0]}" cy="${pts.at(-1).split(',')[1]}" r="2.6" fill="var(--teal)"/>`;
+ $('#asof').textContent=`데이터 기준일 ${D.asOf} · 기간을 바꾸면 KPI·국가·상품·RFM·차트 음영이 갱신됩니다`;
+}
+
+function setPeriod(p){
+ period=p;
+ document.querySelectorAll('.seg button').forEach(b=>b.setAttribute('aria-pressed',b.dataset.p===p));
+ renderKpis();renderTables();renderRfm();drawRev();drawCust();
+}
+document.querySelectorAll('.seg button').forEach(b=>b.addEventListener('click',()=>setPeriod(b.dataset.p)));
+const T=D.totals;
+$('#foot').textContent=`출처: UCI Online Retail II (online_retail_II.xlsx) · 원본 ${nf.format(T.rawRows)}행 → 정제 ${nf.format(T.cleanRows)}행 (중복·취소·조정·비상품 코드·수량/단가 ≤0 제거) · 고객 지표는 Customer ID 보유 거래 기준 · FY1 = 2009.12–2010.11, FY2 = 2010.12–2011.11 · 상세 표는 엑셀/구글 시트 리포트 참고`;
+renderCohort();renderFunnel();renderActions();renderWidget();setPeriod(period);
+const ro=new ResizeObserver(()=>{drawRev();drawCust();renderWidget()});
+ro.observe($('#rev'));ro.observe($('#cust'));
+}
+</script>
+</body>
+</html>
